@@ -58,10 +58,23 @@
       <a href="#collection">Collection</a>
       <a href="#calm">CALM</a>
       <a href="#chill">CHILL</a>
+      <a href="#shop">Shop</a>
       <a href="#craft">The Craft</a>
       <a href="#studio">Colour Studio</a>
     </nav>
-    <a href="#release" class="btn btn--outline nav__cta">First Release</a>
+    <div class="nav__tools">
+      <label class="currency" aria-label="Currency">
+        <select class="js-currency">
+          <option value="NGN">₦ NGN</option>
+          <option value="GBP">£ GBP</option>
+          <option value="USD">$ USD</option>
+        </select>
+      </label>
+      <button class="bag-btn js-bag-open" aria-label="Open your bag" aria-controls="bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-btn__count js-bag-count">0</span>
+      </button>
+    </div>
     <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </header>
 
@@ -69,6 +82,7 @@
     <a href="#collection">Collection</a>
     <a href="#calm">CALM</a>
     <a href="#chill">CHILL</a>
+    <a href="#shop">Shop</a>
     <a href="#craft">The Craft</a>
     <a href="#studio">Colour Studio</a>
     <a href="#release">First Release</a>
@@ -213,6 +227,17 @@
       </div>
       <div class="chill__progress" aria-hidden="true"><span></span></div>
       <p class="chill__base reveal">Chilled &nbsp;&bull;&nbsp; Naturally fermented &nbsp;&bull;&nbsp; Botanical ritual</p>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop" id="shop">
+      <header class="section-head reveal">
+        <p class="eyebrow">The Shop</p>
+        <h2>Bring Aevora <em>home</em></h2>
+        <p class="section-head__lede">Choose your drink, your colourway and your pack. Pay securely by card, bank transfer or USSD in Naira, pounds or dollars.</p>
+      </header>
+      <div class="shop__grid js-shop-grid"></div>
+      <p class="shop__fine reveal">Payments are processed securely by Flutterwave. CHILL contains alcohol and is sold only to adults of legal drinking age.</p>
     </section>
 
     <!-- Craft -->
@@ -375,6 +400,54 @@
     </section>
   </main>
 
+  <!-- Bag & checkout drawer -->
+  <div class="bag-overlay js-bag-close" hidden></div>
+  <aside class="bag" id="bag" aria-label="Your bag" aria-hidden="true" inert>
+    <header class="bag__head">
+      <h2 class="bag__title js-bag-title">Your bag</h2>
+      <button class="bag__close js-bag-close" aria-label="Close bag">&times;</button>
+    </header>
+
+    <div class="bag__view js-view-bag">
+      <ul class="bag__lines js-bag-lines"></ul>
+      <p class="bag__empty js-bag-empty">Your bag is empty. <a href="#shop" class="js-bag-close">Visit the shop</a></p>
+      <div class="bag__foot js-bag-foot">
+        <dl class="bag__totals">
+          <div><dt>Subtotal</dt><dd class="js-subtotal"></dd></div>
+          <div><dt>Delivery</dt><dd class="js-delivery"></dd></div>
+          <div class="is-total"><dt>Total</dt><dd class="js-total"></dd></div>
+        </dl>
+        <button class="btn btn--gold btn--wide js-to-checkout">Checkout</button>
+      </div>
+    </div>
+
+    <form class="bag__view checkout js-view-checkout" novalidate hidden>
+      <button type="button" class="link-back js-to-bag">&larr; Back to bag</button>
+      <label class="field"><span>Full name</span><input name="name" autocomplete="name" required></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+      <label class="field"><span>Address</span><input name="address" autocomplete="street-address" required></label>
+      <div class="form__row">
+        <label class="field"><span>City</span><input name="city" autocomplete="address-level2" required></label>
+        <label class="field"><span>State / County</span><input name="region" autocomplete="address-level1"></label>
+      </div>
+      <div class="form__row">
+        <label class="field"><span>Postcode</span><input name="postcode" autocomplete="postal-code"></label>
+        <label class="field"><span>Country</span>
+          <select name="country" autocomplete="country-name" required>
+            <option>Nigeria</option><option>United Kingdom</option><option>United States</option><option>Ghana</option><option>Other</option>
+          </select>
+        </label>
+      </div>
+      <label class="field"><span>Delivery notes (optional)</span><input name="notes"></label>
+      <label class="check js-age-row" hidden><input type="checkbox" name="age"> <span>I confirm I am of legal drinking age in my country (CHILL contains alcohol).</span></label>
+      <dl class="bag__totals"><div class="is-total"><dt>To pay</dt><dd class="js-total-2"></dd></div></dl>
+      <button type="submit" class="btn btn--gold btn--wide">Pay securely</button>
+      <p class="form__status js-checkout-status" role="status" aria-live="polite"></p>
+      <p class="checkout__secure">Secured by Flutterwave. You'll pay by card, bank transfer or USSD on the next page.</p>
+    </form>
+  </aside>
+
   <footer class="footer">
     <div class="footer__word" aria-hidden="true">aevora</div>
     <div class="footer__cols">
@@ -386,6 +459,7 @@
       </div>
       <div>
         <p class="eyebrow">Drinks</p>
+        <a href="#shop">Shop</a>
         <a href="#calm">CALM &middot; Yuzu &amp; Elderflower</a>
         <a href="#chill">CHILL &middot; Hibiscus &amp; Ginger Zest</a>
       </div>
@@ -412,5 +486,6 @@
   </svg>
 
   <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/shop.js"></script>
 </body>
 </html>

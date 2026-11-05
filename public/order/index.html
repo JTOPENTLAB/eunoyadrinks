@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Your Order — Aevora</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="order-page">
+  <div class="grain" aria-hidden="true"></div>
+  <header class="nav is-scrolled">
+    <a href="/" class="nav__brand" aria-label="Aevora home">aevora</a>
+    <a href="/#shop" class="btn btn--outline nav__cta order-page__shop">Back to shop</a>
+  </header>
+
+  <main class="order">
+    <div class="order__card" data-state="loading">
+      <svg class="ornament" viewBox="0 0 240 24" aria-hidden="true">
+        <path d="M4 12 H92 M148 12 H236" /><path d="M92 12 C102 2, 112 2, 120 12 C128 22, 138 22, 148 12" /><path d="M92 12 C102 22, 112 22, 120 12 C128 2, 138 2, 148 12" />
+      </svg>
+      <p class="eyebrow js-eyebrow">Your order</p>
+      <h1 class="js-title">Confirming your payment…</h1>
+      <p class="order__lede js-lede">Please keep this page open for a moment.</p>
+      <div class="order__summary js-summary" hidden></div>
+      <div class="order__actions">
+        <a href="/" class="btn btn--gold">Return to Aevora</a>
+        <a href="/#shop" class="btn btn--ghost js-retry" hidden>Try again</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { formatMoney } from '/assets/js/catalog.js';
+    const card = document.querySelector('.order__card');
+    const $ = (s) => card.querySelector(s);
+    const p = new URLSearchParams(location.search);
+    const txRef = p.get('tx_ref');
+    const txId = p.get('transaction_id') || '';
+    const cancelled = (p.get('status') || '').toLowerCase() === 'cancelled';
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const show = (state, eyebrow, title, lede) => {
+      card.dataset.state = state;
+      $('.js-eyebrow').textContent = eyebrow;
+      $('.js-title').textContent = title;
+      $('.js-lede').textContent = lede;
+      $('.js-retry').hidden = state !== 'failed';
+    };
+
+    const renderSummary = (o) => {
+      const rows = o.lines.map((l) => `<li><span>${l.qty} × ${esc(l.name)} ${esc(l.packLabel)} <em>${esc(l.colourName)}</em></span><span>${formatMoney(l.lineTotal, o.currency)}</span></li>`).join('');
+      $('.js-summary').innerHTML = `
+        <p class="order__ref">Order reference <strong>${esc(o.reference)}</strong></p>
+        <ul class="order__lines">${rows}</ul>
+        <dl class="bag__totals order__totals">
+          <div><dt>Subtotal</dt><dd>${formatMoney(o.subtotal, o.currency)}</dd></div>
+          <div><dt>Delivery</dt><dd>${o.delivery ? formatMoney(o.delivery, o.currency) : 'Free'}</dd></div>
+          <div class="is-total"><dt>Total</dt><dd>${formatMoney(o.total, o.currency)}</dd></div>
+        </dl>`;
+      $('.js-summary').hidden = false;
+    };
+
+    (async () => {
+      if (!txRef) { show('failed', 'Your order', 'No order found', 'We could not find an order on this page.'); return; }
+      try {
+        const res = await fetch(`/api/verify-order?tx_ref=${encodeURIComponent(txRef)}&transaction_id=${encodeURIComponent(txId)}`);
+        const data = await res.json();
+        if (!res.ok || !data.order) throw new Error(data.error || 'Unknown order');
+        const o = data.order;
+        if (o.status === 'paid') {
+          try { localStorage.removeItem('aevora-bag'); } catch {}
+          show('paid', 'Thank you', `Thank you${o.name ? ', ' + o.name : ''}.`, `Your payment is confirmed. A receipt has been sent to ${o.email}, and we will be in touch about delivery.`);
+          renderSummary(o);
+        } else {
+          show('failed', 'Payment not completed', cancelled ? 'Payment cancelled' : 'Payment not completed',
+            cancelled ? 'You cancelled the payment, so nothing was charged. Your bag is still saved.' : `${data.message || 'The payment did not go through.'} Nothing has been charged. Your bag is still saved.`);
+        }
+      } catch {
+        show('failed', 'Your order', 'We could not confirm this payment', 'If money left your account, please contact us with your order reference and we will sort it out.');
+      }
+    })();
+  </script>
+</body>
+</html>

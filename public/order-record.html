@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Order record</title></head>
+<body>
+  <!-- Hidden form so Netlify Forms registers "orders". Paid orders are submitted here by the server. -->
+  <form name="orders" method="POST" data-netlify="true" hidden>
+    <input name="order"><input name="status"><input name="total"><textarea name="items"></textarea>
+    <input name="name"><input name="email"><input name="phone"><textarea name="address"></textarea>
+    <textarea name="notes"></textarea><input name="flutterwave_transaction">
+  </form>
+</body>
+</html>
