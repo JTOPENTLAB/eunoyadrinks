@@ -342,6 +342,7 @@ body.is-loaded .hero .arch img { transform: scale(1); }
 
 /* ---------- Colour Studio ---------- */
 .studio { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 6vw, 110px); align-items: start; padding: clamp(100px, 13vw, 170px) var(--gutter); background: var(--paper); max-width: 100%; }
+.studio[hidden] { display: none; }
 .studio__preview { position: sticky; top: 110px; text-align: center; }
 .studio__can { width: min(100%, 320px); height: auto; filter: drop-shadow(0 30px 40px rgba(40, 20, 20, .35)); }
 .studio__body { transition: fill .9s var(--ease); }
