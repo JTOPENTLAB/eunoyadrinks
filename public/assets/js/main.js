@@ -233,27 +233,8 @@
     });
   }
 
-  /* ---------- Colour Studio preview ---------- */
-  const picker = $('.js-color');
-  const hex = $('.js-hex');
-  const canBody = $('.studio__body');
-  const can = $('.studio__can');
-  const applyColour = (v) => {
-    canBody.setAttribute('fill', v);
-    const n = parseInt(v.slice(1), 16);
-    const lumi = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-    can.classList.toggle('is-light', lumi > 0.62);
-  };
-  picker.addEventListener('input', () => { hex.value = picker.value.toUpperCase(); applyColour(picker.value); });
-  hex.addEventListener('input', () => {
-    let v = hex.value.trim();
-    if (!v.startsWith('#')) v = `#${v}`;
-    if (/^#[0-9a-f]{6}$/i.test(v)) { picker.value = v.toLowerCase(); applyColour(v); }
-  });
-
   /* ---------- Forms (Netlify Forms) ---------- */
   const messages = {
-    'colour-request': 'Thank you. We have received your colour request. We will confirm colour feasibility, minimum quantity, pricing and lead time before accepting a custom order.',
     'first-release': 'Thank you. You are on the list for the first Aevora release.',
   };
   $$('form[data-netlify]').forEach((form) => {
@@ -274,7 +255,6 @@
         status.textContent = messages[form.getAttribute('name')];
         status.classList.add('is-ok');
         form.reset();
-        if (picker) { picker.value = '#8c0718'; hex.value = '#8C0718'; applyColour('#8c0718'); }
       } catch {
         status.textContent = 'Sorry, that did not send. Please try again in a moment.';
       } finally {

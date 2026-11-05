@@ -14,7 +14,7 @@ Then open http://localhost:8080.
 
 ## Deploy
 
-The site is set up for Netlify (`netlify.toml` publishes only the `public/` folder, so `brand-docs/` is never put online). Both forms, *Colour Studio* and *First Release*, use Netlify Forms, so submissions appear under **Forms** in the Netlify dashboard once the site is deployed there. Point the `aevoradrinks.com` domain at the Netlify site under **Domain management**.
+The site is set up for Netlify (`netlify.toml` publishes only the `public/` folder, so `brand-docs/` is never put online). The *First Release* sign-up form uses Netlify Forms, so submissions appear under **Forms** in the Netlify dashboard once the site is deployed there. Point the `aevoradrinks.com` domain at the Netlify site under **Domain management**.
 
 ## Brand documents
 
