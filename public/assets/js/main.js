@@ -233,11 +233,8 @@
     });
   }
 
-  /* ---------- Forms (Netlify Forms) ---------- */
-  const messages = {
-    'first-release': 'Thank you. You are on the list for the first Aevora release.',
-  };
-  $$('form[data-netlify]:not(.preorder__form)').forEach((form) => {
+  /* ---------- First Release sign-up (stored by /api/signup, also sent to Netlify Forms) ---------- */
+  $$('form[name="first-release"]').forEach((form) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = $('.form__status', form);
@@ -246,17 +243,18 @@
       status.textContent = 'Sending…';
       btn.disabled = true;
       try {
-        const hasFile = form.enctype === 'multipart/form-data';
-        const data = new FormData(form);
-        const res = await fetch('/', hasFile
-          ? { method: 'POST', body: data }
-          : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
-        if (!res.ok) throw new Error(res.status);
-        status.textContent = messages[form.getAttribute('name')];
+        const res = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: form.elements.email.value, 'bot-field': form.elements['bot-field'].value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Sorry, that did not send. Please try again in a moment.');
+        status.textContent = data.alreadySignedUp ? 'You are already on the list. We will be in touch.' : 'Thank you. You are on the list for the first Aevora release.';
         status.classList.add('is-ok');
         form.reset();
-      } catch {
-        status.textContent = 'Sorry, that did not send. Please try again in a moment.';
+      } catch (err) {
+        status.textContent = err.message;
       } finally {
         btn.disabled = false;
       }

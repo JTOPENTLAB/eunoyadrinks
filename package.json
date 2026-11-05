@@ -10,6 +10,6 @@
     "@netlify/functions": "^4.0.0"
   },
   "scripts": {
-    "test": "node --experimental-test-module-mocks --test tests/checkout.test.mjs"
+    "test": "node --experimental-test-module-mocks --test 'tests/*.test.mjs'"
   }
 }
