@@ -569,3 +569,29 @@ body.bag-open .bag { transform: none; }
   .bag__view, .bag__head { padding-left: 20px; padding-right: 20px; }
   .checkout .form__row { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- Shop: touch & small-screen compatibility ---------- */
+.bag { padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.bag__head { padding-top: max(24px, env(safe-area-inset-top)); }
+@media (hover: none), (max-width: 900px) {
+  .currency select { font-size: 16px; letter-spacing: 0; padding: 9px 26px 9px 10px; }
+  .qty--small button { width: 40px; height: 40px; }
+  .buy .swatch { width: 40px; height: 40px; }
+  .bag-line__remove { padding: 10px 0; }
+}
+@media (max-width: 360px) {
+  .nav { gap: 8px; }
+  .nav__tools { gap: 6px; }
+  .nav__brand { font-size: 22px; }
+  .currency select { padding: 9px 20px 9px 6px; background-position: right 6px center; }
+  .bag-btn, .nav__burger { width: 40px; height: 40px; }
+  .packs { grid-template-columns: 1fr; }
+  .pack { grid-template-columns: 1fr auto; align-items: center; text-align: left; padding: 12px; }
+  .bag-line { grid-template-columns: 52px 1fr; }
+  .bag-line img { width: 52px; height: 78px; }
+  .bag-line__price { grid-column: 2; justify-items: start; text-align: left; display: flex; gap: 16px; align-items: center; }
+  .checkout .form__row { grid-template-columns: 1fr; }
+}
+.nav__burger, .bag-btn, .currency { flex: none; }
+.nav__brand { padding: 4px 0; }
+@media (max-width: 300px) { .buy .swatches { gap: 8px; } .nav__brand { font-size: 20px; } }
