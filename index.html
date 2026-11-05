@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aevora — Botanical Drinks, Slowly Made</title>
+  <meta name="description" content="Aevora crafts premium botanical drinks in tactile, vintage-engraved cans. Meet CALM (Yuzu & Elderflower, zero alcohol) and CHILL (Hibiscus & Ginger Zest, 3.5% ALC/VOL).">
+  <link rel="canonical" href="https://aevoradrinks.com/">
+  <meta name="theme-color" content="#120e0f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aevoradrinks.com/">
+  <meta property="og:title" content="Aevora — Botanical Drinks, Slowly Made">
+  <meta property="og:description" content="CALM and CHILL: premium botanical drinks in tactile, vintage-engraved cans.">
+  <meta property="og:image" content="https://aevoradrinks.com/assets/img/calm-midnight-navy-night.webp">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__curtain preloader__curtain--top"></div>
+    <div class="preloader__curtain preloader__curtain--bottom"></div>
+    <div class="preloader__inner">
+      <svg class="preloader__ring" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" />
+        <circle cx="100" cy="100" r="84" class="thin" />
+      </svg>
+      <div class="preloader__word" data-split>aevora</div>
+      <div class="preloader__est">Botanical &middot; Est. 2026</div>
+    </div>
+  </div>
+
+  <!-- Age notice -->
+  <div class="agegate" role="dialog" aria-modal="true" aria-labelledby="agegate-title" hidden>
+    <div class="agegate__card">
+      <svg class="ornament" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="eyebrow">Welcome to Aevora</p>
+      <h2 id="agegate-title">Are you of legal drinking age<br>in your country?</h2>
+      <p class="agegate__note">CHILL contains alcohol (3.5% ALC/VOL). CALM is alcohol-free.</p>
+      <div class="agegate__actions">
+        <button class="btn btn--gold" data-age="yes">Yes, enter</button>
+        <button class="btn btn--ghost" data-age="no">Not yet</button>
+      </div>
+      <p class="agegate__under" hidden>Thank you for your honesty. Please come back when you are of legal drinking age.</p>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a href="#top" class="nav__brand" aria-label="Aevora home">aevora</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#collection">Collection</a>
+      <a href="#calm">CALM</a>
+      <a href="#chill">CHILL</a>
+      <a href="#craft">The Craft</a>
+      <a href="#studio">Colour Studio</a>
+    </nav>
+    <a href="#release" class="btn btn--outline nav__cta">First Release</a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#collection">Collection</a>
+    <a href="#calm">CALM</a>
+    <a href="#chill">CHILL</a>
+    <a href="#craft">The Craft</a>
+    <a href="#studio">Colour Studio</a>
+    <a href="#release">First Release</a>
+  </div>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <svg class="hero__frame" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="14" y="14" width="972" height="572" rx="2" />
+        <rect x="26" y="26" width="948" height="548" rx="2" class="thin" />
+      </svg>
+
+      <div class="hero__copy">
+        <p class="eyebrow reveal-hero">Botanical drinks &middot; Slowly made</p>
+        <h1 class="hero__word" aria-label="aevora"><span data-split>aevora</span></h1>
+        <p class="hero__lede reveal-hero">Two botanical drinks in engraved cans with raised lettering you can feel. One is zero alcohol and one is lightly fermented.</p>
+        <div class="hero__actions reveal-hero">
+          <a href="#collection" class="btn btn--gold">Discover the collection</a>
+          <a href="#studio" class="btn btn--ghost">Request a colour</a>
+        </div>
+      </div>
+
+      <div class="hero__cans">
+        <figure class="arch arch--left" data-parallax="0.08">
+          <img src="assets/img/calm-midnight-navy-night.webp" alt="Aevora CALM can in Midnight Navy with seafoam afterglow" width="760" height="1153">
+        </figure>
+        <figure class="arch arch--right" data-parallax="-0.06">
+          <img src="assets/img/chill-vintage-onyx.webp" alt="Aevora CHILL can in Vintage Onyx with deep red stamp" width="760" height="1127">
+        </figure>
+      </div>
+
+      <a href="#manifesto" class="hero__scroll" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track">
+        <span>Yuzu</span><i>&#10022;</i><span>Elderflower</span><i>&#10022;</i><span>Hibiscus</span><i>&#10022;</i><span>Ginger Zest</span><i>&#10022;</i><span>Tactile Engraving</span><i>&#10022;</i><span>Seafoam Afterglow</span><i>&#10022;</i><span>330 ml</span><i>&#10022;</i>
+        <span>Yuzu</span><i>&#10022;</i><span>Elderflower</span><i>&#10022;</i><span>Hibiscus</span><i>&#10022;</i><span>Ginger Zest</span><i>&#10022;</i><span>Tactile Engraving</span><i>&#10022;</i><span>Seafoam Afterglow</span><i>&#10022;</i><span>330 ml</span><i>&#10022;</i>
+      </div>
+    </div>
+
+    <!-- Manifesto -->
+    <section class="manifesto" id="manifesto">
+      <svg class="ornament reveal" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="manifesto__text reveal-words">Aevora is made for the pause between moments. Botanicals are steeped slowly and poured into cans <em>engraved like heirlooms</em>, with raised lettering for your fingertips to read.</p>
+      <p class="signature reveal">— The House of Aevora</p>
+    </section>
+
+    <!-- Collection -->
+    <section class="collection" id="collection">
+      <header class="section-head reveal">
+        <p class="eyebrow">The Collection</p>
+        <h2>Two rituals, <em>one house</em></h2>
+      </header>
+
+      <div class="collection__grid">
+        <article class="product-card reveal" data-tilt>
+          <div class="product-card__media">
+            <img src="assets/img/calm-porcelain-ivory-day.webp" alt="Aevora CALM in Porcelain Ivory" loading="lazy" width="760" height="1153">
+          </div>
+          <div class="product-card__body">
+            <p class="product-card__num">No. 01</p>
+            <h3>CALM</h3>
+            <p class="product-card__flavour">Yuzu &amp; Elderflower</p>
+            <p>A bright, floral pour with zero alcohol. The can glows pearl-seafoam after dark.</p>
+            <ul class="specs"><li>Zero alcohol</li><li>330 ml</li><li>Six colourways</li></ul>
+            <a href="#calm" class="link-arrow">Explore CALM</a>
+          </div>
+        </article>
+
+        <article class="product-card product-card--dark reveal" data-tilt>
+          <div class="product-card__media">
+            <img src="assets/img/chill-hibiscus-pink.webp" alt="Aevora CHILL in Deep Hibiscus Pink" loading="lazy" width="760" height="1127">
+          </div>
+          <div class="product-card__body">
+            <p class="product-card__num">No. 02</p>
+            <h3>CHILL</h3>
+            <p class="product-card__flavour">Hibiscus &amp; Ginger Zest</p>
+            <p>A craft botanical drink, naturally fermented. Hibiscus brings colour and ginger brings warmth.</p>
+            <ul class="specs"><li>3.5% ALC/VOL</li><li>330 ml</li><li>Six colourways</li></ul>
+            <a href="#chill" class="link-arrow">Explore CHILL</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CALM -->
+    <section class="calm" id="calm" data-mode="day">
+      <div class="calm__bg" aria-hidden="true"></div>
+      <div class="calm__inner">
+        <div class="calm__stage reveal">
+          <div class="calm__halo" aria-hidden="true"></div>
+          <figure class="arch arch--tall">
+            <img class="calm__img" src="assets/img/calm-vintage-ruby-day.webp" alt="Aevora CALM in Vintage Ruby, daylight" width="760" height="1153">
+          </figure>
+        </div>
+
+        <div class="calm__copy">
+          <p class="eyebrow reveal">No. 01 &middot; Zero Alcohol</p>
+          <h2 class="display reveal">CALM</h2>
+          <p class="calm__flavour reveal">Yuzu &amp; Elderflower</p>
+          <p class="reveal">In daylight the yuzu and elderflower engraving shines warm champagne gold. After dark the botanicals give off a soft pearl-seafoam glow.</p>
+
+          <div class="toggle reveal" role="group" aria-label="Lighting">
+            <button class="toggle__btn is-active" data-mode="day" aria-pressed="true">Daylight</button>
+            <button class="toggle__btn" data-mode="night" aria-pressed="false">Afterglow</button>
+            <span class="toggle__thumb" aria-hidden="true"></span>
+          </div>
+
+          <p class="swatch-label reveal">Colourway &mdash; <span class="calm__name">Vintage Ruby</span></p>
+          <div class="swatches reveal" role="radiogroup" aria-label="CALM colourways">
+            <button class="swatch is-active" role="radio" aria-checked="true" style="--c:#8C0718" data-key="vintage-ruby" data-name="Vintage Ruby" aria-label="Vintage Ruby"></button>
+            <button class="swatch" role="radio" aria-checked="false" style="--c:#C89EAF" data-key="rose-lilac" data-name="Rose Lilac" aria-label="Rose Lilac"></button>
+            <button class="swatch" role="radio" aria-checked="false" style="--c:#F2ECE2" data-key="porcelain-ivory" data-name="Porcelain Ivory" aria-label="Porcelain Ivory"></button>
+            <button class="swatch" role="radio" aria-checked="false" style="--c:#111112" data-key="vintage-onyx" data-name="Vintage Onyx" aria-label="Vintage Onyx"></button>
+            <button class="swatch" role="radio" aria-checked="false" style="--c:#3E123C" data-key="vintage-aubergine" data-name="Vintage Aubergine" aria-label="Vintage Aubergine"></button>
+            <button class="swatch" role="radio" aria-checked="false" style="--c:#101D32" data-key="midnight-navy" data-name="Midnight Navy" aria-label="Midnight Navy"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHILL -->
+    <section class="chill" id="chill">
+      <header class="section-head section-head--light reveal">
+        <p class="eyebrow">No. 02 &middot; 3.5% ALC/VOL</p>
+        <h2><span class="display">CHILL</span><br><em>Hibiscus &amp; Ginger Zest</em></h2>
+        <p class="section-head__lede">Each can is engraved all the way round with hibiscus blooms, palms and a coastal scene, framed around the deep red stamp. Naturally fermented and best served chilled.</p>
+      </header>
+
+      <div class="chill__rail" tabindex="0" aria-label="CHILL colourways, scroll horizontally">
+        <figure class="chill__item reveal" data-tilt><img src="assets/img/chill-vintage-onyx.webp" alt="CHILL in Vintage Onyx" loading="lazy" width="760" height="1127"><figcaption><span>01</span>Vintage Onyx</figcaption></figure>
+        <figure class="chill__item reveal" data-tilt><img src="assets/img/chill-midnight-navy.webp" alt="CHILL in Midnight Navy" loading="lazy" width="760" height="1127"><figcaption><span>02</span>Midnight Navy</figcaption></figure>
+        <figure class="chill__item reveal" data-tilt><img src="assets/img/chill-antique-silver.webp" alt="CHILL in Antique Silver Chrome" loading="lazy" width="760" height="1127"><figcaption><span>03</span>Antique Silver Chrome</figcaption></figure>
+        <figure class="chill__item reveal" data-tilt><img src="assets/img/chill-hibiscus-pink.webp" alt="CHILL in Deep Hibiscus Pink" loading="lazy" width="760" height="1127"><figcaption><span>04</span>Deep Hibiscus Pink</figcaption></figure>
+        <figure class="chill__item reveal" data-tilt><img src="assets/img/chill-champagne-blush.webp" alt="CHILL in Champagne Blush" loading="lazy" width="760" height="1127"><figcaption><span>05</span>Champagne Blush</figcaption></figure>
+        <figure class="chill__item reveal" data-tilt><img src="assets/img/chill-moonstone-lilac.webp" alt="CHILL in Moonstone Lilac" loading="lazy" width="760" height="1127"><figcaption><span>06</span>Moonstone Lilac</figcaption></figure>
+      </div>
+      <div class="chill__progress" aria-hidden="true"><span></span></div>
+      <p class="chill__base reveal">Chilled &nbsp;&bull;&nbsp; Naturally fermented &nbsp;&bull;&nbsp; Botanical ritual</p>
+    </section>
+
+    <!-- Craft -->
+    <section class="craft" id="craft">
+      <header class="section-head reveal">
+        <p class="eyebrow">The Craft</p>
+        <h2>Made to be <em>held</em>, not just seen</h2>
+      </header>
+      <ol class="craft__list">
+        <li class="craft__item reveal">
+          <span class="craft__num">I</span>
+          <h3>Botanicals, steeped slowly</h3>
+          <p>Yuzu, elderflower, hibiscus and ginger, each chosen for a clear, honest flavour you can taste in the glass.</p>
+        </li>
+        <li class="craft__item reveal">
+          <span class="craft__num">II</span>
+          <h3>Engraved like an heirloom</h3>
+          <p>Fine-line illustration in the style of vintage engraving, with gold shading and the lettering standing out from the can.</p>
+        </li>
+        <li class="craft__item reveal">
+          <span class="craft__num">III</span>
+          <h3>Lettering you can feel</h3>
+          <p>The name, flavour and botanicals are raised from the surface, so you can read the can with your fingertips.</p>
+        </li>
+        <li class="craft__item reveal">
+          <span class="craft__num">IV</span>
+          <h3>An afterglow for evening</h3>
+          <p>On CALM, only the botanicals glow a soft pearl-seafoam once the lights go down.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Quote band -->
+    <section class="quote">
+      <div class="quote__img" data-parallax="0.12" aria-hidden="true"></div>
+      <blockquote class="reveal">
+        <p>&ldquo;Some things should be savoured slowly.&rdquo;</p>
+        <cite>The Aevora philosophy</cite>
+      </blockquote>
+    </section>
+
+    <!-- Colour Studio -->
+    <section class="studio" id="studio">
+      <div class="studio__preview reveal">
+        <svg class="studio__can" viewBox="0 0 200 380" role="img" aria-label="Preview of your requested CALM colour">
+          <defs>
+            <linearGradient id="canShade" x1="0" x2="1">
+              <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+              <stop offset=".18" stop-color="#000" stop-opacity=".05"/>
+              <stop offset=".32" stop-color="#fff" stop-opacity=".28"/>
+              <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".8" stop-color="#000" stop-opacity=".2"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".6"/>
+            </linearGradient>
+            <linearGradient id="rim" x1="0" x2="1">
+              <stop offset="0" stop-color="#6d6a66"/><stop offset=".35" stop-color="#e9e5df"/><stop offset=".7" stop-color="#9a958e"/><stop offset="1" stop-color="#55524e"/>
+            </linearGradient>
+          </defs>
+          <path d="M40 34 Q42 22 60 20 H140 Q158 22 160 34 L164 56 V330 Q164 350 150 356 H50 Q36 350 36 330 V56 Z" class="studio__body" fill="#8C0718"/>
+          <path d="M40 34 Q42 22 60 20 H140 Q158 22 160 34 L164 56 V330 Q164 350 150 356 H50 Q36 350 36 330 V56 Z" fill="url(#canShade)"/>
+          <ellipse cx="100" cy="22" rx="60" ry="8" fill="url(#rim)"/>
+          <rect x="36" y="348" width="128" height="14" rx="7" fill="url(#rim)"/>
+          <text x="100" y="118" text-anchor="middle" class="studio__wm">aevora</text>
+          <text x="100" y="168" text-anchor="middle" class="studio__pn">CALM</text>
+          <text x="100" y="192" text-anchor="middle" class="studio__fl">YUZU &amp; ELDERFLOWER</text>
+          <g class="studio__bot" transform="translate(100 270)">
+            <circle r="26" fill="none" stroke-width="1.5"/>
+            <circle r="16" fill="none" stroke-width="1"/>
+            <path d="M-40 10 Q-20 -30 0 -36 Q20 -30 40 10" fill="none" stroke-width="1.2"/>
+          </g>
+          <text x="100" y="330" text-anchor="middle" class="studio__fl">ZERO ALCOHOL</text>
+        </svg>
+        <p class="studio__hint">This screen preview is only a guide. The approved physical sample sets the final colour.</p>
+      </div>
+
+      <div class="studio__form-wrap">
+        <header class="section-head section-head--left reveal">
+          <p class="eyebrow">Colour Studio</p>
+          <h2>Request a <em>colour</em></h2>
+          <p class="section-head__lede">Would you like CALM in a shade of your own? Tell us the colour you have in mind. We'll check it can be made and get back to you with minimum quantity, pricing and lead time before any custom order is accepted.</p>
+        </header>
+
+        <form class="form reveal" name="colour-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+          <input type="hidden" name="form-name" value="colour-request">
+          <p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
+
+          <div class="form__row">
+            <label class="field">
+              <span>Shade name</span>
+              <input type="text" name="shade" placeholder="e.g. Emerald Velvet" required>
+            </label>
+            <label class="field field--color">
+              <span>HEX (a visual preference)</span>
+              <div class="color-input">
+                <input type="color" value="#8c0718" aria-label="Pick a colour" class="js-color">
+                <input type="text" name="hex" value="#8C0718" pattern="^#?[0-9A-Fa-f]{6}$" class="js-hex" aria-label="HEX value">
+              </div>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Reference image (optional)</span>
+            <input type="file" name="reference" accept="image/*">
+          </label>
+
+          <div class="form__row">
+            <label class="field">
+              <span>Quantity (cans)</span>
+              <input type="number" name="quantity" min="1" placeholder="e.g. 2,400" required>
+            </label>
+            <label class="field">
+              <span>Destination</span>
+              <input type="text" name="destination" placeholder="City, country" required>
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="field">
+              <span>Your name</span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Preferred timing</span>
+            <select name="timing">
+              <option>Flexible</option>
+              <option>Within 3 months</option>
+              <option>3–6 months</option>
+              <option>6+ months</option>
+            </select>
+          </label>
+
+          <p class="form__fine">Custom colours depend on coating availability, sampling, minimum order quantities and approval. A HEX value tells us the look you want; it is not an exact ink match.</p>
+
+          <button type="submit" class="btn btn--gold btn--wide">Send colour request</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- First release -->
+    <section class="release" id="release">
+      <svg class="ornament reveal" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
+      <p class="eyebrow reveal">The First Release</p>
+      <h2 class="reveal">Be the first to <em>taste</em> Aevora</h2>
+      <p class="release__lede reveal">Join the list to hear about the first release, tasting evenings and new colourways before anyone else.</p>
+      <form class="release__form reveal" name="first-release" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="first-release">
+        <p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
+        <label class="sr-only" for="release-email">Email address</label>
+        <input id="release-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button type="submit" class="btn btn--gold">Join the list</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__word" aria-hidden="true">aevora</div>
+    <div class="footer__cols">
+      <div>
+        <p class="eyebrow">House</p>
+        <a href="#collection">Collection</a>
+        <a href="#craft">The Craft</a>
+        <a href="#studio">Colour Studio</a>
+      </div>
+      <div>
+        <p class="eyebrow">Drinks</p>
+        <a href="#calm">CALM &middot; Yuzu &amp; Elderflower</a>
+        <a href="#chill">CHILL &middot; Hibiscus &amp; Ginger Zest</a>
+      </div>
+      <div>
+        <p class="eyebrow">Visit</p>
+        <a href="https://aevoradrinks.com">aevoradrinks.com</a>
+      </div>
+    </div>
+    <div class="footer__base">
+      <p>&copy; <span class="js-year">2026</span> Aevora. All rights reserved.</p>
+      <p>Please enjoy CHILL responsibly. For adults of legal drinking age only.</p>
+    </div>
+  </footer>
+
+  <!-- Shared SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="flourish" viewBox="0 0 240 24">
+      <path d="M4 12 H92 M148 12 H236" />
+      <path d="M92 12 C102 2, 112 2, 120 12 C128 22, 138 22, 148 12" />
+      <path d="M92 12 C102 22, 112 22, 120 12 C128 2, 138 2, 148 12" />
+      <circle cx="120" cy="12" r="2.5" />
+      <circle cx="4" cy="12" r="1.5" /><circle cx="236" cy="12" r="1.5" />
+    </symbol>
+  </svg>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
