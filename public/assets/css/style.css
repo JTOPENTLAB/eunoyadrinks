@@ -340,20 +340,7 @@ body.is-loaded .hero .arch img { transform: scale(1); }
 .quote p { font-size: clamp(40px, 6vw, 96px); line-height: 1.05; font-style: italic; margin: 0 0 30px; }
 .quote cite { font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-light); }
 
-/* ---------- Colour Studio ---------- */
-.studio { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 6vw, 110px); align-items: start; padding: clamp(100px, 13vw, 170px) var(--gutter); background: var(--paper); max-width: 100%; }
-.studio[hidden] { display: none; }
-.studio__preview { position: sticky; top: 110px; text-align: center; }
-.studio__can { width: min(100%, 320px); height: auto; filter: drop-shadow(0 30px 40px rgba(40, 20, 20, .35)); }
-.studio__body { transition: fill .9s var(--ease); }
-.studio__wm { font-family: var(--didone); font-size: 32px; fill: var(--gold-light); }
-.studio__pn { font-family: var(--didone); font-size: 46px; fill: var(--gold-light); }
-.studio__fl { font-family: var(--sans); font-size: 8px; letter-spacing: 2.4px; fill: var(--gold-light); }
-.studio__bot { stroke: var(--gold-light); }
-.studio__can.is-light .studio__wm, .studio__can.is-light .studio__pn, .studio__can.is-light .studio__fl { fill: #2a1d1f; }
-.studio__can.is-light .studio__bot { stroke: #8a6a35; }
-.studio__hint { font-size: 15px; color: var(--muted); font-style: italic; max-width: 300px; margin: 18px auto 0; }
-
+/* ---------- Forms ---------- */
 .form { display: grid; gap: 22px; }
 .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .field { display: grid; gap: 8px; }
@@ -404,9 +391,7 @@ body.is-loaded .hero .arch img { transform: scale(1); }
   .nav__burger { display: block; }
   .hero { grid-template-columns: 1fr; padding-top: 120px; text-align: left; }
   .hero__cans { height: 110vw; max-height: 620px; }
-  .calm__inner, .studio { grid-template-columns: 1fr; }
-  .studio__preview { position: relative; top: 0; }
-  .studio__can { width: 220px; }
+  .calm__inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .product-card { grid-template-columns: 1fr; }

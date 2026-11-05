@@ -60,7 +60,6 @@
       <a href="#chill">CHILL</a>
       <a href="#shop">Shop</a>
       <a href="#craft">The Craft</a>
-      <!-- COLOUR STUDIO HIDDEN: <a href="#studio">Colour Studio</a> -->
     </nav>
     <div class="nav__tools">
       <label class="currency" aria-label="Currency">
@@ -84,7 +83,6 @@
     <a href="#chill">CHILL</a>
     <a href="#shop">Shop</a>
     <a href="#craft">The Craft</a>
-    <!-- COLOUR STUDIO HIDDEN: <a href="#studio">Colour Studio</a> -->
     <a href="#release">First Release</a>
   </div>
 
@@ -105,7 +103,6 @@
         <div class="hero__actions reveal-hero">
           <a href="#collection" class="btn btn--gold">Discover the collection</a>
           <a href="#release" class="btn btn--ghost">Join the first release</a>
-          <!-- COLOUR STUDIO HIDDEN: <a href="#studio" class="btn btn--ghost">Request a colour</a> -->
         </div>
       </div>
 
@@ -280,111 +277,6 @@
       </blockquote>
     </section>
 
-    <!-- Colour Studio -->
-    <!-- COLOUR STUDIO HIDDEN: remove the "hidden" attribute below and restore the commented links to show it again -->
-    <section class="studio" id="studio" hidden>
-      <div class="studio__preview reveal">
-        <svg class="studio__can" viewBox="0 0 200 380" role="img" aria-label="Preview of your requested CALM colour">
-          <defs>
-            <linearGradient id="canShade" x1="0" x2="1">
-              <stop offset="0" stop-color="#000" stop-opacity=".55"/>
-              <stop offset=".18" stop-color="#000" stop-opacity=".05"/>
-              <stop offset=".32" stop-color="#fff" stop-opacity=".28"/>
-              <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
-              <stop offset=".8" stop-color="#000" stop-opacity=".2"/>
-              <stop offset="1" stop-color="#000" stop-opacity=".6"/>
-            </linearGradient>
-            <linearGradient id="rim" x1="0" x2="1">
-              <stop offset="0" stop-color="#6d6a66"/><stop offset=".35" stop-color="#e9e5df"/><stop offset=".7" stop-color="#9a958e"/><stop offset="1" stop-color="#55524e"/>
-            </linearGradient>
-          </defs>
-          <path d="M40 34 Q42 22 60 20 H140 Q158 22 160 34 L164 56 V330 Q164 350 150 356 H50 Q36 350 36 330 V56 Z" class="studio__body" fill="#8C0718"/>
-          <path d="M40 34 Q42 22 60 20 H140 Q158 22 160 34 L164 56 V330 Q164 350 150 356 H50 Q36 350 36 330 V56 Z" fill="url(#canShade)"/>
-          <ellipse cx="100" cy="22" rx="60" ry="8" fill="url(#rim)"/>
-          <rect x="36" y="348" width="128" height="14" rx="7" fill="url(#rim)"/>
-          <text x="100" y="118" text-anchor="middle" class="studio__wm">aevora</text>
-          <text x="100" y="168" text-anchor="middle" class="studio__pn">CALM</text>
-          <text x="100" y="192" text-anchor="middle" class="studio__fl">YUZU &amp; ELDERFLOWER</text>
-          <g class="studio__bot" transform="translate(100 270)">
-            <circle r="26" fill="none" stroke-width="1.5"/>
-            <circle r="16" fill="none" stroke-width="1"/>
-            <path d="M-40 10 Q-20 -30 0 -36 Q20 -30 40 10" fill="none" stroke-width="1.2"/>
-          </g>
-          <text x="100" y="330" text-anchor="middle" class="studio__fl">ZERO ALCOHOL</text>
-        </svg>
-        <p class="studio__hint">This screen preview is only a guide. The approved physical sample sets the final colour.</p>
-      </div>
-
-      <div class="studio__form-wrap">
-        <header class="section-head section-head--left reveal">
-          <p class="eyebrow">Colour Studio</p>
-          <h2>Request a <em>colour</em></h2>
-          <p class="section-head__lede">Would you like CALM in a shade of your own? Tell us the colour you have in mind. We'll check it can be made and get back to you with minimum quantity, pricing and lead time before any custom order is accepted.</p>
-        </header>
-
-        <form class="form reveal" name="colour-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
-          <input type="hidden" name="form-name" value="colour-request">
-          <p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
-
-          <div class="form__row">
-            <label class="field">
-              <span>Shade name</span>
-              <input type="text" name="shade" placeholder="e.g. Emerald Velvet" required>
-            </label>
-            <label class="field field--color">
-              <span>HEX (a visual preference)</span>
-              <div class="color-input">
-                <input type="color" value="#8c0718" aria-label="Pick a colour" class="js-color">
-                <input type="text" name="hex" value="#8C0718" pattern="^#?[0-9A-Fa-f]{6}$" class="js-hex" aria-label="HEX value">
-              </div>
-            </label>
-          </div>
-
-          <label class="field">
-            <span>Reference image (optional)</span>
-            <input type="file" name="reference" accept="image/*">
-          </label>
-
-          <div class="form__row">
-            <label class="field">
-              <span>Quantity (cans)</span>
-              <input type="number" name="quantity" min="1" placeholder="e.g. 2,400" required>
-            </label>
-            <label class="field">
-              <span>Destination</span>
-              <input type="text" name="destination" placeholder="City, country" required>
-            </label>
-          </div>
-
-          <div class="form__row">
-            <label class="field">
-              <span>Your name</span>
-              <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label class="field">
-              <span>Email</span>
-              <input type="email" name="email" autocomplete="email" required>
-            </label>
-          </div>
-
-          <label class="field">
-            <span>Preferred timing</span>
-            <select name="timing">
-              <option>Flexible</option>
-              <option>Within 3 months</option>
-              <option>3–6 months</option>
-              <option>6+ months</option>
-            </select>
-          </label>
-
-          <p class="form__fine">Custom colours depend on coating availability, sampling, minimum order quantities and approval. A HEX value tells us the look you want; it is not an exact ink match.</p>
-
-          <button type="submit" class="btn btn--gold btn--wide">Send colour request</button>
-          <p class="form__status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
     <!-- First release -->
     <section class="release" id="release">
       <svg class="ornament reveal" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
@@ -457,7 +349,6 @@
         <p class="eyebrow">House</p>
         <a href="#collection">Collection</a>
         <a href="#craft">The Craft</a>
-        <!-- COLOUR STUDIO HIDDEN: <a href="#studio">Colour Studio</a> -->
       </div>
       <div>
         <p class="eyebrow">Drinks</p>
