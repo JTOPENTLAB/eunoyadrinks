@@ -237,7 +237,7 @@
   const messages = {
     'first-release': 'Thank you. You are on the list for the first Aevora release.',
   };
-  $$('form[data-netlify]').forEach((form) => {
+  $$('form[data-netlify]:not(.preorder__form)').forEach((form) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = $('.form__status', form);

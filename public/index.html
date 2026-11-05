@@ -59,6 +59,7 @@
       <a href="#calm">CALM</a>
       <a href="#chill">CHILL</a>
       <a href="#shop">Shop</a>
+      <a href="#preorder">Pre-order</a>
       <a href="#craft">The Craft</a>
     </nav>
     <div class="nav__tools">
@@ -82,6 +83,7 @@
     <a href="#calm">CALM</a>
     <a href="#chill">CHILL</a>
     <a href="#shop">Shop</a>
+    <a href="#preorder">Pre-order</a>
     <a href="#craft">The Craft</a>
     <a href="#release">First Release</a>
   </div>
@@ -238,6 +240,54 @@
       <p class="shop__fine reveal">Payments are processed securely by Flutterwave. CHILL contains alcohol and is sold only to adults of legal drinking age.</p>
     </section>
 
+    <!-- Pre-order -->
+    <section class="preorder" id="preorder">
+      <header class="section-head reveal">
+        <p class="eyebrow">Pre-order</p>
+        <h2>Reserve the <em>first</em> cans</h2>
+        <p class="section-head__lede">Choose your drinks, colourways and packs. Nothing is charged now: when your order is ready to ship, we'll email you to confirm the price, delivery and payment.</p>
+      </header>
+
+      <form class="form preorder__form reveal" name="pre-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="pre-order">
+        <p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
+        <textarea name="items" class="hidden-field" tabindex="-1" aria-hidden="true"></textarea>
+
+        <fieldset class="preorder__items">
+          <legend class="eyebrow">Your selection</legend>
+          <div class="js-po-rows"></div>
+          <button type="button" class="link-arrow preorder__add js-po-add">Add another drink</button>
+        </fieldset>
+
+        <div class="form__row">
+          <label class="field"><span>Full name</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="form__row">
+          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="field"><span>City</span><input name="city" autocomplete="address-level2" required></label>
+        </div>
+        <div class="form__row">
+          <label class="field"><span>Country</span>
+            <select name="country" autocomplete="country-name" required>
+              <option>Nigeria</option><option>United Kingdom</option><option>United States</option><option>Ghana</option><option>Other</option>
+            </select>
+          </label>
+          <label class="field"><span>Preferred currency</span>
+            <select name="currency">
+              <option value="NGN">₦ Naira</option><option value="GBP">£ Pounds</option><option value="USD">$ Dollars</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Notes (optional)</span><input name="notes"></label>
+        <label class="check js-po-age" hidden><input type="checkbox" name="age_confirmed" value="yes"> <span>I confirm I am of legal drinking age in my country (CHILL contains alcohol).</span></label>
+
+        <button type="submit" class="btn btn--gold btn--wide">Reserve my pre-order</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+        <p class="form__fine">No payment is taken now. Reserving doesn't commit you to buy, and we'll confirm everything with you before anything ships.</p>
+      </form>
+    </section>
+
     <!-- Craft -->
     <section class="craft" id="craft">
       <header class="section-head reveal">
@@ -353,6 +403,7 @@
       <div>
         <p class="eyebrow">Drinks</p>
         <a href="#shop">Shop</a>
+        <a href="#preorder">Pre-order</a>
         <a href="#calm">CALM &middot; Yuzu &amp; Elderflower</a>
         <a href="#chill">CHILL &middot; Hibiscus &amp; Ginger Zest</a>
       </div>
@@ -380,5 +431,6 @@
 
   <script src="assets/js/main.js" defer></script>
   <script type="module" src="assets/js/shop.js"></script>
+  <script type="module" src="assets/js/preorder.js"></script>
 </body>
 </html>
