@@ -61,42 +61,49 @@ if (form) {
     e.preventDefault();
     status.classList.remove('is-ok');
 
-    const lines = [];
+    const items = [];
     for (const row of rowsEl.children) {
-      const p = PRODUCTS[row.querySelector('.js-po-product').value];
-      const colour = p.colourways[row.querySelector('.js-po-colour').value];
-      const pack = PACKS[row.querySelector('.js-po-pack').value];
       const qty = Number(row.querySelector('.js-po-qty').value);
       if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY_PER_LINE) {
         status.textContent = `Please choose a quantity between 1 and ${MAX_QTY_PER_LINE}.`;
         row.querySelector('.js-po-qty').focus();
         return;
       }
-      lines.push(`${qty} × ${p.name} ${pack.label} (${colour.name})`);
+      items.push({
+        product: row.querySelector('.js-po-product').value,
+        colourway: row.querySelector('.js-po-colour').value,
+        pack: Number(row.querySelector('.js-po-pack').value),
+        qty,
+      });
     }
     if (!form.reportValidity()) return;
     if (hasChill() && !form.elements.age_confirmed.checked) {
       status.textContent = 'Please confirm you are of legal drinking age to pre-order CHILL.';
       return;
     }
-    form.elements.items.value = lines.join('\n');
 
     btn.disabled = true;
     status.textContent = 'Reserving…';
     try {
-      const res = await fetch('/', {
+      const f = form.elements;
+      const res = await fetch('/api/preorder', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items, name: f.name.value, email: f.email.value, phone: f.phone.value, city: f.city.value,
+          country: f.country.value, currency: f.currency.value, notes: f.notes.value,
+          ageConfirmed: f.age_confirmed.checked, 'bot-field': f['bot-field'].value,
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
-      status.textContent = 'Thank you. Your pre-order is reserved. No payment has been taken; we will email you to confirm price, delivery and payment before anything ships.';
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Sorry, that did not send. Please try again in a moment.');
+      status.textContent = `Thank you. Your pre-order is reserved (reference ${data.reference}). No payment has been taken; we will email you to confirm price, delivery and payment before anything ships.`;
       status.classList.add('is-ok');
       form.reset();
       rowsEl.innerHTML = '';
       addRow();
-    } catch {
-      status.textContent = 'Sorry, that did not send. Please try again in a moment.';
+    } catch (err) {
+      status.textContent = err.message;
     } finally {
       btn.disabled = false;
     }
