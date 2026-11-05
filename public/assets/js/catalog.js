@@ -55,12 +55,12 @@ export const PRODUCTS = {
     note: '3.5% ALC/VOL · 330 ml cans',
     alcoholic: true,
     colourways: {
-      'vintage-onyx': { name: 'Vintage Onyx', swatch: '#151312', image: 'assets/img/chill-vintage-onyx.webp' },
+      'vintage-onyx': { name: 'Vintage Onyx', swatch: '#151311', image: 'assets/img/chill-vintage-onyx.webp' },
       'midnight-navy': { name: 'Midnight Navy', swatch: '#101A2E', image: 'assets/img/chill-midnight-navy.webp' },
-      'antique-silver': { name: 'Antique Silver Chrome', swatch: '#C1BAAA', image: 'assets/img/chill-antique-silver.webp' },
+      'antique-silver': { name: 'Antique Silver Chrome', swatch: '#BEB6AA', image: 'assets/img/chill-antique-silver.webp' },
       'hibiscus-pink': { name: 'Deep Hibiscus Pink', swatch: '#9D1745', image: 'assets/img/chill-hibiscus-pink.webp' },
       'champagne-blush': { name: 'Champagne Blush', swatch: '#E9C7A9', image: 'assets/img/chill-champagne-blush.webp' },
-      'moonstone-lilac': { name: 'Moonstone Lilac', swatch: '#CCBCCC', image: 'assets/img/chill-moonstone-lilac.webp' },
+      'moonstone-lilac': { name: 'Moonstone Lilac', swatch: '#CCB9CC', image: 'assets/img/chill-moonstone-lilac.webp' },
     },
     prices: {
       4: { NGN: null, GBP: null, USD: null },
