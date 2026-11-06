@@ -83,7 +83,9 @@ function renderOverview() {
     <div><dt>First Release list</dt><dd>${NUM.format(state.signups.length)}</dd><small>email sign-ups</small></div>
     <div><dt>Paid orders</dt><dd>${NUM.format(paid.length)}</dd><small>${revText}</small></div>`;
 
-  const rows = Object.values(PRODUCTS).flatMap((p) => Object.values(p.colourways).map((c) => [p.name, c.name, byColour[`${p.id}|${c.name}`] || 0]));
+  // Every colourway actually reserved, including names retired from the catalogue
+  const rows = Object.entries(byColour).map(([k, n]) => { const [pid, colour] = k.split('|'); return [PRODUCTS[pid]?.name || pid.toUpperCase(), colour, n]; })
+    .sort((a, b) => a[0].localeCompare(b[0]) || b[2] - a[2]);
   const used = rows.filter((r) => r[2] > 0);
   $('#reserved').innerHTML = used.length
     ? `<tr><th>Drink</th><th>Colourway</th><th class="r">Cans</th></tr>${used.map((r) => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="r">${NUM.format(r[2])}</td></tr>`).join('')}

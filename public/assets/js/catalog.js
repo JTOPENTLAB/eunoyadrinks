@@ -55,12 +55,12 @@ export const PRODUCTS = {
     note: '3.5% ALC/VOL · 330 ml cans',
     alcoholic: true,
     colourways: {
-      'vintage-onyx': { name: 'Vintage Onyx', swatch: '#151311', image: 'assets/img/chill-vintage-onyx.webp' },
-      'midnight-navy': { name: 'Midnight Navy', swatch: '#101A2E', image: 'assets/img/chill-midnight-navy.webp' },
-      'antique-silver': { name: 'Antique Silver Chrome', swatch: '#BEB6AA', image: 'assets/img/chill-antique-silver.webp' },
-      'hibiscus-pink': { name: 'Deep Hibiscus Pink', swatch: '#9D1745', image: 'assets/img/chill-hibiscus-pink.webp' },
-      'champagne-blush': { name: 'Champagne Blush', swatch: '#E9C7A9', image: 'assets/img/chill-champagne-blush.webp' },
-      'moonstone-lilac': { name: 'Moonstone Lilac', swatch: '#CCB9CC', image: 'assets/img/chill-moonstone-lilac.webp' },
+      'champagne-peach': { name: 'Champagne Peach', swatch: '#E8C3A2', image: 'assets/img/chill-champagne-peach-day.webp' },
+      'rose-lilac': { name: 'Rose Lilac', swatch: '#BC9DB5', image: 'assets/img/chill-rose-lilac-day.webp' },
+      'raspberry-magenta': { name: 'Raspberry Magenta', swatch: '#941B4C', image: 'assets/img/chill-raspberry-magenta-day.webp' },
+      'antique-silver': { name: 'Antique Silver', swatch: '#AAA79E', image: 'assets/img/chill-antique-silver-day.webp' },
+      'midnight-navy': { name: 'Midnight Navy', swatch: '#10213B', image: 'assets/img/chill-midnight-navy-day.webp' },
+      'onyx-black': { name: 'Onyx Black', swatch: '#151617', image: 'assets/img/chill-onyx-black-day.webp' },
     },
     prices: {
       4: { NGN: null, GBP: null, USD: null },
