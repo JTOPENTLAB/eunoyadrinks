@@ -228,6 +228,10 @@ def product_page(key, articles):
                   "category": "Beverages", "url": SITE + p["path"],
                   "additionalProperty": [{"@type": "PropertyValue", "name": "Alcohol", "value": p["abv"]},
                                          {"@type": "PropertyValue", "name": "Volume", "value": "330 ml"}]}
+    # Google treats Product markup without a price (offers), reviews or rating as an invalid
+    # product snippet. Until a public price is set in PRODUCTS[key]["offers"], leave Product out.
+    if p.get("offers"):
+        product_ld["offers"] = p["offers"]
     hero_day, hero_night = p["img"](p["hero"], "day"), p["img"](p["hero"], "night")
     taste = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in p["taste"])
     moments = "".join(f"<li>{esc(m)}</li>" for m in p["moments"])
@@ -281,7 +285,7 @@ def product_page(key, articles):
     </section>
   </main>
 """
-    return head(p["title"], p["desc"], p["path"], p["img"](p["hero"], "day"), "product", [ORG, product_ld, crumb_ld]) + body
+    return head(p["title"], p["desc"], p["path"], p["img"](p["hero"], "day"), "product", [ORG, crumb_ld] + ([product_ld] if p.get("offers") else [])) + body
 
 
 # ---------------------------------------------------------------- journal
