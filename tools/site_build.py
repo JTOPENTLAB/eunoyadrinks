@@ -367,6 +367,28 @@ def main():
     xml.append("</urlset>")
     write(PUB / "sitemap.xml", "\n".join(xml) + "\n")
     print(f"Built 2 product pages, journal index, {len(articles)} articles, sitemap with {len(urls)} URLs")
+    print(f"Versioned CSS/JS links in {stamp_assets()} HTML files")
+
+
+ASSET_REF = re.compile(r'((?:src|href)="/?assets/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
+
+
+def stamp_assets():
+    """Add ?v=<content hash> to every CSS/JS link so phones never keep a stale copy
+    (/assets/* is served with a one-year immutable cache)."""
+    import hashlib
+    changed = 0
+    for page in PUB.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        def sub(m):
+            f = PUB / m.group(1).split('"', 1)[1].lstrip("/")
+            if not f.exists():
+                return m.group(0)
+            return f'{m.group(1)}?v={hashlib.sha256(f.read_bytes()).hexdigest()[:8]}"'
+        new = ASSET_REF.sub(sub, text)
+        if new != text:
+            page.write_text(new, encoding="utf-8"); changed += 1
+    return changed
 
 
 if __name__ == "__main__":
