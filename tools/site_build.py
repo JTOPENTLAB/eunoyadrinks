@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Build Aevora's SEO pages: /calm/, /chill/, /journal/ (index + articles) and sitemap.xml.
+
+Usage:  python3 tools/site_build.py
+Reads:  content/journal/*.md (front matter + light Markdown; STYLE.md is ignored)
+Writes: public/calm/index.html, public/chill/index.html, public/journal/**, public/sitemap.xml
+No third-party packages needed.
+"""
+import datetime as dt
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PUB = ROOT / "public"
+CONTENT = ROOT / "content" / "journal"
+SITE = "https://aevoradrinks.com"
+BRAND = "Aevora"
+OG_DEFAULT = "/assets/img/og-image.jpg"
+FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600"
+         "&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap")
+
+esc = lambda s: html.escape(str(s), quote=True)
+
+
+# ---------------------------------------------------------------- markdown (small, safe subset)
+def inline(t):
+    t = esc(t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?!\w)", r"<em>\1</em>", t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
+    return t
+
+
+def markdown(md):
+    out, para, items = [], [], []
+    def flush():
+        nonlocal para, items
+        if para:
+            out.append(f"<p>{inline(' '.join(para))}</p>"); para = []
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"); items = []
+    for line in md.splitlines():
+        s = line.strip()
+        if not s:
+            flush(); continue
+        m = re.match(r"^(#{2,3})\s+(.*)$", s)
+        if m:
+            flush()
+            lvl = len(m.group(1))
+            text = m.group(2)
+            hid = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+            out.append(f'<h{lvl} id="{hid}">{inline(text)}</h{lvl}>'); continue
+        if s.startswith("- "):
+            if para:
+                out.append(f"<p>{inline(' '.join(para))}</p>"); para = []
+            items.append(s[2:]); continue
+        if items:
+            flush()
+        para.append(s)
+    flush()
+    return "\n".join(out)
+
+
+def read_article(path):
+    raw = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    if not m:
+        raise ValueError(f"{path.name}: missing front matter")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+    for k in ("title", "description", "date", "keyword"):
+        if not meta.get(k):
+            raise ValueError(f"{path.name}: front matter needs '{k}'")
+    meta["slug"] = path.stem
+    meta["body_md"] = m.group(2)
+    meta["body"] = markdown(m.group(2))
+    words = len(re.findall(r"\w+", m.group(2)))
+    meta["minutes"] = max(2, round(words / 220))
+    meta.setdefault("image", OG_DEFAULT)
+    return meta
+
+
+# ---------------------------------------------------------------- layout
+def head(title, desc, path, image=OG_DEFAULT, og_type="website", jsonld=()):
+    url = SITE + path
+    img = image if image.startswith("http") else SITE + image
+    ld = "".join(f'\n  <script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{url}">
+  <meta name="theme-color" content="#120e0f">
+  <meta property="og:site_name" content="{BRAND}">
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:image" content="{img}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(desc)}">
+  <meta name="twitter:image" content="{img}">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="{FONTS}" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">{ld}
+</head>
+<body class="subpage">
+"""
+
+
+AGEGATE = """  <div class="agegate" role="dialog" aria-modal="true" aria-labelledby="agegate-title" hidden>
+    <div class="agegate__card">
+      <p class="eyebrow">Welcome to Aevora</p>
+      <h2 id="agegate-title">Are you of legal drinking age<br>in your country?</h2>
+      <p class="agegate__note">CHILL contains alcohol (3.5% ALC/VOL). CALM is alcohol-free.</p>
+      <div class="agegate__actions">
+        <button class="btn btn--gold" data-age="yes">Yes, enter</button>
+        <button class="btn btn--ghost" data-age="no">Not yet</button>
+      </div>
+      <p class="agegate__under" hidden>Thank you for your honesty. Please come back when you are of legal drinking age.</p>
+    </div>
+  </div>
+"""
+
+
+def nav(active=""):
+    links = [("/calm/", "CALM"), ("/chill/", "CHILL"), ("/journal/", "Journal"), ("/#preorder", "Pre-order")]
+    a = "".join(f'<a href="{h}"{" aria-current=\"page\"" if active == h else ""}>{t}</a>' for h, t in links)
+    m = "".join(f'<a href="{h}">{t}</a>' for h, t in [("/", "Home")] + links)
+    return f"""  <div class="grain" aria-hidden="true"></div>
+  <header class="nav is-scrolled">
+    <a href="/" class="nav__brand" aria-label="Aevora home">aevora</a>
+    <nav class="nav__links" aria-label="Primary">{a}</nav>
+    <a href="/#preorder" class="btn btn--outline nav__cta">Reserve</a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>{m}</div>
+"""
+
+
+FOOTER = """  <footer class="footer">
+    <div class="footer__word" aria-hidden="true">aevora</div>
+    <div class="footer__cols">
+      <div><p class="eyebrow">Drinks</p><a href="/calm/">CALM &middot; Yuzu &amp; Elderflower</a><a href="/chill/">CHILL &middot; Hibiscus &amp; Ginger Zest</a><a href="/#preorder">Pre-order</a></div>
+      <div><p class="eyebrow">Journal</p>{journal_links}</div>
+      <div><p class="eyebrow">House</p><a href="/">Home</a><a href="/journal/">All articles</a><a href="https://aevoradrinks.com">aevoradrinks.com</a></div>
+    </div>
+    <div class="footer__base">
+      <p>&copy; <span class="js-year">2026</span> Aevora Drinks Limited. All rights reserved.</p>
+      <p>Please enjoy CHILL responsibly. For adults of legal drinking age only.</p>
+    </div>
+  </footer>
+  <script src="/assets/js/page.js" defer></script>
+</body>
+</html>
+"""
+
+
+def crumbs(items):
+    """items: [(name, path)] — renders breadcrumb nav + returns BreadcrumbList JSON-LD."""
+    links = " <span aria-hidden=\"true\">/</span> ".join(
+        f'<a href="{p}">{esc(n)}</a>' if i < len(items) - 1 else f'<span aria-current="page">{esc(n)}</span>'
+        for i, (n, p) in enumerate(items))
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(items)]}
+    return f'<nav class="crumbs" aria-label="Breadcrumb">{links}</nav>', ld
+
+
+ORG = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "legalName": "Aevora Drinks Limited",
+       "url": SITE + "/", "logo": SITE + "/assets/img/logo-mark.png"}
+
+
+# ---------------------------------------------------------------- product pages
+PRODUCTS = {
+    "calm": {
+        "name": "CALM", "flavour": "Yuzu & Elderflower", "abv": "0.0% alcohol", "path": "/calm/",
+        "title": "CALM: Alcohol-Free Yuzu & Elderflower Drink | Aevora",
+        "desc": "CALM is an alcohol-free sparkling botanical drink: bright yuzu, honeyed elderflower and a cool mint finish, in an engraved 330 ml can that glows after dark.",
+        "eyebrow": "No. 01 · Alcohol-free · 330 ml",
+        "lede": "An alcohol-free sparkling botanical drink for the slow end of the day. Bright yuzu first, honeyed elderflower in the middle, and a cool mint finish.",
+        "taste": [("Top", "Bright, fragrant yuzu citrus"), ("Middle", "Soft, honeyed elderflower"), ("Finish", "A cool lift of mint")],
+        "moments": ["The 7pm wind-down", "After-work reset", "Dinners when you are driving", "Gatherings without alcohol"],
+        "facts": [("Alcohol", "0.0% (alcohol-free)"), ("Can", "330 ml sleek aluminium"), ("Finish", "Tactile engraving, raised lettering"), ("After dark", "Botanicals glow pearl-seafoam"), ("Colourways", "Six")],
+        "colours": [("vintage-ruby", "Vintage Ruby"), ("rose-lilac", "Rose Lilac"), ("porcelain-ivory", "Porcelain Ivory"),
+                    ("vintage-onyx", "Vintage Onyx"), ("vintage-aubergine", "Vintage Aubergine"), ("midnight-navy", "Midnight Navy")],
+        "img": lambda k, m: f"/assets/img/calm-{k}-{m}.webp", "h": 1153, "hero": "midnight-navy",
+        "note": "",
+        "related": "what-is-yuzu-sparkling-yuzu-drink",
+    },
+    "chill": {
+        "name": "CHILL", "flavour": "Hibiscus & Ginger Zest", "abv": "3.5% ABV", "path": "/chill/",
+        "title": "CHILL: Hibiscus & Ginger Craft Drink, 3.5% ABV | Aevora",
+        "desc": "CHILL is a naturally fermented hibiscus and ginger drink at a light 3.5% ABV, inspired by zobo, in an engraved 330 ml can that glows seafoam after dark. 18+.",
+        "eyebrow": "No. 02 · 3.5% ABV · 330 ml · 18+",
+        "lede": "A naturally fermented celebration drink inspired by zobo. Tart hibiscus, warming ginger zest and a gentle sparkle, at a light 3.5% ABV.",
+        "taste": [("Top", "Tart, ruby hibiscus"), ("Middle", "Warming ginger zest"), ("Finish", "Gentle sparkle and a soft, earthy depth")],
+        "moments": ["Pre-party, 6pm", "Weekend gatherings", "Barbecues and long lunches", "Celebrations with friends (18+)"],
+        "facts": [("Alcohol", "3.5% ABV, naturally fermented"), ("Can", "330 ml sleek aluminium"), ("Finish", "Raised type and engraved artwork"), ("After dark", "Engraving and top band glow seafoam"), ("Colourways", "Six")],
+        "colours": [("champagne-peach", "Champagne Peach"), ("rose-lilac", "Rose Lilac"), ("raspberry-magenta", "Raspberry Magenta"),
+                    ("antique-silver", "Antique Silver"), ("midnight-navy", "Midnight Navy"), ("onyx-black", "Onyx Black")],
+        "img": lambda k, m: f"/assets/img/chill-{k}-{m}.webp", "h": 1127, "hero": "raspberry-magenta",
+        "note": "Please enjoy CHILL responsibly. For adults of legal drinking age only. Not suitable during pregnancy or before driving.",
+        "related": "nigerian-hibiscus-drink-zobo",
+    },
+}
+
+
+def product_page(key, articles):
+    p = PRODUCTS[key]
+    crumb_html, crumb_ld = crumbs([("Home", "/"), (p["name"], p["path"])])
+    imgs = [SITE + p["img"](k, m) for k, _ in p["colours"] for m in ("day", "night")]
+    product_ld = {"@context": "https://schema.org", "@type": "Product", "name": f"{BRAND} {p['name']} — {p['flavour']}",
+                  "brand": {"@type": "Brand", "name": BRAND}, "description": p["desc"], "image": imgs[:6],
+                  "category": "Beverages", "url": SITE + p["path"],
+                  "additionalProperty": [{"@type": "PropertyValue", "name": "Alcohol", "value": p["abv"]},
+                                         {"@type": "PropertyValue", "name": "Volume", "value": "330 ml"}]}
+    hero_day, hero_night = p["img"](p["hero"], "day"), p["img"](p["hero"], "night")
+    taste = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in p["taste"])
+    moments = "".join(f"<li>{esc(m)}</li>" for m in p["moments"])
+    facts = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in p["facts"])
+    colours = "".join(
+        f'<figure class="colour"><img src="{p["img"](k, "day")}" data-day="{p["img"](k, "day")}" data-night="{p["img"](k, "night")}" '
+        f'alt="{BRAND} {p["name"]} {esc(n)} can" loading="lazy" width="760" height="{p["h"]}"><figcaption>{esc(n)}</figcaption></figure>'
+        for k, n in p["colours"])
+    rel = next((a for a in articles if a["slug"] == p["related"]), None)
+    related = (f'<p class="page-related">From the Journal: <a href="/journal/{rel["slug"]}/">{esc(rel["title"])}</a></p>' if rel else "")
+    note = f'<p class="page-note">{esc(p["note"])}</p>' if p["note"] else ""
+    body = f"""{nav(p['path'])}{AGEGATE}
+  <main class="page" data-mode="day">
+    <section class="page-hero">
+      <div class="page-hero__copy">
+        {crumb_html}
+        <p class="eyebrow">{esc(p['eyebrow'])}</p>
+        <h1><span class="display">{p['name']}</span> <em>{esc(p['flavour'])}</em></h1>
+        <p class="page-lede">{esc(p['lede'])}</p>
+        <div class="page-actions"><a href="/#preorder" class="btn btn--gold">Reserve {p['name']}</a><a href="#colourways" class="btn btn--ghost">See the six colourways</a></div>
+        {note}
+      </div>
+      <figure class="page-hero__can arch arch--tall">
+        <img class="js-mode-img" src="{hero_day}" data-day="{hero_day}" data-night="{hero_night}" alt="{BRAND} {p['name']} can" width="760" height="{p['h']}" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="page-section page-grid">
+      <div><h2>How it tastes</h2><dl class="page-dl">{taste}</dl></div>
+      <div><h2>When to pour it</h2><ul class="page-list">{moments}</ul></div>
+      <div><h2>The details</h2><dl class="page-dl">{facts}</dl></div>
+    </section>
+
+    <section class="page-section" id="colourways">
+      <div class="page-section__head">
+        <h2>Six colourways</h2>
+        <div class="toggle toggle--page" role="group" aria-label="Lighting">
+          <button class="toggle__btn is-active" data-mode="day" aria-pressed="true">Daylight</button>
+          <button class="toggle__btn" data-mode="night" aria-pressed="false">Afterglow</button>
+          <span class="toggle__thumb" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="colours">{colours}</div>
+      {related}
+    </section>
+
+    <section class="page-cta">
+      <h2>Be among the first to taste {p['name']}</h2>
+      <p>Pre-orders are open. Choose your colourways and packs; no payment is taken until your order is ready to ship.</p>
+      <a href="/#preorder" class="btn btn--gold">Reserve now</a>
+    </section>
+  </main>
+"""
+    return head(p["title"], p["desc"], p["path"], p["img"](p["hero"], "day"), "product", [ORG, product_ld, crumb_ld]) + body
+
+
+# ---------------------------------------------------------------- journal
+def article_page(a, articles):
+    path = f"/journal/{a['slug']}/"
+    crumb_html, crumb_ld = crumbs([("Home", "/"), ("Journal", "/journal/"), (a["title"], path)])
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"],
+          "datePublished": a["date"], "dateModified": a.get("updated", a["date"]), "image": [SITE + a["image"]],
+          "author": {"@type": "Organization", "name": BRAND, "url": SITE + "/"},
+          "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-mark.png"}},
+          "mainEntityOfPage": SITE + path, "keywords": a["keyword"]}
+    more = [x for x in articles if x["slug"] != a["slug"]][:3]
+    more_html = "".join(f'<li><a href="/journal/{x["slug"]}/">{esc(x["title"])}</a></li>' for x in more)
+    date_h = dt.date.fromisoformat(a["date"]).strftime("%-d %B %Y")
+    body = f"""{nav('/journal/')}{AGEGATE}
+  <main class="page page--article">
+    <article class="article">
+      <header class="article__head">
+        {crumb_html}
+        <p class="eyebrow">Journal · {a['minutes']} min read</p>
+        <h1>{esc(a['title'])}</h1>
+        <p class="article__meta"><time datetime="{a['date']}">{date_h}</time> · By Aevora</p>
+      </header>
+      <figure class="article__img"><img src="{a['image']}" alt="" width="760" height="1127" fetchpriority="high"></figure>
+      <div class="prose">
+{a['body']}
+      </div>
+      <aside class="article__more"><h2>Keep reading</h2><ul>{more_html}</ul></aside>
+    </article>
+  </main>
+"""
+    return head(f"{a['title']} | Aevora", a["description"], path, a["image"], "article", [ORG, ld, crumb_ld]) + body
+
+
+def journal_index(articles):
+    crumb_html, crumb_ld = crumbs([("Home", "/"), ("Journal", "/journal/")])
+    cards = "".join(
+        f'<article class="jcard"><a href="/journal/{a["slug"]}/"><img src="{a["image"]}" alt="" loading="lazy" width="760" height="1127">'
+        f'<div><p class="eyebrow">{dt.date.fromisoformat(a["date"]).strftime("%-d %b %Y")} · {a["minutes"]} min</p><h2>{esc(a["title"])}</h2>'
+        f'<p>{esc(a["description"])}</p></div></a></article>' for a in articles)
+    desc = "Stories on botanical drinks, hibiscus and zobo, yuzu, alcohol-free evenings and the craft behind Aevora's CALM and CHILL."
+    ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Aevora Journal", "url": SITE + "/journal/", "description": desc,
+          "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"{SITE}/journal/{a['slug']}/", "datePublished": a["date"]} for a in articles]}
+    body = f"""{nav('/journal/')}{AGEGATE}
+  <main class="page page--journal">
+    <header class="journal-head">
+      {crumb_html}
+      <p class="eyebrow">The Journal</p>
+      <h1>Botanicals, ritual &amp; <em>slow drinks</em></h1>
+      <p class="page-lede">{desc}</p>
+    </header>
+    <div class="jgrid">{cards}</div>
+  </main>
+"""
+    return head("Journal: Botanical Drinks, Zobo & Yuzu | Aevora", desc, "/journal/", OG_DEFAULT, "website", [ORG, ld, crumb_ld]) + body
+
+
+# ---------------------------------------------------------------- build
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def main():
+    articles = sorted((read_article(p) for p in CONTENT.glob("*.md") if p.name != "STYLE.md"),
+                      key=lambda a: (a["date"], a["slug"]), reverse=True)
+    links = "".join(f'<a href="/journal/{a["slug"]}/">{esc(a["title"])}</a>' for a in articles[:3])
+    foot = FOOTER.replace("{journal_links}", links)
+    for key in PRODUCTS:
+        write(PUB / key / "index.html", product_page(key, articles) + foot)
+    write(PUB / "journal" / "index.html", journal_index(articles) + foot)
+    keep = {a["slug"] for a in articles}
+    for d in (PUB / "journal").iterdir():
+        if d.is_dir() and d.name not in keep and (d / "index.html").exists():
+            (d / "index.html").unlink(); d.rmdir()   # article removed from content: remove its page
+    for a in articles:
+        write(PUB / "journal" / a["slug"] / "index.html", article_page(a, articles) + foot)
+    today = dt.date.today().isoformat()
+    urls = [("/", today, "1.0"), ("/calm/", today, "0.9"), ("/chill/", today, "0.9"), ("/journal/", today, "0.8")]
+    urls += [(f"/journal/{a['slug']}/", a.get("updated", a["date"]), "0.7") for a in articles]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    xml += [f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>" for u, d, p in urls]
+    xml.append("</urlset>")
+    write(PUB / "sitemap.xml", "\n".join(xml) + "\n")
+    print(f"Built 2 product pages, journal index, {len(articles)} articles, sitemap with {len(urls)} URLs")
+
+
+if __name__ == "__main__":
+    main()

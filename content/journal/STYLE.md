@@ -1,0 +1,60 @@
+# Aevora Journal: writing and compliance rules
+
+These rules apply to every article, whether a person or the weekly autopilot writes it.
+An article that breaks a rule must not be published.
+
+## Voice
+- Warm, unhurried, confident. Short sentences. British English spelling (colour, flavour).
+- Write for curious adults in Nigeria and the UK who want something better to drink.
+- Lead with taste, ritual, craft and culture. Mention CALM or CHILL only where it fits naturally,
+  at most two or three times, and link to /calm/ or /chill/ once.
+- 600 to 1,000 words. One H1 (the title, added by the template), then H2 sections.
+- End with a short closing paragraph, not a hard sell.
+
+## Facts you may use about the drinks
+- CALM: Yuzu & Elderflower, 0.0% alcohol (alcohol-free), 330 ml can. Engraving glows pearl-seafoam after dark.
+- CHILL: Hibiscus & Ginger Zest, 3.5% ABV, naturally fermented, 330 ml can, 18+ only. Engraving glows seafoam after dark.
+- Both: tactile, vintage-engraved cans with raised lettering; six colourways each.
+- Pre-orders are open on aevoradrinks.com (no payment taken).
+Do not invent prices, stockists, awards, launch dates, ingredient amounts, calories or sales figures.
+
+## Never write (legal and brand safety)
+- No health, medical or functional claims for any drink or ingredient: nothing about blood pressure,
+  stress, sleep, anxiety, hormones, fertility, immunity, weight loss, detox, energy, mood or "benefits".
+  If a topic is about benefits, write about taste, history and culture instead and say plainly that
+  Aevora makes no health claims.
+- Do not name or describe the functional botanicals (damiana, ashwagandha, maca, ginseng, saffron)
+  until the brand confirms approved wording.
+- No sexual, romantic-performance, aphrodisiac or "confidence" claims, especially for CHILL.
+- CHILL is alcoholic: never suggest it for under-18s, pregnancy, driving, sport or work; never link it
+  to social success, sexual success or "no hangover". Include "Please enjoy CHILL responsibly. 18+ only."
+  in any article that mentions CHILL.
+- Do not call CHILL "low alcohol" (in the UK that term is only allowed up to 1.2% ABV). Say "light" or "3.5% ABV".
+- No disparaging competitors; no copied text; no made-up quotes or statistics. If you cite a fact
+  (e.g. a definition), it must be widely established; prefer plain description over numbers.
+
+## SEO
+- Pick one main search phrase (e.g. "nigerian hibiscus drink") and use it in the title, description,
+  first paragraph and one H2. Use natural variants elsewhere. Never keyword-stuff.
+- title: under 60 characters. description: 140-160 characters.
+- slug: lowercase-words-with-hyphens, matching the main phrase.
+- Link to one or two other Journal articles where relevant: /journal/<slug>/.
+
+## File format
+Create `content/journal/<slug>.md`:
+
+```
+---
+title: The article title
+description: 140-160 character summary for Google.
+date: YYYY-MM-DD
+keyword: main search phrase
+image: /assets/img/<existing image>.webp
+---
+Opening paragraph...
+
+## A section heading
+Text, **bold**, *italic*, [links](/calm/), and lists with "- ".
+```
+
+Then run `python3 tools/site_build.py` to rebuild the Journal and sitemap.
