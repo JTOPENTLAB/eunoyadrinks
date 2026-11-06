@@ -195,6 +195,30 @@
     swapCalm();
   }));
 
+  /* ---------- CHILL: daylight / afterglow ---------- */
+  const chill = $('#chill');
+  if (chill) {
+    const chillImgs = $$('.chill__item img[data-night]', chill);
+    const warm = () => chillImgs.forEach((img) => { const i = new Image(); i.src = img.dataset.night; });
+    if ('requestIdleCallback' in window) requestIdleCallback(warm); else setTimeout(warm, 3000);
+    $$('[data-chill-mode]', chill).forEach((b) => b.addEventListener('click', () => {
+      const mode = b.dataset.chillMode;
+      if (chill.dataset.mode === mode) return;
+      chill.dataset.mode = mode;
+      $$('[data-chill-mode]', chill).forEach((x) => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', String(on)); });
+      chillImgs.forEach((img, i) => {
+        img.classList.add('is-swapping');
+        setTimeout(() => {
+          const done = () => img.classList.remove('is-swapping');
+          img.onload = done;
+          img.src = img.dataset[mode];
+          img.alt = img.alt.replace(/, (daylight|afterglow after dark)$/, '') + (mode === 'night' ? ', afterglow after dark' : ', daylight');
+          if (img.complete) done();
+        }, reduced ? 0 : 200 + i * 60);
+      });
+    }));
+  }
+
   /* ---------- CHILL rail: drag + progress ---------- */
   if (rail) {
     let down = false, sx = 0, sl = 0, moved = false;

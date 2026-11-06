@@ -446,7 +446,7 @@ body.is-loaded .hero .arch img { transform: scale(1); }
   .reveal-words .word { opacity: 1; }
 }
 
-/* ==========================================================
+/* ===================================================
    SHOP, BAG & CHECKOUT
    ========================================================== */
 .nav__tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
@@ -595,3 +595,14 @@ body.bag-open .bag { transform: none; }
 .nav__burger, .bag-btn, .currency { flex: none; }
 .nav__brand { padding: 4px 0; }
 @media (max-width: 300px) { .buy .swatches { gap: 8px; } .nav__brand { font-size: 20px; } }
+=======
+/* ---------- CHILL: daylight / afterglow ---------- */
+.chill { position: relative; }
+.chill::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 40%, #0f2b2a 0%, #060a0c 75%); opacity: 0; transition: opacity 1.4s var(--ease); pointer-events: none; }
+.chill > * { position: relative; z-index: 1; }
+.chill[data-mode="night"]::before { opacity: 1; }
+.chill[data-mode="night"] .display, .chill[data-mode="night"] h2 em, .chill[data-mode="night"] .chill__base { color: var(--seafoam); transition: color 1.2s var(--ease); }
+.toggle--chill { margin: 30px auto 0; color: var(--ivory); }
+.chill[data-mode="night"] .toggle__thumb { transform: translateX(100%); background: var(--seafoam); }
+.chill__item img { transition: opacity .45s var(--ease); }
+.chill__item img.is-swapping { opacity: 0; }

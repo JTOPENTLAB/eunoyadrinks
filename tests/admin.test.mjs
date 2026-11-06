@@ -40,7 +40,7 @@ const call = (method, path, params, { cookie, body } = {}) => api(new Request(OR
 
 let cookie;
 const validPO = {
-  items: [{ product: 'calm', colourway: 'rose-lilac', pack: 12, qty: 2 }, { product: 'chill', colourway: 'vintage-onyx', pack: 4, qty: 1 }],
+  items: [{ product: 'calm', colourway: 'rose-lilac', pack: 12, qty: 2 }, { product: 'chill', colourway: 'onyx-black', pack: 4, qty: 1 }],
   name: 'Ada Test', email: 'Ada@Example.com', phone: '+2348012345678', city: 'Lagos', country: 'Nigeria', currency: 'GBP', ageConfirmed: true,
 };
 

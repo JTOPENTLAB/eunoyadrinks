@@ -62,7 +62,7 @@ test('rejects unpriced pack, bad currency, bad qty', async () => {
 });
 
 test('CHILL requires age confirmation', async () => {
-  const items = [{ product: 'chill', colourway: 'vintage-onyx', pack: 4, qty: 1 }];
+  const items = [{ product: 'chill', colourway: 'onyx-black', pack: 4, qty: 1 }];
   assert.equal((await post({ currency: 'NGN', items, customer })).status, 400);
   assert.equal((await post({ currency: 'NGN', items, customer, ageConfirmed: true })).status, 200);
 });
