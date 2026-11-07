@@ -165,6 +165,7 @@ FOOTER = """  <footer class="footer">
     </div>
   </footer>
   <script src="/assets/js/page.js" defer></script>
+  <script src="/assets/js/ambient.js" defer></script>
 </body>
 </html>
 """

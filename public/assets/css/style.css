@@ -180,10 +180,23 @@ body.is-loaded .preloader { visibility: hidden; transition: visibility 0s 1.4s; 
   position: relative; min-height: 100vh; min-height: 100svh;
   display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px;
   padding: 130px var(--gutter) 90px;
-  background: radial-gradient(120% 90% at 70% 40%, #2a1a1b 0%, var(--onyx) 60%);
-  color: var(--ivory); overflow: hidden;
+  background:
+    radial-gradient(120% 55% at 50% 118%, rgba(226, 168, 96, .30) 0%, rgba(122, 40, 66, .22) 32%, transparent 68%),
+    radial-gradient(70% 50% at 82% 18%, rgba(70, 92, 150, .20) 0%, transparent 70%),
+    linear-gradient(180deg, #03060f 0%, #070e1f 38%, #10162b 66%, #1d1528 88%, #2a1626 100%);
+  color: var(--ivory); overflow: hidden; isolation: isolate;
 }
-.hero__glow { position: absolute; width: 70vmax; height: 70vmax; right: -18vmax; top: -10vmax; border-radius: 50%; background: radial-gradient(circle, rgba(184, 146, 74, .22), transparent 60%); filter: blur(10px); animation: breathe 9s ease-in-out infinite; pointer-events: none; }
+/* Night sky: stars, milky way and shooting stars are painted on this canvas by sky.js */
+.hero__sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 2.6s var(--ease);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, .25) 92%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, .25) 92%, transparent 100%); }
+body.is-loaded .hero__sky { opacity: 1; }
+/* Horizon: a thin line of last light where the sky meets the page */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(226, 198, 140, .55) 30%, rgba(255, 236, 200, .8) 50%, rgba(226, 198, 140, .55) 70%, transparent);
+  box-shadow: 0 0 24px 2px rgba(226, 168, 96, .35); }
+.hero__glow { position: absolute; width: 62vmax; height: 62vmax; right: -16vmax; top: -16vmax; border-radius: 50%; z-index: -1; background: radial-gradient(circle, rgba(226, 214, 186, .13) 0%, rgba(184, 146, 74, .08) 28%, transparent 62%); filter: blur(10px); animation: breathe 11s ease-in-out infinite; pointer-events: none; }
+.hero__word { text-shadow: 0 0 38px rgba(226, 198, 140, .18); }
 @keyframes breathe { 50% { transform: scale(1.08); opacity: .7; } }
 .hero__frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__frame rect { fill: none; stroke: var(--gold); stroke-width: .6; opacity: .35; vector-effect: non-scaling-stroke; stroke-dasharray: 4000; stroke-dashoffset: 4000; }
@@ -546,3 +559,31 @@ body.subpage { background: var(--ivory); }
   .jgrid { grid-template-columns: 1fr; }
   .page-dl div { grid-template-columns: 90px 1fr; }
 }
+
+/* ==========================================================
+   AMBIENT SOUND BUTTON (ambient.js)
+   ========================================================== */
+.sound {
+  position: fixed; z-index: 60; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 14px;
+  border: 1px solid var(--gold-soft); border-radius: 999px; cursor: pointer;
+  background: rgba(10, 12, 22, .62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-light); font-family: var(--sans); font-size: 10px; letter-spacing: .28em; text-transform: uppercase;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: border-color .5s var(--ease), background .5s var(--ease), transform .5s var(--ease);
+}
+.sound:hover, .sound:focus-visible { border-color: var(--gold); background: rgba(10, 12, 22, .82); }
+.sound:focus-visible { outline: 1px solid var(--gold-light); outline-offset: 3px; }
+.sound__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.sound__bars i { display: block; width: 2px; height: 3px; background: currentColor; border-radius: 1px; transition: height .4s var(--ease); }
+.sound.is-on .sound__bars i { animation: soundbar 1.6s ease-in-out infinite; }
+.sound.is-on .sound__bars i:nth-child(2) { animation-delay: -.5s; animation-duration: 1.3s; }
+.sound.is-on .sound__bars i:nth-child(3) { animation-delay: -.9s; animation-duration: 1.9s; }
+.sound.is-on .sound__bars i:nth-child(4) { animation-delay: -.2s; animation-duration: 1.45s; }
+@keyframes soundbar { 0%, 100% { height: 3px; } 50% { height: 14px; } }
+.sound.is-hint { animation: soundhint 2.4s ease-in-out 3; }
+@keyframes soundhint { 50% { box-shadow: 0 0 0 6px rgba(184, 146, 74, .16), 0 0 26px rgba(226, 198, 140, .3); border-color: var(--gold); } }
+body.is-locked .sound { opacity: 0; pointer-events: none; }
+@media (max-width: 560px) { .sound { height: 40px; padding: 0 14px 0 12px; letter-spacing: .22em; } }
+@media (prefers-reduced-motion: reduce) { .sound.is-on .sound__bars i { animation: none; height: 9px; } }
+
