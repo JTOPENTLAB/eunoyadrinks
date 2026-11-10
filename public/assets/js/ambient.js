@@ -38,7 +38,8 @@
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
-    master.connect(comp).connect(ctx.destination);
+    const out = ctx.createGain(); out.gain.value = 2; // about twice as loud; the compressor keeps peaks smooth
+    master.connect(comp).connect(out).connect(ctx.destination);
 
     const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1900; tone.Q.value = .2;
     const lfo = ctx.createOscillator(), lfoAmt = ctx.createGain();
