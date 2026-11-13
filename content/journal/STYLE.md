@@ -54,7 +54,7 @@ image: /assets/img/<existing image>.webp
 Opening paragraph...
 
 ## A section heading
-Text, **bold**, *italic*, [links](/calm/), and lists with "- ".
+Text, **bold**, *italic*, [links](/calm/), lists with "- ", and numbered steps with "1. ".
 ```
 
 Then run `python3 tools/site_build.py` to rebuild the Journal and sitemap.
