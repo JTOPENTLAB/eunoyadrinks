@@ -34,13 +34,14 @@ def inline(t):
 
 
 def markdown(md):
-    out, para, items = [], [], []
+    out, para, items, ordered = [], [], [], False
     def flush():
-        nonlocal para, items
+        nonlocal para, items, ordered
         if para:
             out.append(f"<p>{inline(' '.join(para))}</p>"); para = []
         if items:
-            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"); items = []
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{tag}>"); items = []
     for line in md.splitlines():
         s = line.strip()
         if not s:
@@ -52,10 +53,14 @@ def markdown(md):
             text = m.group(2)
             hid = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
             out.append(f'<h{lvl} id="{hid}">{inline(text)}</h{lvl}>'); continue
-        if s.startswith("- "):
+        num = re.match(r"^\d+\.\s+(.*)$", s)
+        if s.startswith("- ") or num:
             if para:
                 out.append(f"<p>{inline(' '.join(para))}</p>"); para = []
-            items.append(s[2:]); continue
+            if items and ordered != bool(num):
+                flush()
+            ordered = bool(num)
+            items.append(num.group(1) if num else s[2:]); continue
         if items:
             flush()
         para.append(s)

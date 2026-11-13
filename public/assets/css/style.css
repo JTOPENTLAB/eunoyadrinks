@@ -540,8 +540,11 @@ body.subpage { background: var(--ivory); }
 .prose { font-size: clamp(19px, 1.35vw, 21px); line-height: 1.7; }
 .prose h2 { font-size: clamp(28px, 3vw, 36px); margin: 42px 0 14px; }
 .prose h3 { font-size: 24px; margin: 30px 0 10px; }
-.prose p, .prose ul { margin: 0 0 18px; }
+.prose p, .prose ul, .prose ol { margin: 0 0 18px; }
 .prose li { margin-bottom: 6px; }
+.prose ol { list-style: none; padding-left: 0; counter-reset: step; }
+.prose ol > li { counter-increment: step; position: relative; padding-left: 2.6em; margin-bottom: 14px; }
+.prose ol > li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: .05em; font-family: var(--didone); font-size: .95em; color: var(--gold); letter-spacing: .04em; }
 .article__more { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(184, 146, 74, .4); }
 .article__more h2 { font-size: 26px; margin-bottom: 10px; }
 .article__more ul { padding-left: 1.1em; margin: 0; }
