@@ -167,6 +167,7 @@ FOOTER = """  <footer class="footer">
     <div class="footer__base">
       <p>&copy; <span class="js-year">2026</span> Aevora Drinks Limited. All rights reserved.</p>
       <p>Please enjoy CHILL responsibly. For adults of legal drinking age only.</p>
+      {legal_links}
     </div>
   </footer>
   <script src="/assets/js/page.js" defer></script>
@@ -355,11 +356,69 @@ def write(path, text):
     path.write_text(text, encoding="utf-8")
 
 
+LEGAL = ROOT / "content" / "legal"
+LEGAL_ORDER = [("privacy", "Privacy Policy"), ("terms", "Terms")]
+
+
+def read_legal(slug):
+    """Legal pages live in content/legal/<slug>.md. A page with any [[placeholder]] left is a
+    draft: it is not published, linked or listed in the sitemap until every placeholder is filled."""
+    path = LEGAL / f"{slug}.md"
+    if not path.exists():
+        return None
+    raw = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    meta = dict((k.strip(), v.strip()) for k, v in (l.split(":", 1) for l in m.group(1).splitlines() if ":" in l))
+    missing = sorted(set(re.findall(r"\[\[([^\]]+)\]\]", raw)))
+    meta.update(slug=slug, body=markdown(m.group(2)), missing=missing)
+    return meta
+
+
+def legal_page(doc):
+    path = f"/{doc['slug']}/"
+    crumb_html, crumb_ld = crumbs([("Home", "/"), (doc["title"], path)])
+    upd = dt.date.fromisoformat(doc["updated"]).strftime("%-d %B %Y")
+    body = f"""{nav()}{AGEGATE}
+  <main class="page page--article">
+    <article class="article">
+      <header class="article__head">
+        {crumb_html}
+        <p class="eyebrow">Aevora</p>
+        <h1>{esc(doc['title'])}</h1>
+        <p class="article__meta">Last updated <time datetime="{doc['updated']}">{upd}</time></p>
+      </header>
+      <div class="prose">
+{doc['body']}
+      </div>
+    </article>
+  </main>
+"""
+    return head(f"{doc['title']} | Aevora", doc["description"], path, OG_DEFAULT, "website", [ORG, crumb_ld]) + body
+
+
 def main():
     articles = sorted((read_article(p) for p in CONTENT.glob("*.md") if p.name != "STYLE.md"),
                       key=lambda a: (a["date"], a["slug"]), reverse=True)
     links = "".join(f'<a href="/journal/{a["slug"]}/">{esc(a["title"])}</a>' for a in articles[:3])
-    foot = FOOTER.replace("{journal_links}", links)
+    legal = [d for d in (read_legal(k) for k, _ in LEGAL_ORDER) if d]
+    live = [d for d in legal if not d["missing"]]
+    for d in legal:
+        if d["missing"]:
+            print(f"Draft, not published: content/legal/{d['slug']}.md still needs " + ", ".join(d["missing"]))
+            stale = PUB / d["slug"] / "index.html"
+            if stale.exists():
+                stale.unlink(); stale.parent.rmdir()
+    names = dict(LEGAL_ORDER)
+    legal_links = ('<p class="footer__legal">' + " &middot; ".join(f'<a href="/{d["slug"]}/">{names[d["slug"]]}</a>' for d in live) + "</p>") if live else ""
+    foot = FOOTER.replace("{journal_links}", links).replace("{legal_links}", legal_links)
+    for d in live:
+        write(PUB / d["slug"] / "index.html", legal_page(d) + foot)
+    # the hand-written home page carries the same links between markers
+    home = PUB / "index.html"
+    html_home = home.read_text(encoding="utf-8")
+    html_new = re.sub(r"(<!-- legal-links -->).*?(<!-- /legal-links -->)", lambda m: m.group(1) + legal_links + m.group(2), html_home, flags=re.S)
+    if html_new != html_home:
+        home.write_text(html_new, encoding="utf-8")
     for key in PRODUCTS:
         write(PUB / key / "index.html", product_page(key, articles) + foot)
     write(PUB / "journal" / "index.html", journal_index(articles) + foot)
@@ -372,6 +431,7 @@ def main():
     today = dt.date.today().isoformat()
     urls = [("/", today, "1.0"), ("/calm/", today, "0.9"), ("/chill/", today, "0.9"), ("/journal/", today, "0.8")]
     urls += [(f"/journal/{a['slug']}/", a.get("updated", a["date"]), "0.7") for a in articles]
+    urls += [(f"/{d['slug']}/", d["updated"], "0.3") for d in live]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod><priority>{p}</priority></url>" for u, d, p in urls]
     xml.append("</urlset>")
