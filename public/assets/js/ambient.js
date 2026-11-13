@@ -1,6 +1,6 @@
 /* AEVORA — ambient night music, generated live in the browser (original, no audio files).
    Slow warm chords, a soft bass and sparse chime "stars", through a long reverb.
-   Browsers only allow sound after a tap or click, so it is always the visitor's choice. */
+   Starts on page open where the browser allows, otherwise on the first tap; the Sound button turns it off. */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
@@ -18,7 +18,7 @@
   btn.innerHTML = '<span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__label">Sound</span>';
   document.body.appendChild(btn);
 
-  let ctx = null, bus = null, master = null, playing = false, chordTimer = 0, sparkleTimer = 0, step = 0;
+  let ctx = null, bus = null, master = null, playing = false, started = false, chordTimer = 0, sparkleTimer = 0, step = 0;
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
   // D add9 · B minor add11 · G major 9 · A add9
   const CHORDS = [[50, 57, 62, 64, 66, 69], [47, 54, 59, 62, 64, 66], [43, 50, 57, 59, 62, 66], [45, 52, 57, 59, 61, 64]];
@@ -37,6 +37,12 @@
   function init() {
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0;
+    // The browser decides when sound may start; begin the music the moment it is running
+    ctx.onstatechange = () => {
+      if (ctx.state === 'running' && playing && !started) startMusic();
+      setUi(playing && ctx.state === 'running');
+      if (ctx.state === 'running') disarm();
+    };
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
     const out = ctx.createGain(); out.gain.value = 2; // about twice as loud; the compressor keeps peaks smooth
     master.connect(comp).connect(out).connect(ctx.destination);
@@ -62,6 +68,8 @@
   }
 
   function playChord() {
+    chordTimer = setTimeout(playChord, (CHORD_LEN - .5) * 1000);
+    if (ctx.state !== 'running') return; // never pile up notes while the page is hidden
     const at = ctx.currentTime + .05, notes = CHORDS[step % CHORDS.length];
     notes.forEach((m, i) => {
       const lvl = i === 0 ? .03 : .022;
@@ -70,7 +78,6 @@
     });
     voice(mtof(notes[0] - 12), at, CHORD_LEN, .05, 'sine');
     step++;
-    chordTimer = setTimeout(playChord, (CHORD_LEN - .5) * 1000);
   }
 
   function chime(m, at, level = .028) {
@@ -86,7 +93,7 @@
   }
 
   function sparkle() {
-    chime(CHIMES[Math.floor(Math.random() * CHIMES.length)], ctx.currentTime + .02, .018 + Math.random() * .016);
+    if (ctx.state === 'running') chime(CHIMES[Math.floor(Math.random() * CHIMES.length)], ctx.currentTime + .02, .018 + Math.random() * .016);
     sparkleTimer = setTimeout(sparkle, 1400 + Math.random() * 3200);
   }
 
@@ -102,23 +109,28 @@
     btn.setAttribute('aria-label', on ? 'Pause ambient music' : 'Play ambient music');
   }
 
+  function startMusic() {
+    started = true;
+    const now = ctx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(master.gain.value, now);
+    master.gain.linearRampToValueAtTime(.9, now + 3);
+    clearTimeout(chordTimer); clearTimeout(sparkleTimer);
+    playChord(); sparkleTimer = setTimeout(sparkle, 2500);
+  }
+
   function play() {
-    if (playing) return;
     if (!ctx) init();
-    playing = true; setUi(true);
-    ctx.resume().then(() => {
-      const now = ctx.currentTime;
-      master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(master.gain.value, now);
-      master.gain.linearRampToValueAtTime(.9, now + 3);
-      clearTimeout(chordTimer); clearTimeout(sparkleTimer);
-      playChord(); sparkleTimer = setTimeout(sparkle, 2500);
-    });
+    playing = true;
+    const p = ctx.resume();
+    if (p && p.catch) p.catch(() => { /* blocked until the first tap */ });
+    if (ctx.state === 'running' && !started) startMusic();
+    setUi(ctx.state === 'running');
   }
 
   function pause() {
     if (!playing) return;
-    playing = false; setUi(false);
+    playing = false; started = false; setUi(false);
     clearTimeout(chordTimer); clearTimeout(sparkleTimer);
     const now = ctx.currentTime;
     master.gain.cancelScheduledValues(now);
@@ -129,22 +141,24 @@
 
   btn.addEventListener('click', () => {
     btn.classList.remove('is-hint');
-    if (playing) { pause(); store.set('off'); } else { play(); store.set('on'); }
+    if (playing && ctx && ctx.state === 'running') { pause(); store.set('off'); disarm(); }
+    else { play(); store.set('on'); }
   });
 
-  // Someone who switched sound on before hears it again from their first tap or key press
-  if (store.get() === 'on') {
-    const resume = (e) => {
-      if (e.target.closest && e.target.closest('.sound')) return;
-      window.removeEventListener('pointerdown', resume, true);
-      window.removeEventListener('keydown', resume, true);
-      play();
-    };
-    window.addEventListener('pointerdown', resume, true);
-    window.addEventListener('keydown', resume, true);
-  } else if (store.get() === null) {
-    setTimeout(() => btn.classList.add('is-hint'), 4000);
-    setTimeout(() => btn.classList.remove('is-hint'), 12000);
+  // Plays as soon as the page opens. Most browsers hold sound back until the visitor
+  // first taps, clicks or presses a key (for a new visitor, the age check), so the
+  // music starts on that first touch. Anyone who switched it off stays off.
+  const GESTURES = ['pointerdown', 'touchend', 'keydown', 'click'];
+  function unlock(e) {
+    if (e.target && e.target.closest && e.target.closest('.sound')) return; // the button handles itself
+    if (playing && ctx && ctx.state !== 'running') play();
+  }
+  function disarm() { GESTURES.forEach((t) => window.removeEventListener(t, unlock, true)); }
+  if (store.get() !== 'off') {
+    GESTURES.forEach((t) => window.addEventListener(t, unlock, true));
+    play();
+    setTimeout(() => { if (!(ctx && ctx.state === 'running')) btn.classList.add('is-hint'); }, 3000);
+    setTimeout(() => btn.classList.remove('is-hint'), 11000);
   }
 
   window.addEventListener('aevora:shootingstar', shootingStar);
