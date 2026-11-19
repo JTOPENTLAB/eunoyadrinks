@@ -161,6 +161,42 @@
     setTimeout(() => btn.classList.remove('is-hint'), 11000);
   }
 
+  // Home page welcome: when the browser is holding sound back, invite one tap to enter.
+  // First-time visitors tap the age check instead, so they never see this.
+  function adultConfirmed() { try { return localStorage.getItem('aevora-age') === 'yes'; } catch { return false; } }
+  function welcome() {
+    if (!document.querySelector('.hero__sky') || store.get() === 'off' || !adultConfirmed()) return;
+    if (ctx && ctx.state === 'running') return;
+    const veil = document.createElement('div');
+    veil.className = 'welcome';
+    veil.setAttribute('role', 'dialog');
+    veil.setAttribute('aria-modal', 'true');
+    veil.setAttribute('aria-label', 'Welcome to Aevora');
+    veil.innerHTML = '<div class="welcome__inner"><p class="eyebrow">Welcome back</p>'
+      + '<p class="welcome__word">aevora</p>'
+      + '<button type="button" class="welcome__enter"><span class="welcome__ring" aria-hidden="true"></span>Tap to enter</button>'
+      + '<button type="button" class="welcome__quiet">Enter without sound</button></div>';
+    document.body.appendChild(veil);
+    document.body.classList.add('is-locked');
+    requestAnimationFrame(() => veil.classList.add('is-open'));
+    const close = () => {
+      veil.classList.remove('is-open'); document.body.classList.remove('is-locked');
+      setTimeout(() => veil.remove(), 900);
+    };
+    veil.addEventListener('click', (e) => {
+      if (e.target.closest('.welcome__quiet')) { disarm(); playing = false; setUi(false); close(); return; }
+      play(); close(); // this tap is the gesture the browser needs
+    });
+    veil.querySelector('.welcome__enter').focus({ preventScroll: true });
+  }
+  if (document.querySelector('.hero__sky') && store.get() !== 'off') {
+    const whenLoaded = () => setTimeout(welcome, 700);
+    if (document.body.classList.contains('is-loaded')) whenLoaded();
+    else new MutationObserver((_, obs) => {
+      if (document.body.classList.contains('is-loaded')) { obs.disconnect(); whenLoaded(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
   window.addEventListener('aevora:shootingstar', shootingStar);
   document.addEventListener('visibilitychange', () => {
     if (!ctx || !playing) return;
