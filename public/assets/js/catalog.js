@@ -1,5 +1,5 @@
 /*
- * AEVORA CATALOGUE — the single source of truth for products, pack sizes and prices.
+ * YUNÓYA CATALOGUE — the single source of truth for products, pack sizes and prices.
  *
  * The browser uses it to show prices, and the checkout function on the server
  * uses the SAME file to work out what to charge, so a customer cannot change

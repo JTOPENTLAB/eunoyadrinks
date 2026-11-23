@@ -35,7 +35,7 @@ CHILL is not zobo, and it does not try to be. It is a celebration drink that bor
 Please enjoy CHILL responsibly. 18+ only.
 
 ## A note on health claims
-You will find many articles online about the "benefits" of zobo. Aevora makes no health claims for hibiscus or for our drinks. We make them because they taste good and because they belong to a ritual worth keeping.
+You will find many articles online about the "benefits" of zobo. Yunóya makes no health claims for hibiscus or for our drinks. We make them because they taste good and because they belong to a ritual worth keeping.
 
 ## Bring zobo's spirit to your table
-Make a jug of zobo this weekend, or if you would rather have it ready-chilled and beautifully canned, reserve CHILL on our [pre-order page](/#preorder). Curious about the alcohol-free side of Aevora? Read [alcohol-free or 3.5%: how to choose](/journal/alcohol-free-vs-light-drinks/).
+Make a jug of zobo this weekend, or if you would rather have it ready-chilled and beautifully canned, reserve CHILL on our [pre-order page](/#preorder). Curious about the alcohol-free side of Yunóya? Read [alcohol-free or 3.5%: how to choose](/journal/alcohol-free-vs-light-drinks/).

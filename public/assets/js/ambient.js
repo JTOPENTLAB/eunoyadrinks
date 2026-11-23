@@ -1,4 +1,4 @@
-/* AEVORA — ambient night music, generated live in the browser (original, no audio files).
+/* YUNÓYA — ambient night music, generated live in the browser (original, no audio files).
    Slow warm chords, a soft bass and sparse chime "stars", through a long reverb.
    Starts on page open where the browser allows, otherwise on the first tap; the Sound button turns it off. */
 (() => {
@@ -171,9 +171,9 @@
     veil.className = 'welcome';
     veil.setAttribute('role', 'dialog');
     veil.setAttribute('aria-modal', 'true');
-    veil.setAttribute('aria-label', 'Welcome to Aevora');
+    veil.setAttribute('aria-label', 'Welcome to Yunóya');
     veil.innerHTML = '<div class="welcome__inner"><p class="eyebrow">Welcome back</p>'
-      + '<p class="welcome__word">aevora</p>'
+      + '<p class="welcome__word">yunóya</p>'
       + '<button type="button" class="welcome__enter"><span class="welcome__ring" aria-hidden="true"></span>Tap to enter</button>'
       + '<button type="button" class="welcome__quiet">Enter without sound</button></div>';
     document.body.appendChild(veil);

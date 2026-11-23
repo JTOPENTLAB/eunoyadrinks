@@ -1,4 +1,4 @@
-/* AEVORA — interactions & motion */
+/* YUNÓYA — interactions & motion */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -166,7 +166,7 @@
       const done = () => { calmImg.classList.remove('is-swapping'); };
       calmImg.onload = done;
       calmImg.src = next;
-      calmImg.alt = `Aevora CALM in ${name}, ${calmMode === 'day' ? 'daylight' : 'afterglow after dark'}`;
+      calmImg.alt = `Yunóya CALM in ${name}, ${calmMode === 'day' ? 'daylight' : 'afterglow after dark'}`;
       if (calmImg.complete) done();
     }, reduced ? 0 : 380);
   };
@@ -274,7 +274,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || 'Sorry, that did not send. Please try again in a moment.');
-        status.textContent = data.alreadySignedUp ? 'You are already on the list. We will be in touch.' : 'Thank you. You are on the list for the first Aevora release.';
+        status.textContent = data.alreadySignedUp ? 'You are already on the list. We will be in touch.' : 'Thank you. You are on the list for the first Yunóya release.';
         status.classList.add('is-ok');
         form.reset();
       } catch (err) {

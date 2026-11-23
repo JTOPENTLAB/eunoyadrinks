@@ -1,4 +1,4 @@
-/* Aevora admin */
+/* Yunóya admin */
 import { PRODUCTS } from '/assets/js/catalog.js';
 import { mountEconomics } from '/admin/economics.js';
 
@@ -178,12 +178,12 @@ function download(name, rows) {
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 const stamp = () => new Date().toISOString().slice(0, 10);
-$('#export-preorders').addEventListener('click', () => download(`aevora-preorders-${stamp()}.csv`, [
+$('#export-preorders').addEventListener('click', () => download(`yunoya-preorders-${stamp()}.csv`, [
   ['Reference', 'Date', 'Status', 'Name', 'Email', 'Phone', 'City', 'Country', 'Currency', 'Items', 'Total cans', 'Customer notes', 'Your note'],
   ...filtered().map((p) => [p.id, p.createdAt, STATUSES[p.status], p.name, p.email, p.phone, p.city, p.country, p.currency,
     p.lines.map((l) => `${l.qty} x ${l.name} ${l.packLabel} (${l.colourName})`).join('; '), p.lines.reduce((s, l) => s + cansOf(l), 0), p.notes, p.note]),
 ]));
-$('#export-signups').addEventListener('click', () => download(`aevora-signups-${stamp()}.csv`, [['Email', 'Signed up'], ...state.signups.map((s) => [s.email, s.createdAt])]));
+$('#export-signups').addEventListener('click', () => download(`yunoya-signups-${stamp()}.csv`, [['Email', 'Signed up'], ...state.signups.map((s) => [s.email, s.createdAt])]));
 
 /* ---------- economics ---------- */
 let saveTimer;
