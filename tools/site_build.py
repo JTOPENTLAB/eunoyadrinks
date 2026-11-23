@@ -17,7 +17,7 @@ PUB = ROOT / "public"
 CONTENT = ROOT / "content" / "journal"
 SITE = "https://aevoradrinks.com"
 BRAND = "Yunóya"
-OG_DEFAULT = "/assets/img/og-yunoya.jpg"
+OG_DEFAULT = "/assets/img/og-yunoya-2.jpg"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600"
          "&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap")
 
@@ -204,7 +204,7 @@ PRODUCTS = {
         "facts": [("Alcohol", "0.0% (alcohol-free)"), ("Can", "330 ml sleek aluminium"), ("Finish", "Tactile engraving, raised lettering"), ("After dark", "Botanicals glow pearl-seafoam"), ("Colourways", "Six")],
         "colours": [("vintage-ruby", "Vintage Ruby"), ("rose-lilac", "Rose Lilac"), ("porcelain-ivory", "Porcelain Ivory"),
                     ("vintage-onyx", "Vintage Onyx"), ("vintage-aubergine", "Vintage Aubergine"), ("midnight-navy", "Midnight Navy")],
-        "img": lambda k, m: f"/assets/img/calm-{k}-{m}.webp", "h": 1153, "hero": "midnight-navy",
+        "img": lambda k, m: f"/assets/img/cans/calm-{k}-{m}.webp", "h": 1153, "hero": "midnight-navy",
         "note": "",
         "related": "what-is-yuzu-sparkling-yuzu-drink",
     },
@@ -219,7 +219,7 @@ PRODUCTS = {
         "facts": [("Alcohol", "3.5% ABV, naturally fermented"), ("Can", "330 ml sleek aluminium"), ("Finish", "Raised type and engraved artwork"), ("After dark", "Engraving and top band glow seafoam"), ("Colourways", "Six")],
         "colours": [("champagne-peach", "Champagne Peach"), ("rose-lilac", "Rose Lilac"), ("raspberry-magenta", "Raspberry Magenta"),
                     ("antique-silver", "Antique Silver"), ("midnight-navy", "Midnight Navy"), ("onyx-black", "Onyx Black")],
-        "img": lambda k, m: f"/assets/img/chill-{k}-{m}.webp", "h": 1127, "hero": "raspberry-magenta",
+        "img": lambda k, m: f"/assets/img/cans/chill-{k}-{m}.webp", "h": 1127, "hero": "raspberry-magenta",
         "note": "Please enjoy CHILL responsibly. For adults of legal drinking age only. Not suitable during pregnancy or before driving.",
         "related": "nigerian-hibiscus-drink-zobo",
     },
