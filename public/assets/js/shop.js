@@ -1,4 +1,4 @@
-/* AEVORA — shop, bag and checkout */
+/* YUNÓYA — shop, bag and checkout */
 import { CURRENCIES, DEFAULT_CURRENCY, PACKS, PRODUCTS, MAX_QTY_PER_LINE, unitPrice, deliveryFee, formatMoney } from './catalog.js';
 
 const $ = (s, el = document) => el.querySelector(s);

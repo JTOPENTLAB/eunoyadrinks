@@ -49,9 +49,9 @@ export default async (req: Request, context: Context) => {
       redirect_url: `${origin}/order/`,
       customer: { email: customer.email, name: customer.name, phonenumber: customer.phone },
       customizations: {
-        title: "Aevora",
+        title: "Yunóya",
         description: summary.slice(0, 180),
-        logo: `${origin}/assets/img/logo-mark.png`,
+        logo: `${origin}/assets/img/yunoya-logo-mark.png`,
       },
       meta: {
         items: summary.slice(0, 450),

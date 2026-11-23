@@ -1,12 +1,12 @@
 ---
 title: Privacy Policy
-description: How Aevora collects, uses and protects your personal information when you visit aevoradrinks.com, reserve CALM or CHILL, or join the first release.
+description: How Yunóya collects, uses and protects your personal information when you visit aevoradrinks.com, reserve CALM or CHILL, or join the first release.
 updated: 2026-11-13
 ---
 This policy explains what personal information we collect when you use aevoradrinks.com, why we collect it, who we share it with and the choices you have. We have written it to be read, not skimmed past.
 
 ## Who we are
-Aevora makes botanical drinks: CALM, which is alcohol-free, and CHILL, a 3.5% ABV fermented drink. The website is run by **[[BUSINESS NAME]]** ("Aevora", "we", "us"), of **[[POSTAL ADDRESS]]**.
+Yunóya makes botanical drinks: CALM, which is alcohol-free, and CHILL, a 3.5% ABV fermented drink. The website is run by **[[BUSINESS NAME]]** ("Yunóya", "we", "us"), of **[[POSTAL ADDRESS]]**.
 
 We are the controller of the personal information described here. For anything about your privacy, email **[[CONTACT EMAIL]]**.
 
@@ -40,7 +40,7 @@ The site stores two small preferences in your browser's local storage: your answ
 We do not sell your personal information, and we never use it for automated decisions that affect you.
 
 ## Who we share it with
-We share information only with services that help us run Aevora, and only as much as they need:
+We share information only with services that help us run Yunóya, and only as much as they need:
 
 - **Netlify** hosts the website, runs our forms and stores reservation and sign-up records. It also emails us a copy of each new form.
 - **Google** provides the website fonts.
@@ -71,7 +71,7 @@ Depending on where you live, including under UK data protection law and Nigeria'
 To make a request, email **[[CONTACT EMAIL]]**. We will reply within one month. If you are unhappy with how we handle your information, please tell us first so we can put it right. You can also complain to the **Information Commissioner's Office** (ico.org.uk) in the UK or the **Nigeria Data Protection Commission** (ndpc.gov.ng) in Nigeria.
 
 ## Age
-Aevora is for adults. CHILL is only for people of legal drinking age, and 18 or over in every case. We do not knowingly collect information from anyone under 18. If you think someone under 18 has given us their details, contact us and we will delete them.
+Yunóya is for adults. CHILL is only for people of legal drinking age, and 18 or over in every case. We do not knowingly collect information from anyone under 18. If you think someone under 18 has given us their details, contact us and we will delete them.
 
 ## Keeping it secure
 We limit access to reservation records to the people who need it. Our admin area is password-protected, and the site only uses encrypted (HTTPS) connections. No online service can be perfectly secure, but we take reasonable care to protect your information.

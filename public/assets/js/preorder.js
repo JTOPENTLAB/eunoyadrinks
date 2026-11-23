@@ -1,4 +1,4 @@
-/* AEVORA — pre-order reservations (no payment taken) */
+/* YUNÓYA — pre-order reservations (no payment taken) */
 import { PRODUCTS, PACKS, MAX_QTY_PER_LINE } from './catalog.js';
 
 const form = document.querySelector('.preorder__form');

@@ -62,7 +62,7 @@ Zobo's colour and its pairing of hibiscus with ginger inspired our [CHILL](/chil
 Please enjoy CHILL responsibly. 18+ only.
 
 ## A note on health claims
-You will find plenty of claims online about what hibiscus does for the body. Aevora makes no health claims. We love zobo because it tastes good and brings people together.
+You will find plenty of claims online about what hibiscus does for the body. Yunóya makes no health claims. We love zobo because it tastes good and brings people together.
 
 ## Make a jug this weekend
 Put the pot on, fill the kitchen with the smell of ginger and cloves, and share a cold glass with the people around you. And if you would like something ready-chilled for your next celebration, pre-orders are open on our [pre-order page](/#preorder), with no payment taken until your order is ready to ship.

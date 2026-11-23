@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Aevora's SEO pages: /calm/, /chill/, /journal/ (index + articles) and sitemap.xml.
+"""Build Yunóya's SEO pages: /calm/, /chill/, /journal/ (index + articles) and sitemap.xml.
 
 Usage:  python3 tools/site_build.py
 Reads:  content/journal/*.md (front matter + light Markdown; STYLE.md is ignored)
@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 CONTENT = ROOT / "content" / "journal"
 SITE = "https://aevoradrinks.com"
-BRAND = "Aevora"
-OG_DEFAULT = "/assets/img/og-image.jpg"
+BRAND = "Yunóya"
+OG_DEFAULT = "/assets/img/og-yunoya.jpg"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600"
          "&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap")
 
@@ -114,9 +114,9 @@ def head(title, desc, path, image=OG_DEFAULT, og_type="website", jsonld=()):
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
   <meta name="twitter:image" content="{img}">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" href="/assets/img/yunoya-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/yunoya-favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/yunoya-apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,7 +129,7 @@ def head(title, desc, path, image=OG_DEFAULT, og_type="website", jsonld=()):
 
 AGEGATE = """  <div class="agegate" role="dialog" aria-modal="true" aria-labelledby="agegate-title" hidden>
     <div class="agegate__card">
-      <p class="eyebrow">Welcome to Aevora</p>
+      <p class="eyebrow">Welcome to Yunóya</p>
       <h2 id="agegate-title">Are you of legal drinking age<br>in your country?</h2>
       <p class="agegate__note">CHILL contains alcohol (3.5% ALC/VOL). CALM is alcohol-free.</p>
       <div class="agegate__actions">
@@ -148,7 +148,7 @@ def nav(active=""):
     m = "".join(f'<a href="{h}">{t}</a>' for h, t in [("/", "Home")] + links)
     return f"""  <div class="grain" aria-hidden="true"></div>
   <header class="nav is-scrolled">
-    <a href="/" class="nav__brand" aria-label="Aevora home">aevora</a>
+    <a href="/" class="nav__brand" aria-label="Yunóya home">yunóya</a>
     <nav class="nav__links" aria-label="Primary">{a}</nav>
     <a href="/#preorder" class="btn btn--outline nav__cta">Reserve</a>
     <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
@@ -158,14 +158,14 @@ def nav(active=""):
 
 
 FOOTER = """  <footer class="footer">
-    <div class="footer__word" aria-hidden="true">aevora</div>
+    <div class="footer__word" aria-hidden="true">yunóya</div>
     <div class="footer__cols">
       <div><p class="eyebrow">Drinks</p><a href="/calm/">CALM &middot; Yuzu &amp; Elderflower</a><a href="/chill/">CHILL &middot; Hibiscus &amp; Ginger Zest</a><a href="/#preorder">Pre-order</a></div>
       <div><p class="eyebrow">Journal</p>{journal_links}</div>
       <div><p class="eyebrow">House</p><a href="/">Home</a><a href="/journal/">All articles</a><a href="https://aevoradrinks.com">aevoradrinks.com</a></div>
     </div>
     <div class="footer__base">
-      <p>&copy; <span class="js-year">2026</span> Aevora Drinks Limited. All rights reserved.</p>
+      <p>&copy; <span class="js-year">2026</span> Yunóya Drinks Limited. All rights reserved.</p>
       <p>Please enjoy CHILL responsibly. For adults of legal drinking age only.</p>
       {legal_links}
     </div>
@@ -187,15 +187,15 @@ def crumbs(items):
     return f'<nav class="crumbs" aria-label="Breadcrumb">{links}</nav>', ld
 
 
-ORG = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "legalName": "Aevora Drinks Limited",
-       "url": SITE + "/", "logo": SITE + "/assets/img/logo-mark.png"}
+ORG = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": "Yunoya", "legalName": "Yunóya Drinks Limited",
+       "url": SITE + "/", "logo": SITE + "/assets/img/yunoya-logo-mark.png"}
 
 
 # ---------------------------------------------------------------- product pages
 PRODUCTS = {
     "calm": {
         "name": "CALM", "flavour": "Yuzu & Elderflower", "abv": "0.0% alcohol", "path": "/calm/",
-        "title": "CALM: Alcohol-Free Yuzu & Elderflower Drink | Aevora",
+        "title": "CALM: Alcohol-Free Yuzu & Elderflower Drink | Yunóya",
         "desc": "CALM is an alcohol-free sparkling botanical drink: bright yuzu, honeyed elderflower and a cool mint finish, in an engraved 330 ml can that glows after dark.",
         "eyebrow": "No. 01 · Alcohol-free · 330 ml",
         "lede": "An alcohol-free sparkling botanical drink for the slow end of the day. Bright yuzu first, honeyed elderflower in the middle, and a cool mint finish.",
@@ -210,7 +210,7 @@ PRODUCTS = {
     },
     "chill": {
         "name": "CHILL", "flavour": "Hibiscus & Ginger Zest", "abv": "3.5% ABV", "path": "/chill/",
-        "title": "CHILL: Hibiscus & Ginger Craft Drink, 3.5% ABV | Aevora",
+        "title": "CHILL: Hibiscus & Ginger Craft Drink, 3.5% ABV | Yunóya",
         "desc": "CHILL is a naturally fermented hibiscus and ginger drink at a light 3.5% ABV, inspired by zobo, in an engraved 330 ml can that glows seafoam after dark. 18+.",
         "eyebrow": "No. 02 · 3.5% ABV · 330 ml · 18+",
         "lede": "A naturally fermented celebration drink inspired by zobo. Tart hibiscus, warming ginger zest and a gentle sparkle, at a light 3.5% ABV.",
@@ -302,7 +302,7 @@ def article_page(a, articles):
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"],
           "datePublished": a["date"], "dateModified": a.get("updated", a["date"]), "image": [SITE + a["image"]],
           "author": {"@type": "Organization", "name": BRAND, "url": SITE + "/"},
-          "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-mark.png"}},
+          "publisher": {"@type": "Organization", "name": BRAND, "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/yunoya-logo-mark.png"}},
           "mainEntityOfPage": SITE + path, "keywords": a["keyword"]}
     more = [x for x in articles if x["slug"] != a["slug"]][:3]
     more_html = "".join(f'<li><a href="/journal/{x["slug"]}/">{esc(x["title"])}</a></li>' for x in more)
@@ -314,7 +314,7 @@ def article_page(a, articles):
         {crumb_html}
         <p class="eyebrow">Journal · {a['minutes']} min read</p>
         <h1>{esc(a['title'])}</h1>
-        <p class="article__meta"><time datetime="{a['date']}">{date_h}</time> · By Aevora</p>
+        <p class="article__meta"><time datetime="{a['date']}">{date_h}</time> · By Yunóya</p>
       </header>
       <figure class="article__img"><img src="{a['image']}" alt="" width="760" height="1127" fetchpriority="high"></figure>
       <div class="prose">
@@ -324,7 +324,7 @@ def article_page(a, articles):
     </article>
   </main>
 """
-    return head(f"{a['title']} | Aevora", a["description"], path, a["image"], "article", [ORG, ld, crumb_ld]) + body
+    return head(f"{a['title']} | Yunóya", a["description"], path, a["image"], "article", [ORG, ld, crumb_ld]) + body
 
 
 def journal_index(articles):
@@ -333,8 +333,8 @@ def journal_index(articles):
         f'<article class="jcard"><a href="/journal/{a["slug"]}/"><img src="{a["image"]}" alt="" loading="lazy" width="760" height="1127">'
         f'<div><p class="eyebrow">{dt.date.fromisoformat(a["date"]).strftime("%-d %b %Y")} · {a["minutes"]} min</p><h2>{esc(a["title"])}</h2>'
         f'<p>{esc(a["description"])}</p></div></a></article>' for a in articles)
-    desc = "Stories on botanical drinks, hibiscus and zobo, yuzu, alcohol-free evenings and the craft behind Aevora's CALM and CHILL."
-    ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Aevora Journal", "url": SITE + "/journal/", "description": desc,
+    desc = "Stories on botanical drinks, hibiscus and zobo, yuzu, alcohol-free evenings and the craft behind Yunóya's CALM and CHILL."
+    ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Yunóya Journal", "url": SITE + "/journal/", "description": desc,
           "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"{SITE}/journal/{a['slug']}/", "datePublished": a["date"]} for a in articles]}
     body = f"""{nav('/journal/')}{AGEGATE}
   <main class="page page--journal">
@@ -347,7 +347,7 @@ def journal_index(articles):
     <div class="jgrid">{cards}</div>
   </main>
 """
-    return head("Journal: Botanical Drinks, Zobo & Yuzu | Aevora", desc, "/journal/", OG_DEFAULT, "website", [ORG, ld, crumb_ld]) + body
+    return head("Journal: Botanical Drinks, Zobo & Yuzu | Yunóya", desc, "/journal/", OG_DEFAULT, "website", [ORG, ld, crumb_ld]) + body
 
 
 # ---------------------------------------------------------------- build
@@ -383,7 +383,7 @@ def legal_page(doc):
     <article class="article">
       <header class="article__head">
         {crumb_html}
-        <p class="eyebrow">Aevora</p>
+        <p class="eyebrow">Yunóya</p>
         <h1>{esc(doc['title'])}</h1>
         <p class="article__meta">Last updated <time datetime="{doc['updated']}">{upd}</time></p>
       </header>
@@ -393,7 +393,7 @@ def legal_page(doc):
     </article>
   </main>
 """
-    return head(f"{doc['title']} | Aevora", doc["description"], path, OG_DEFAULT, "website", [ORG, crumb_ld]) + body
+    return head(f"{doc['title']} | Yunóya", doc["description"], path, OG_DEFAULT, "website", [ORG, crumb_ld]) + body
 
 
 def main():
