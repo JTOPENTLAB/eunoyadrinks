@@ -1,5 +1,5 @@
 /*
- * YUNÓYA CATALOGUE — the single source of truth for products, pack sizes and prices.
+ * EUNÓYA CATALOGUE — the single source of truth for products, pack sizes and prices.
  *
  * The browser uses it to show prices, and the checkout function on the server
  * uses the SAME file to work out what to charge, so a customer cannot change
@@ -34,12 +34,12 @@ export const PRODUCTS = {
     note: 'Zero alcohol · 330 ml cans',
     alcoholic: false,
     colourways: {
-      'vintage-ruby': { name: 'Vintage Ruby', swatch: '#8C0718', image: 'assets/img/cans/calm-vintage-ruby-day.webp' },
-      'rose-lilac': { name: 'Rose Lilac', swatch: '#C89EAF', image: 'assets/img/cans/calm-rose-lilac-day.webp' },
-      'porcelain-ivory': { name: 'Porcelain Ivory', swatch: '#F2ECE2', image: 'assets/img/cans/calm-porcelain-ivory-day.webp' },
-      'vintage-onyx': { name: 'Vintage Onyx', swatch: '#111112', image: 'assets/img/cans/calm-vintage-onyx-day.webp' },
-      'vintage-aubergine': { name: 'Vintage Aubergine', swatch: '#3E123C', image: 'assets/img/cans/calm-vintage-aubergine-day.webp' },
-      'midnight-navy': { name: 'Midnight Navy', swatch: '#101D32', image: 'assets/img/cans/calm-midnight-navy-day.webp' },
+      'vintage-ruby': { name: 'Vintage Ruby', swatch: '#8C0718', image: 'assets/img/cans-e/calm-vintage-ruby-day.webp' },
+      'rose-lilac': { name: 'Rose Lilac', swatch: '#C89EAF', image: 'assets/img/cans-e/calm-rose-lilac-day.webp' },
+      'porcelain-ivory': { name: 'Porcelain Ivory', swatch: '#F2ECE2', image: 'assets/img/cans-e/calm-porcelain-ivory-day.webp' },
+      'vintage-onyx': { name: 'Vintage Onyx', swatch: '#111112', image: 'assets/img/cans-e/calm-vintage-onyx-day.webp' },
+      'vintage-aubergine': { name: 'Vintage Aubergine', swatch: '#3E123C', image: 'assets/img/cans-e/calm-vintage-aubergine-day.webp' },
+      'midnight-navy': { name: 'Midnight Navy', swatch: '#101D32', image: 'assets/img/cans-e/calm-midnight-navy-day.webp' },
     },
     // price per pack, per currency
     prices: {
@@ -55,12 +55,12 @@ export const PRODUCTS = {
     note: '3.5% ALC/VOL · 330 ml cans',
     alcoholic: true,
     colourways: {
-      'champagne-peach': { name: 'Champagne Peach', swatch: '#E8C3A2', image: 'assets/img/cans/chill-champagne-peach-day.webp' },
-      'rose-lilac': { name: 'Rose Lilac', swatch: '#BC9DB5', image: 'assets/img/cans/chill-rose-lilac-day.webp' },
-      'raspberry-magenta': { name: 'Raspberry Magenta', swatch: '#941B4C', image: 'assets/img/cans/chill-raspberry-magenta-day.webp' },
-      'antique-silver': { name: 'Antique Silver', swatch: '#AAA79E', image: 'assets/img/cans/chill-antique-silver-day.webp' },
-      'midnight-navy': { name: 'Midnight Navy', swatch: '#10213B', image: 'assets/img/cans/chill-midnight-navy-day.webp' },
-      'onyx-black': { name: 'Onyx Black', swatch: '#151617', image: 'assets/img/cans/chill-onyx-black-day.webp' },
+      'champagne-peach': { name: 'Champagne Peach', swatch: '#E8C3A2', image: 'assets/img/cans-e/chill-champagne-peach-day.webp' },
+      'rose-lilac': { name: 'Rose Lilac', swatch: '#BC9DB5', image: 'assets/img/cans-e/chill-rose-lilac-day.webp' },
+      'raspberry-magenta': { name: 'Raspberry Magenta', swatch: '#941B4C', image: 'assets/img/cans-e/chill-raspberry-magenta-day.webp' },
+      'antique-silver': { name: 'Antique Silver', swatch: '#AAA79E', image: 'assets/img/cans-e/chill-antique-silver-day.webp' },
+      'midnight-navy': { name: 'Midnight Navy', swatch: '#10213B', image: 'assets/img/cans-e/chill-midnight-navy-day.webp' },
+      'onyx-black': { name: 'Onyx Black', swatch: '#151617', image: 'assets/img/cans-e/chill-onyx-black-day.webp' },
     },
     prices: {
       4: { NGN: null, GBP: null, USD: null },

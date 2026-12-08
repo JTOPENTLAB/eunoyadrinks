@@ -1,4 +1,4 @@
-/* YUNÓYA — interactions & motion */
+/* EUNÓYA — interactions & motion */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -150,11 +150,11 @@
   const calmName = $('.calm__name', calm);
   let calmKey = 'vintage-ruby';
   let calmMode = 'day';
-  const calmSrc = () => `assets/img/cans/calm-${calmKey}-${calmMode}.webp`;
+  const calmSrc = () => `assets/img/cans-e/calm-${calmKey}-${calmMode}.webp`;
 
   // warm the cache so swaps are silky
   const preload = () => $$('.swatch', calm).forEach((s) => ['day', 'night'].forEach((m) => {
-    const i = new Image(); i.src = `assets/img/cans/calm-${s.dataset.key}-${m}.webp`;
+    const i = new Image(); i.src = `assets/img/cans-e/calm-${s.dataset.key}-${m}.webp`;
   }));
   if ('requestIdleCallback' in window) requestIdleCallback(preload); else setTimeout(preload, 2500);
 
@@ -166,7 +166,7 @@
       const done = () => { calmImg.classList.remove('is-swapping'); };
       calmImg.onload = done;
       calmImg.src = next;
-      calmImg.alt = `Yunóya CALM in ${name}, ${calmMode === 'day' ? 'daylight' : 'afterglow after dark'}`;
+      calmImg.alt = `Eunóya CALM in ${name}, ${calmMode === 'day' ? 'daylight' : 'afterglow after dark'}`;
       if (calmImg.complete) done();
     }, reduced ? 0 : 380);
   };
@@ -274,7 +274,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || 'Sorry, that did not send. Please try again in a moment.');
-        status.textContent = data.alreadySignedUp ? 'You are already on the list. We will be in touch.' : 'Thank you. You are on the list for the first Yunóya release.';
+        status.textContent = data.alreadySignedUp ? 'You are already on the list. We will be in touch.' : 'Thank you. You are on the list for the first Eunóya release.';
         status.classList.add('is-ok');
         form.reset();
       } catch (err) {

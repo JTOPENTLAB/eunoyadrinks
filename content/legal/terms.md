@@ -1,12 +1,12 @@
 ---
 title: Terms of Use and Pre-order Terms
-description: The terms for using aevoradrinks.com and reserving Yunóya CALM and CHILL, including age rules for CHILL and how pre-orders work before payment.
+description: The terms for using aevoradrinks.com and reserving Eunóya CALM and CHILL, including age rules for CHILL and how pre-orders work before payment.
 updated: 2026-11-13
 ---
-These terms apply when you use aevoradrinks.com and when you reserve Yunóya drinks. Please read them before you reserve. If you do not agree with them, please do not use the site.
+These terms apply when you use aevoradrinks.com and when you reserve Eunóya drinks. Please read them before you reserve. If you do not agree with them, please do not use the site.
 
 ## About us
-The website is run by **[[BUSINESS NAME]]** ("Yunóya", "we", "us"), of **[[POSTAL ADDRESS]]**. You can contact us at **[[CONTACT EMAIL]]**.
+The website is run by **[[BUSINESS NAME]]** ("Eunóya", "we", "us"), of **[[POSTAL ADDRESS]]**. You can contact us at **[[CONTACT EMAIL]]**.
 
 ## Our drinks and age rules
 - **CALM** (Yuzu & Elderflower) is alcohol-free, at 0.0% alcohol.
@@ -35,7 +35,7 @@ You agree not to misuse the site. In particular, you must not:
 We may suspend access or remove reservations that break these terms.
 
 ## Our content
-The Yunóya name, logo, can designs, engravings, photographs and text on this site belong to us or are used with permission. You may share links and view the site for personal use, but you may not reproduce our designs or content for commercial purposes without written permission.
+The Eunóya name, logo, can designs, engravings, photographs and text on this site belong to us or are used with permission. You may share links and view the site for personal use, but you may not reproduce our designs or content for commercial purposes without written permission.
 
 ## Links to other sites
 Where we link to other websites, we do so for your convenience. We are not responsible for their content or how they handle your information.

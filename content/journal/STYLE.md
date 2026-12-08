@@ -1,4 +1,4 @@
-# Yunóya Journal: writing and compliance rules
+# Eunóya Journal: writing and compliance rules
 
 These rules apply to every article, whether a person or the weekly autopilot writes it.
 An article that breaks a rule must not be published.
@@ -22,7 +22,7 @@ Do not invent prices, stockists, awards, launch dates, ingredient amounts, calor
 - No health, medical or functional claims for any drink or ingredient: nothing about blood pressure,
   stress, sleep, anxiety, hormones, fertility, immunity, weight loss, detox, energy, mood or "benefits".
   If a topic is about benefits, write about taste, history and culture instead and say plainly that
-  Yunóya makes no health claims.
+  Eunóya makes no health claims.
 - Do not name or describe the functional botanicals (damiana, ashwagandha, maca, ginseng, saffron)
   until the brand confirms approved wording.
 - No sexual, romantic-performance, aphrodisiac or "confidence" claims, especially for CHILL.

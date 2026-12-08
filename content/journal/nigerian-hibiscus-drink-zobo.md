@@ -3,7 +3,7 @@ title: Zobo, Reimagined: Nigeria's Hibiscus Drink
 description: Zobo is the deep-red hibiscus drink Nigeria grew up on. Here is where it comes from, its other names across Africa, and how it inspired CHILL.
 date: 2026-11-06
 keyword: nigerian hibiscus drink
-image: /assets/img/cans/chill-raspberry-magenta-day.webp
+image: /assets/img/cans-e/chill-raspberry-magenta-day.webp
 ---
 Ask anyone who grew up in Nigeria about zobo and you will hear about a jug in the fridge, a cup handed over at a party, and that unmistakable ruby colour. Zobo is the **Nigerian hibiscus drink**: dried hibiscus petals steeped in water, often with ginger, pineapple or cloves, then sweetened and served cold.
 
@@ -35,7 +35,7 @@ CHILL is not zobo, and it does not try to be. It is a celebration drink that bor
 Please enjoy CHILL responsibly. 18+ only.
 
 ## A note on health claims
-You will find many articles online about the "benefits" of zobo. Yunóya makes no health claims for hibiscus or for our drinks. We make them because they taste good and because they belong to a ritual worth keeping.
+You will find many articles online about the "benefits" of zobo. Eunóya makes no health claims for hibiscus or for our drinks. We make them because they taste good and because they belong to a ritual worth keeping.
 
 ## Bring zobo's spirit to your table
-Make a jug of zobo this weekend, or if you would rather have it ready-chilled and beautifully canned, reserve CHILL on our [pre-order page](/#preorder). Curious about the alcohol-free side of Yunóya? Read [alcohol-free or 3.5%: how to choose](/journal/alcohol-free-vs-light-drinks/).
+Make a jug of zobo this weekend, or if you would rather have it ready-chilled and beautifully canned, reserve CHILL on our [pre-order page](/#preorder). Curious about the alcohol-free side of Eunóya? Read [alcohol-free or 3.5%: how to choose](/journal/alcohol-free-vs-light-drinks/).
