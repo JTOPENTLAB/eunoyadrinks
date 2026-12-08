@@ -628,73 +628,90 @@ body.is-loaded .hero__word .logo--hero { clip-path: inset(0 -2% 0 0); }
 .form__note { font-size: 16px; color: inherit; border-left: 2px solid var(--gold); padding: 6px 0 6px 14px; margin: 0 0 18px; }
 
 /* ==========================================================
-   Bright theme: a warm Lagos-sunset palette.
-   Vivid twilight hero, sunlit cream pages and rich berry accents.
+   Luxe theme: bright but quietly expensive.
+   Pearl and champagne pages, a silk twilight sky, rose-gold and
+   champagne-gold accents, deep aubergine for the evening sections,
+   and a slow satin sheen that moves across the surfaces.
    ========================================================== */
 :root {
-  --ivory: #fff8ef;
-  --paper: #ffeede;
-  --ink: #2b1224;
-  --muted: #6e4f5c;
-  --gold: #c98a1e;
-  --gold-light: #ffd58a;
-  --gold-soft: rgba(255, 196, 110, .45);
-  --wine: #c2185b;
-  --wine-deep: #7a0f3e;
-  --onyx: #2a0b2e;
-  --onyx-2: #3b1140;
-  --coral: #ff6f59;
-  --mint: #2bb894;
-  --sunset: linear-gradient(120deg, #ffb347 0%, #ff7a59 48%, #e0245e 100%);
+  --ivory: #fbf6ee;
+  --paper: #f4ebdf;
+  --pearl: #fffcf7;
+  --ink: #2a1a24;
+  --muted: #75626a;
+  --gold: #b48a4a;
+  --gold-light: #ecd3a2;
+  --gold-soft: rgba(212, 175, 115, .45);
+  --rose: #c98b84;
+  --rose-deep: #9c5a63;
+  --wine: #7d2440;
+  --wine-deep: #4a1430;
+  --onyx: #24131f;
+  --onyx-2: #321a2b;
+  --champagne: linear-gradient(115deg, #b48a4a 0%, #f3e2bd 28%, #d4af73 48%, #fff4dc 62%, #b48a4a 100%);
 }
-em { color: var(--wine); }
-.eyebrow { color: #d2551f; }
+em { color: var(--rose-deep); }
+.eyebrow { color: var(--gold); }
 
-/* Hero: stars still out in the violet upper sky, sunset glowing below */
+/* Silk: a slow, soft sheen drifting over a surface */
+@keyframes silk { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.silk { position: relative; isolation: isolate; }
+.manifesto::after, .collection::after, .craft::after, .preorder::after, .release::after, .chill::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .22) 38%, transparent 46%, rgba(255, 255, 255, .12) 62%, transparent 75%);
+  background-size: 300% 300%; animation: silk 22s ease-in-out infinite; mix-blend-mode: soft-light;
+}
+.manifesto, .collection, .craft, .preorder, .release, .chill { position: relative; }
+.manifesto > *, .collection > *, .craft > *, .preorder > *, .release > *, .chill > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .manifesto::after, .collection::after, .craft::after, .preorder::after, .release::after, .chill::after { animation: none; } }
+
+/* Hero: silk twilight, stars above, a rose-champagne glow on the horizon */
 .hero {
   background:
-    radial-gradient(120% 60% at 50% 115%, rgba(255, 190, 92, .85) 0%, rgba(255, 111, 89, .55) 30%, transparent 66%),
-    radial-gradient(60% 45% at 85% 15%, rgba(130, 90, 255, .35) 0%, transparent 70%),
-    linear-gradient(180deg, #1d0f4a 0%, #3a1468 30%, #7a1f78 58%, #c43a6e 80%, #ff7a59 100%);
+    radial-gradient(120% 60% at 50% 118%, rgba(243, 214, 170, .75) 0%, rgba(201, 139, 132, .45) 34%, transparent 68%),
+    radial-gradient(60% 45% at 82% 14%, rgba(170, 140, 210, .22) 0%, transparent 70%),
+    linear-gradient(180deg, #160f2a 0%, #2b1a42 32%, #523055 60%, #8e5866 82%, #d2a38e 100%);
 }
-.hero__lede { color: rgba(255, 246, 236, .92); }
+.hero__lede { color: rgba(255, 248, 238, .9); }
 .hero .eyebrow { color: var(--gold-light); }
+.hero__word .logo--hero { background-image: linear-gradient(100deg, #c9a06a 0%, #fff4dc 30%, #e3c38c 50%, #fffaf0 62%, #c9a06a 100%); filter: drop-shadow(0 2px 18px rgba(255, 230, 190, .28)); }
 
-/* Buttons: sunset gradient that shimmers */
-.btn--gold { background: linear-gradient(120deg, #ffb347, #ff7a59 45%, #e0245e 75%, #ffb347); background-size: 220% 100%; color: #fff; font-weight: 500; box-shadow: 0 10px 30px -12px rgba(224, 36, 94, .6); }
+/* Buttons: polished champagne gold with a travelling sheen */
+.btn--gold { background: var(--champagne); background-size: 260% 100%; color: #2a1a24; font-weight: 500; box-shadow: 0 12px 34px -16px rgba(120, 80, 40, .55), inset 0 1px 0 rgba(255, 255, 255, .6); animation: sheen 7s linear infinite; }
 .btn--gold::before { background: var(--onyx); }
 .btn--gold:hover { color: var(--gold-light); }
-.btn--ghost, .btn--outline { border-color: rgba(255, 213, 138, .7); color: #fff3df; }
+.btn--ghost, .btn--outline { border-color: rgba(236, 211, 162, .6); color: #fbf1df; }
 .btn--ghost::before, .btn--outline::before { background: var(--gold-light); }
-.preorder .btn--outline, .collection .btn--outline, .page .btn--outline { color: var(--wine); border-color: var(--wine); }
+.btn--ghost:hover, .btn--outline:hover { color: var(--onyx); }
+.preorder .btn--outline, .collection .btn--outline, .page .btn--outline { color: var(--wine); border-color: rgba(125, 36, 64, .5); }
 .preorder .btn--outline::before, .collection .btn--outline::before, .page .btn--outline::before { background: var(--wine); }
 .preorder .btn--outline:hover, .collection .btn--outline:hover, .page .btn--outline:hover { color: #fff; }
 
-/* Ribbon: hibiscus to coral */
-.ribbon { background: linear-gradient(90deg, #c2185b, #ff6f59 50%, #c2185b); color: #fff3df; border-color: rgba(255, 213, 138, .6); }
-.ribbon i { color: #ffd58a; }
+/* Ribbon: satin aubergine with champagne type */
+.ribbon { background: linear-gradient(90deg, #4a1430, #7d2440 50%, #4a1430); background-size: 200% 100%; animation: silk 18s ease-in-out infinite; color: #f6e6c8; border-color: rgba(212, 175, 115, .5); }
+.ribbon i { color: var(--gold-light); }
 
-/* Sunlit content sections */
-.manifesto, .craft { background: var(--ivory); background-image: radial-gradient(60% 50% at 50% 0%, rgba(255, 179, 71, .16), transparent 70%); }
-.collection, .preorder { background: var(--paper); background-image: radial-gradient(70% 60% at 50% 0%, rgba(255, 255, 255, .7), transparent 60%), radial-gradient(50% 40% at 100% 100%, rgba(43, 184, 148, .12), transparent 70%); }
-.product-card { border-color: rgba(201, 138, 30, .35); box-shadow: 0 30px 60px -40px rgba(122, 15, 62, .45); }
-.product-card--dark { background: linear-gradient(160deg, #3b1140, #7a0f3e); }
-.calm__bg { background: linear-gradient(180deg, #fff6e8, #ffe3c8); }
+/* Pearl and champagne pages */
+.manifesto, .craft { background: var(--pearl); background-image: radial-gradient(60% 50% at 50% 0%, rgba(236, 211, 162, .28), transparent 70%), radial-gradient(40% 40% at 0% 100%, rgba(201, 139, 132, .12), transparent 70%); }
+.collection, .preorder { background: var(--paper); background-image: radial-gradient(70% 60% at 50% 0%, rgba(255, 255, 255, .75), transparent 60%), radial-gradient(50% 40% at 100% 100%, rgba(201, 139, 132, .16), transparent 70%); }
+.product-card { background: var(--pearl); border-color: rgba(180, 138, 74, .35); box-shadow: 0 40px 70px -45px rgba(74, 20, 48, .45); }
+.product-card--dark { background: linear-gradient(160deg, #321a2b, #5a1e3a); }
+.preorder__form { background: var(--pearl); box-shadow: 0 40px 80px -50px rgba(74, 20, 48, .35); }
+.calm__bg { background: linear-gradient(180deg, #fffaf2, #f3e6d4); }
 
-/* Rich berry sections */
-.chill { background: #7a0f3e; background-image: radial-gradient(80% 60% at 50% 0%, #e0245e 0%, transparent 70%), repeating-linear-gradient(45deg, rgba(255, 213, 138, .05) 0 1px, transparent 1px 14px); }
+/* Evening sections: deep aubergine silk */
+.chill { background: #4a1430; background-image: radial-gradient(80% 60% at 50% 0%, #8b2c4c 0%, transparent 70%), repeating-linear-gradient(45deg, rgba(236, 211, 162, .04) 0 1px, transparent 1px 14px); }
 .quote { background: var(--onyx); }
-.quote__img { background: radial-gradient(70% 70% at 50% 50%, rgba(58, 17, 64, .45), rgba(42, 11, 46, .88)), url("../img/cans-f/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
-.release { background: linear-gradient(160deg, #3a1468 0%, #c2185b 60%, #ff7a59 100%); }
-.release__lede { color: rgba(255, 246, 236, .9); }
-.footer { background: #2a0b2e; color: rgba(255, 240, 225, .78); }
-.footer__word { color: rgba(255, 179, 71, .28); }
-.nav.is-scrolled { background: rgba(42, 11, 46, .88); border-bottom-color: rgba(255, 179, 71, .3); }
-.mobile-menu, .preloader__curtain { background: #2a0b2e; }
-.agegate { background: rgba(42, 11, 46, .8); }
-.agegate__card { background: linear-gradient(160deg, #3b1140, #7a0f3e); }
-.welcome { background: radial-gradient(80% 60% at 50% 45%, rgba(122, 31, 120, .75), rgba(29, 15, 74, .93)); }
-.sound { background: rgba(42, 11, 46, .7); }
-::selection { background: #e0245e; color: #fff; }
-.hero__word .logo--hero { background-image: linear-gradient(100deg, #ffb347 0%, #fff1d0 35%, #ffcf7a 55%, #ff9a6b 100%); }
+.quote__img { background: radial-gradient(70% 70% at 50% 50%, rgba(36, 19, 31, .45), rgba(36, 19, 31, .9)), url("../img/cans-f/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
+.release { background: linear-gradient(160deg, #24131f 0%, #4a1430 55%, #7d3a4f 100%); }
+.release__lede { color: rgba(255, 248, 238, .86); }
+.footer { background: #1d0f19; color: rgba(251, 241, 223, .74); }
+.footer__word { color: rgba(212, 175, 115, .26); }
+.nav.is-scrolled { background: rgba(29, 15, 25, .86); border-bottom-color: rgba(212, 175, 115, .28); }
+.mobile-menu, .preloader__curtain { background: #1d0f19; }
+.agegate { background: rgba(29, 15, 25, .8); }
+.agegate__card { background: linear-gradient(160deg, #321a2b, #4a1430); }
+.welcome { background: radial-gradient(80% 60% at 50% 45%, rgba(82, 48, 85, .78), rgba(22, 15, 42, .94)); }
+.sound { background: rgba(29, 15, 25, .7); }
+::selection { background: var(--rose); color: #fff; }
 .hero em, .chill em, .quote em, .release em, .footer em, .product-card--dark em, .agegate em { color: var(--gold-light); }
