@@ -757,3 +757,20 @@ body.is-locked .sound { opacity: 0; pointer-events: none; }
   font-family: var(--sans); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
 .welcome__quiet:hover, .welcome__quiet:focus-visible { color: var(--ivory); }
 
+
+/* ---------- EUNÓYA logotype (vector mask, takes the colour of its container) ---------- */
+.logo { display: inline-block; vertical-align: middle; aspect-ratio: 945 / 168; height: 1em; background: currentColor;
+  -webkit-mask: url(../img/eunoya-wordmark.svg) center / contain no-repeat; mask: url(../img/eunoya-wordmark.svg) center / contain no-repeat; }
+.nav__brand { display: inline-flex; align-items: center; font-size: 25px; line-height: 1; }
+.preloader__word { font-size: 46px; line-height: 1; }
+.welcome__word { font-size: clamp(40px, 8vw, 84px); }
+.footer__word { color: rgba(184, 146, 74, .22); -webkit-text-stroke: 0; font-size: clamp(34px, 12vw, 190px); }
+.footer__word .logo { display: block; margin: 0 auto; }
+.hero__word { line-height: 1; letter-spacing: 0; }
+.hero__word .logo--hero { height: .5em; display: block;
+  background: linear-gradient(100deg, #9c7533 0%, #f3dca6 35%, #b8924a 55%, #9c7533 100%); background-size: 300% 100%;
+  animation: goldflow 8s linear infinite; filter: drop-shadow(0 0 28px rgba(226, 198, 140, .18));
+  clip-path: inset(0 100% 0 0); transition: clip-path 2s var(--ease-silk) .5s; }
+body.is-loaded .hero__word .logo--hero { clip-path: inset(0 -2% 0 0); }
+@media (prefers-reduced-motion: reduce) { .hero__word .logo--hero { clip-path: none; transition: none; animation: none; } }
+@media (max-width: 600px) { .hero__word .logo--hero { width: min(100%, 360px); height: auto; } }
