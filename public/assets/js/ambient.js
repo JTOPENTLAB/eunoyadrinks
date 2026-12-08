@@ -173,7 +173,7 @@
     veil.setAttribute('aria-modal', 'true');
     veil.setAttribute('aria-label', 'Welcome to Eunóya');
     veil.innerHTML = '<div class="welcome__inner"><p class="eyebrow">Welcome back</p>'
-      + '<p class="welcome__word">eunóya</p>'
+      + '<p class="welcome__word"><span class="logo" aria-hidden="true"></span></p>'
       + '<button type="button" class="welcome__enter"><span class="welcome__ring" aria-hidden="true"></span>Tap to enter</button>'
       + '<button type="button" class="welcome__quiet">Enter without sound</button></div>';
     document.body.appendChild(veil);

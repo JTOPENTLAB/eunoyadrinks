@@ -148,7 +148,7 @@ def nav(active=""):
     m = "".join(f'<a href="{h}">{t}</a>' for h, t in [("/", "Home")] + links)
     return f"""  <div class="grain" aria-hidden="true"></div>
   <header class="nav is-scrolled">
-    <a href="/" class="nav__brand" aria-label="Eunóya home">eunóya</a>
+    <a href="/" class="nav__brand" aria-label="Eunóya home"><span class="logo" aria-hidden="true"></span></a>
     <nav class="nav__links" aria-label="Primary">{a}</nav>
     <a href="/#preorder" class="btn btn--outline nav__cta">Reserve</a>
     <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
@@ -158,7 +158,7 @@ def nav(active=""):
 
 
 FOOTER = """  <footer class="footer">
-    <div class="footer__word" aria-hidden="true">eunóya</div>
+    <div class="footer__word" aria-hidden="true"><span class="logo" aria-hidden="true"></span></div>
     <div class="footer__cols">
       <div><p class="eyebrow">Drinks</p><a href="/calm/">CALM &middot; Yuzu &amp; Elderflower</a><a href="/chill/">CHILL &middot; Hibiscus &amp; Ginger Zest</a><a href="/#preorder">Pre-order</a></div>
       <div><p class="eyebrow">Journal</p>{journal_links}</div>
