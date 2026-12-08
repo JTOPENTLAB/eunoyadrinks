@@ -3,7 +3,7 @@ title: How to Make Zobo Drink at Home: An Easy Recipe
 description: Learn how to make zobo drink at home with dried hibiscus, ginger, pineapple and cloves. A simple, family-style recipe with serving ideas and twists.
 date: 2026-11-13
 keyword: how to make zobo drink
-image: /assets/img/cans/chill-rose-lilac-day.webp
+image: /assets/img/cans-e/chill-rose-lilac-day.webp
 ---
 There is something about a cold jug of zobo waiting in the fridge. It is the colour of rubies, it smells of ginger and spice, and it disappears quickly at any gathering. If you have ever wondered **how to make zobo drink** at home, the good news is that it takes little more than a pot, a sieve and some patience.
 
@@ -62,7 +62,7 @@ Zobo's colour and its pairing of hibiscus with ginger inspired our [CHILL](/chil
 Please enjoy CHILL responsibly. 18+ only.
 
 ## A note on health claims
-You will find plenty of claims online about what hibiscus does for the body. Yunóya makes no health claims. We love zobo because it tastes good and brings people together.
+You will find plenty of claims online about what hibiscus does for the body. Eunóya makes no health claims. We love zobo because it tastes good and brings people together.
 
 ## Make a jug this weekend
 Put the pot on, fill the kitchen with the smell of ginger and cloves, and share a cold glass with the people around you. And if you would like something ready-chilled for your next celebration, pre-orders are open on our [pre-order page](/#preorder), with no payment taken until your order is ready to ship.

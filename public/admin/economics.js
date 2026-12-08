@@ -1,4 +1,4 @@
-/* Yunóya economics calculator (admin). Pure model + renderer. All money in NGN. */
+/* Eunóya economics calculator (admin). Pure model + renderer. All money in NGN. */
 const NAIRA = new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 });
 export const fmt = (n) => (n < 0 ? '−₦' : '₦') + NAIRA.format(Math.abs(Math.round(n)));
 const fmtM = (n) => { const a = Math.abs(n); const s = n < 0 ? '−₦' : '₦'; return a >= 1e6 ? s + (a / 1e6).toFixed(1) + 'm' : s + NAIRA.format(Math.round(a)); };

@@ -3,7 +3,7 @@ title: What Is Elderflower? Taste, Season and Uses
 description: What is elderflower? Meet the honey-scented blossom of the elder tree: when it blooms, how it tastes, how it differs from elderberry and how to drink it.
 date: 2026-11-24
 keyword: what is elderflower
-image: /assets/img/cans/calm-rose-lilac-day.webp
+image: /assets/img/cans-e/calm-rose-lilac-day.webp
 ---
 Walk down an English country lane in early June and you may catch it before you see it: a soft, honeyed scent drifting from the hedgerow. That is elderflower. So, **what is elderflower**, exactly? It is the blossom of the elder tree, and for centuries it has been picked, steeped and poured into some of the most loved summer drinks in Britain.
 

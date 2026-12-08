@@ -1,4 +1,4 @@
-/* YUNÓYA — pre-order reservations (no payment taken) */
+/* EUNÓYA — pre-order reservations (no payment taken) */
 import { PRODUCTS, PACKS, MAX_QTY_PER_LINE } from './catalog.js';
 
 const form = document.querySelector('.preorder__form');

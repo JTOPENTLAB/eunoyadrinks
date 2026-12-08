@@ -1,4 +1,4 @@
-/* YUNÓYA — night sky behind the home page hero.
+/* EUNÓYA — night sky behind the home page hero.
    Layered twinkling stars, a soft milky-way band, slow drift, gentle parallax
    and the occasional golden shooting star. Pauses when off screen. */
 (() => {

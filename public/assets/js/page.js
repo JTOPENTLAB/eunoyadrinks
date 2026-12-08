@@ -1,4 +1,4 @@
-/* YUNÓYA — product & journal pages */
+/* EUNÓYA — product & journal pages */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
