@@ -150,11 +150,11 @@
   const calmName = $('.calm__name', calm);
   let calmKey = 'vintage-ruby';
   let calmMode = 'day';
-  const calmSrc = () => `assets/img/cans-e/calm-${calmKey}-${calmMode}.webp`;
+  const calmSrc = () => `assets/img/cans-f/calm-${calmKey}-${calmMode}.webp`;
 
   // warm the cache so swaps are silky
   const preload = () => $$('.swatch', calm).forEach((s) => ['day', 'night'].forEach((m) => {
-    const i = new Image(); i.src = `assets/img/cans-e/calm-${s.dataset.key}-${m}.webp`;
+    const i = new Image(); i.src = `assets/img/cans-f/calm-${s.dataset.key}-${m}.webp`;
   }));
   if ('requestIdleCallback' in window) requestIdleCallback(preload); else setTimeout(preload, 2500);
 

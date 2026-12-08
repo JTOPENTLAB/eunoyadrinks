@@ -3,7 +3,7 @@ title: Non-Alcoholic Drinks for Party Season
 description: Ideas for non-alcoholic drinks for party season, from zobo and kunun aya to sparkling botanicals, plus simple ways to serve them beautifully this December.
 date: 2026-11-17
 keyword: non alcoholic drinks for party
-image: /assets/img/cans-e/calm-midnight-navy-night.webp
+image: /assets/img/cans-f/calm-midnight-navy-night.webp
 ---
 December is coming, and with it the busiest stretch of the year: Detty December in Lagos, Christmas gatherings in London, weddings, owambes and long family lunches. Every good host knows the drinks table sets the mood. This guide is about **non-alcoholic drinks for party** season: what to pour, how to serve it, and how to make guests who are not drinking feel every bit as celebrated as everyone else.
 

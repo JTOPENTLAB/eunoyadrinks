@@ -3,7 +3,7 @@ title: Zobo, Reimagined: Nigeria's Hibiscus Drink
 description: Zobo is the deep-red hibiscus drink Nigeria grew up on. Here is where it comes from, its other names across Africa, and how it inspired CHILL.
 date: 2026-11-06
 keyword: nigerian hibiscus drink
-image: /assets/img/cans-e/chill-raspberry-magenta-day.webp
+image: /assets/img/cans-f/chill-raspberry-magenta-day.webp
 ---
 Ask anyone who grew up in Nigeria about zobo and you will hear about a jug in the fridge, a cup handed over at a party, and that unmistakable ruby colour. Zobo is the **Nigerian hibiscus drink**: dried hibiscus petals steeped in water, often with ginger, pineapple or cloves, then sweetened and served cold.
 
