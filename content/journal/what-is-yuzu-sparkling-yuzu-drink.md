@@ -28,7 +28,7 @@ Elderflower brings a gentle, honeyed floral note that softens yuzu's sharpness w
 - **As a slow ritual** at the end of the day, when you want something considered without alcohol.
 
 ## The can as part of the ritual
-CALM comes in a 330 ml can engraved with yuzu and elderflower, with raised lettering you can feel. In daylight the engraving shines antique gold; after dark it glows a soft pearl-seafoam. Six colourways, from Vintage Ruby to Midnight Navy.
+CALM comes in a 330 ml can engraved with yuzu and elderflower, with raised lettering you can feel. In daylight the engraving shines antique gold; after dark it glows a soft pearl-seafoam. Six colourways, from Ruby Red to Midnight Navy.
 
 ## Taste it first
 Pre-orders are open, with no payment taken until your order is ready to ship. [Reserve CALM](/#preorder), or read our guide to [choosing between alcohol-free and 3.5%](/journal/alcohol-free-vs-light-drinks/).

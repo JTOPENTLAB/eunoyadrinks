@@ -86,7 +86,7 @@ test('pre-order is validated, stored and forwarded to Netlify Forms', async () =
   assert.equal(fwd.length, 1);
   const f = new URLSearchParams(fwd[0].body);
   assert.equal(f.get('form-name'), 'pre-order');
-  assert.match(f.get('items'), /2 × CALM 12-pack \(Rose Lilac\)/);
+  assert.match(f.get('items'), /2 × CALM 12-pack \(Dusty Rose\)/);
   // honeypot: accepted silently but not stored
   const n = stores.get('preorders').size;
   await post(preorder, '/api/preorder', { ...validPO, 'bot-field': 'spam' });

@@ -34,11 +34,11 @@ export const PRODUCTS = {
     note: 'Zero alcohol · 330 ml cans',
     alcoholic: false,
     colourways: {
-      'vintage-ruby': { name: 'Vintage Ruby', swatch: '#8C0718', image: 'assets/img/cans-e/calm-vintage-ruby-day.webp' },
-      'rose-lilac': { name: 'Rose Lilac', swatch: '#C89EAF', image: 'assets/img/cans-e/calm-rose-lilac-day.webp' },
-      'porcelain-ivory': { name: 'Porcelain Ivory', swatch: '#F2ECE2', image: 'assets/img/cans-e/calm-porcelain-ivory-day.webp' },
-      'vintage-onyx': { name: 'Vintage Onyx', swatch: '#111112', image: 'assets/img/cans-e/calm-vintage-onyx-day.webp' },
-      'vintage-aubergine': { name: 'Vintage Aubergine', swatch: '#3E123C', image: 'assets/img/cans-e/calm-vintage-aubergine-day.webp' },
+      'vintage-ruby': { name: 'Ruby Red', swatch: '#8C0718', image: 'assets/img/cans-e/calm-vintage-ruby-day.webp' },
+      'rose-lilac': { name: 'Dusty Rose', swatch: '#C89EAF', image: 'assets/img/cans-e/calm-rose-lilac-day.webp' },
+      'porcelain-ivory': { name: 'Champagne Cream', swatch: '#F2ECE2', image: 'assets/img/cans-e/calm-porcelain-ivory-day.webp' },
+      'vintage-onyx': { name: 'Onyx Black', swatch: '#111112', image: 'assets/img/cans-e/calm-vintage-onyx-day.webp' },
+      'vintage-aubergine': { name: 'Burgundy Plum', swatch: '#3E123C', image: 'assets/img/cans-e/calm-vintage-aubergine-day.webp' },
       'midnight-navy': { name: 'Midnight Navy', swatch: '#101D32', image: 'assets/img/cans-e/calm-midnight-navy-day.webp' },
     },
     // price per pack, per currency
