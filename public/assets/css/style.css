@@ -626,3 +626,75 @@ body.is-loaded .hero__word .logo--hero { clip-path: inset(0 -2% 0 0); }
 @media (prefers-reduced-motion: reduce) { .hero__word .logo--hero { clip-path: none; transition: none; animation: none; } }
 @media (max-width: 600px) { .hero__word .logo--hero { width: min(100%, 360px); height: auto; } }
 .form__note { font-size: 16px; color: inherit; border-left: 2px solid var(--gold); padding: 6px 0 6px 14px; margin: 0 0 18px; }
+
+/* ==========================================================
+   Bright theme: a warm Lagos-sunset palette.
+   Vivid twilight hero, sunlit cream pages and rich berry accents.
+   ========================================================== */
+:root {
+  --ivory: #fff8ef;
+  --paper: #ffeede;
+  --ink: #2b1224;
+  --muted: #6e4f5c;
+  --gold: #c98a1e;
+  --gold-light: #ffd58a;
+  --gold-soft: rgba(255, 196, 110, .45);
+  --wine: #c2185b;
+  --wine-deep: #7a0f3e;
+  --onyx: #2a0b2e;
+  --onyx-2: #3b1140;
+  --coral: #ff6f59;
+  --mint: #2bb894;
+  --sunset: linear-gradient(120deg, #ffb347 0%, #ff7a59 48%, #e0245e 100%);
+}
+em { color: var(--wine); }
+.eyebrow { color: #d2551f; }
+
+/* Hero: stars still out in the violet upper sky, sunset glowing below */
+.hero {
+  background:
+    radial-gradient(120% 60% at 50% 115%, rgba(255, 190, 92, .85) 0%, rgba(255, 111, 89, .55) 30%, transparent 66%),
+    radial-gradient(60% 45% at 85% 15%, rgba(130, 90, 255, .35) 0%, transparent 70%),
+    linear-gradient(180deg, #1d0f4a 0%, #3a1468 30%, #7a1f78 58%, #c43a6e 80%, #ff7a59 100%);
+}
+.hero__lede { color: rgba(255, 246, 236, .92); }
+.hero .eyebrow { color: var(--gold-light); }
+
+/* Buttons: sunset gradient that shimmers */
+.btn--gold { background: linear-gradient(120deg, #ffb347, #ff7a59 45%, #e0245e 75%, #ffb347); background-size: 220% 100%; color: #fff; font-weight: 500; box-shadow: 0 10px 30px -12px rgba(224, 36, 94, .6); }
+.btn--gold::before { background: var(--onyx); }
+.btn--gold:hover { color: var(--gold-light); }
+.btn--ghost, .btn--outline { border-color: rgba(255, 213, 138, .7); color: #fff3df; }
+.btn--ghost::before, .btn--outline::before { background: var(--gold-light); }
+.preorder .btn--outline, .collection .btn--outline, .page .btn--outline { color: var(--wine); border-color: var(--wine); }
+.preorder .btn--outline::before, .collection .btn--outline::before, .page .btn--outline::before { background: var(--wine); }
+.preorder .btn--outline:hover, .collection .btn--outline:hover, .page .btn--outline:hover { color: #fff; }
+
+/* Ribbon: hibiscus to coral */
+.ribbon { background: linear-gradient(90deg, #c2185b, #ff6f59 50%, #c2185b); color: #fff3df; border-color: rgba(255, 213, 138, .6); }
+.ribbon i { color: #ffd58a; }
+
+/* Sunlit content sections */
+.manifesto, .craft { background: var(--ivory); background-image: radial-gradient(60% 50% at 50% 0%, rgba(255, 179, 71, .16), transparent 70%); }
+.collection, .preorder { background: var(--paper); background-image: radial-gradient(70% 60% at 50% 0%, rgba(255, 255, 255, .7), transparent 60%), radial-gradient(50% 40% at 100% 100%, rgba(43, 184, 148, .12), transparent 70%); }
+.product-card { border-color: rgba(201, 138, 30, .35); box-shadow: 0 30px 60px -40px rgba(122, 15, 62, .45); }
+.product-card--dark { background: linear-gradient(160deg, #3b1140, #7a0f3e); }
+.calm__bg { background: linear-gradient(180deg, #fff6e8, #ffe3c8); }
+
+/* Rich berry sections */
+.chill { background: #7a0f3e; background-image: radial-gradient(80% 60% at 50% 0%, #e0245e 0%, transparent 70%), repeating-linear-gradient(45deg, rgba(255, 213, 138, .05) 0 1px, transparent 1px 14px); }
+.quote { background: var(--onyx); }
+.quote__img { background: radial-gradient(70% 70% at 50% 50%, rgba(58, 17, 64, .45), rgba(42, 11, 46, .88)), url("../img/cans-f/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
+.release { background: linear-gradient(160deg, #3a1468 0%, #c2185b 60%, #ff7a59 100%); }
+.release__lede { color: rgba(255, 246, 236, .9); }
+.footer { background: #2a0b2e; color: rgba(255, 240, 225, .78); }
+.footer__word { color: rgba(255, 179, 71, .28); }
+.nav.is-scrolled { background: rgba(42, 11, 46, .88); border-bottom-color: rgba(255, 179, 71, .3); }
+.mobile-menu, .preloader__curtain { background: #2a0b2e; }
+.agegate { background: rgba(42, 11, 46, .8); }
+.agegate__card { background: linear-gradient(160deg, #3b1140, #7a0f3e); }
+.welcome { background: radial-gradient(80% 60% at 50% 45%, rgba(122, 31, 120, .75), rgba(29, 15, 74, .93)); }
+.sound { background: rgba(42, 11, 46, .7); }
+::selection { background: #e0245e; color: #fff; }
+.hero__word .logo--hero { background-image: linear-gradient(100deg, #ffb347 0%, #fff1d0 35%, #ffcf7a 55%, #ff9a6b 100%); }
+.hero em, .chill em, .quote em, .release em, .footer em, .product-card--dark em, .agegate em { color: var(--gold-light); }
