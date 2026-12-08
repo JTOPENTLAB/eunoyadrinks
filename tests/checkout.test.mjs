@@ -92,7 +92,7 @@ test('verify marks paid only when Flutterwave confirms matching amount', async (
   const after = calls.filter(c => c.url.endsWith('order-record.html'));
   assert.equal(after.length - before, 1, 'order recorded exactly once');
   const form = new URLSearchParams(after.at(-1).init.body);
-  assert.equal(form.get('form-name'), 'orders'); assert.match(form.get('items'), /CALM 12-pack \(Vintage Onyx\)/);
+  assert.equal(form.get('form-name'), 'orders'); assert.match(form.get('items'), /CALM 12-pack \(Onyx Black\)/);
 });
 
 test('webhook rejects bad hash and marks paid when verified', async () => {
