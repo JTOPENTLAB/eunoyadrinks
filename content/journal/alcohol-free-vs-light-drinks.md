@@ -3,7 +3,7 @@ title: Alcohol-Free or 3.5%? How to Choose Your Drink
 description: What alcohol-free, low-alcohol and light drinks really mean, and how to choose between CALM at 0.0% and CHILL at 3.5% ABV for the evening ahead.
 date: 2026-11-06
 keyword: alcohol free botanical drinks
-image: /assets/img/cans-e/calm-porcelain-ivory-day.webp
+image: /assets/img/cans-f/calm-porcelain-ivory-day.webp
 ---
 More of us are thinking about what is in our glass. Some evenings call for something with no alcohol at all; others for something light and celebratory. Here is a plain guide to the labels, and to choosing between our two **alcohol-free and botanical drinks**.
 

@@ -351,7 +351,7 @@ body.is-loaded .hero .arch img { transform: scale(1); }
 
 /* ---------- Quote ---------- */
 .quote { position: relative; background: var(--onyx); min-height: 80vh; display: grid; place-items: center; overflow: hidden; text-align: center; color: var(--ivory); padding: 120px var(--gutter); }
-.quote__img { position: absolute; inset: -15% 0; background: radial-gradient(70% 70% at 50% 50%, rgba(18, 14, 15, .55), rgba(18, 14, 15, .92)), url("../img/cans-e/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
+.quote__img { position: absolute; inset: -15% 0; background: radial-gradient(70% 70% at 50% 50%, rgba(18, 14, 15, .55), rgba(18, 14, 15, .92)), url("../img/cans-f/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
 .quote blockquote { position: relative; margin: 0; max-width: 900px; }
 .quote p { font-size: clamp(40px, 6vw, 96px); line-height: 1.05; font-style: italic; margin: 0 0 30px; }
 .quote cite { font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-light); }
