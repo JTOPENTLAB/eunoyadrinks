@@ -625,3 +625,4 @@ body.is-locked .sound { opacity: 0; pointer-events: none; }
 body.is-loaded .hero__word .logo--hero { clip-path: inset(0 -2% 0 0); }
 @media (prefers-reduced-motion: reduce) { .hero__word .logo--hero { clip-path: none; transition: none; animation: none; } }
 @media (max-width: 600px) { .hero__word .logo--hero { width: min(100%, 360px); height: auto; } }
+.form__note { font-size: 16px; color: inherit; border-left: 2px solid var(--gold); padding: 6px 0 6px 14px; margin: 0 0 18px; }

@@ -287,7 +287,7 @@ def product_page(key, articles):
 
     <section class="page-cta">
       <h2>Be among the first to taste {p['name']}</h2>
-      <p>Pre-orders are open. Choose your colourways and packs; no payment is taken until your order is ready to ship.</p>
+      <p>Pre-orders are open, launching first in Nigeria. Choose your colourways and packs; no payment is taken until your order is ready to ship.</p>
       <a href="/#preorder" class="btn btn--gold">Reserve now</a>
     </section>
   </main>

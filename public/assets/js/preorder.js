@@ -57,6 +57,20 @@ if (form) {
   });
   form.querySelector('.js-po-add').addEventListener('click', () => addRow());
 
+  // Nigeria first: Nigerian orders are reserved in Naira; elsewhere the form registers interest
+  const abroadNote = form.querySelector('.js-po-abroad');
+  const currencyField = form.querySelector('.js-po-currency');
+  const submitBtn = form.querySelector('.js-po-submit');
+  const inNigeria = () => form.elements.country.value === 'Nigeria';
+  function syncCountry() {
+    const home = inNigeria();
+    abroadNote.hidden = home; currencyField.hidden = home;
+    if (home) form.elements.currency.value = 'NGN';
+    submitBtn.textContent = home ? 'Reserve my pre-order' : 'Register my interest';
+  }
+  form.elements.country.addEventListener('change', syncCountry);
+  syncCountry();
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.classList.remove('is-ok');
@@ -91,15 +105,21 @@ if (form) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           items, name: f.name.value, email: f.email.value, phone: f.phone.value, city: f.city.value,
-          country: f.country.value, currency: f.currency.value, notes: f.notes.value,
+          country: f.country.value, currency: f.currency.value,
+          notes: inNigeria() ? f.notes.value : `Interest only (outside Nigeria). ${f.notes.value}`.trim(),
           ageConfirmed: f.age_confirmed.checked, 'bot-field': f['bot-field'].value,
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Sorry, that did not send. Please try again in a moment.');
-      status.textContent = `Thank you. Your pre-order is reserved (reference ${data.reference}). No payment has been taken; we will email you to confirm price, delivery and payment before anything ships.`;
+      status.textContent = inNigeria()
+        ? `Thank you. Your pre-order is reserved (reference ${data.reference}). No payment has been taken; we will email you to confirm price, delivery and payment before anything ships.`
+        : `Thank you. Your interest is registered (reference ${data.reference}). We're launching in Nigeria first and will email you as soon as we can deliver to you.`;
       status.classList.add('is-ok');
+      const wasHome = inNigeria(), country = form.elements.country.value, currency = form.elements.currency.value;
       form.reset();
+      if (!wasHome) { form.elements.country.value = country; form.elements.currency.value = currency; }
+      syncCountry();
       rowsEl.innerHTML = '';
       addRow();
     } catch (err) {

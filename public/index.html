@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=dd6662c7">
+  <link rel="stylesheet" href="assets/css/style.css?v=35be4840">
 </head>
 <body class="is-loading">
 
@@ -241,7 +241,7 @@
       <header class="section-head reveal">
         <p class="eyebrow">Pre-order</p>
         <h2>Reserve the <em>first</em> cans</h2>
-        <p class="section-head__lede">Choose your drinks, colourways and packs. Nothing is charged now: when your order is ready to ship, we'll email you to confirm the price, delivery and payment.</p>
+        <p class="section-head__lede">We're launching first in Nigeria, with prices in Naira. Choose your drinks, colourways and packs. Nothing is charged now: when your order is ready to ship, we'll email you to confirm the price, delivery and payment.</p>
       </header>
 
       <form class="form preorder__form reveal" name="pre-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -266,19 +266,20 @@
         <div class="form__row">
           <label class="field"><span>Country</span>
             <select name="country" autocomplete="country-name" required>
-              <option>Nigeria</option><option>United Kingdom</option><option>United States</option><option>Ghana</option><option>Other</option>
+              <option selected>Nigeria</option><option>United Kingdom</option><option>United States</option><option>Ghana</option><option>Other</option>
             </select>
           </label>
-          <label class="field"><span>Preferred currency</span>
+          <label class="field js-po-currency" hidden><span>Preferred currency</span>
             <select name="currency">
-              <option value="NGN">₦ Naira</option><option value="GBP">£ Pounds</option><option value="USD">$ Dollars</option>
+              <option value="NGN" selected>₦ Naira</option><option value="GBP">£ Pounds</option><option value="USD">$ Dollars</option>
             </select>
           </label>
         </div>
+        <p class="form__note js-po-abroad" hidden>We're launching in Nigeria first. Outside Nigeria, this registers your interest: nothing is reserved yet, and we'll email you as soon as we can deliver to you.</p>
         <label class="field"><span>Notes (optional)</span><input name="notes"></label>
         <label class="check js-po-age" hidden><input type="checkbox" name="age_confirmed" value="yes"> <span>I confirm I am of legal drinking age in my country (CHILL contains alcohol).</span></label>
 
-        <button type="submit" class="btn btn--gold btn--wide">Reserve my pre-order</button>
+        <button type="submit" class="btn btn--gold btn--wide js-po-submit">Reserve my pre-order</button>
         <p class="form__status" role="status" aria-live="polite"></p>
         <p class="form__fine">No payment is taken now. Reserving doesn't commit you to buy, and we'll confirm everything with you before anything ships.</p>
       </form>
@@ -328,7 +329,7 @@
       <svg class="ornament reveal" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
       <p class="eyebrow reveal">The First Release</p>
       <h2 class="reveal">Be the first to <em>taste</em> Eunóya</h2>
-      <p class="release__lede reveal">Join the list to hear about the first release, tasting evenings and new colourways before anyone else.</p>
+      <p class="release__lede reveal">The first release launches in Nigeria. Join the list to hear about it, tasting evenings and new colourways before anyone else, wherever you are.</p>
       <form class="release__form reveal" name="first-release" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="first-release">
         <p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
@@ -381,6 +382,6 @@
   <script src="assets/js/main.js?v=1b0b837b" defer></script>
   <script src="assets/js/sky.js?v=29140b65" defer></script>
   <script src="assets/js/ambient.js?v=a95abf43" defer></script>
-  <script type="module" src="assets/js/preorder.js?v=087ae92e"></script>
+  <script type="module" src="assets/js/preorder.js?v=4f95abeb"></script>
 </body>
 </html>
