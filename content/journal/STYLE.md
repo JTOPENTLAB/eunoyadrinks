@@ -5,7 +5,10 @@ An article that breaks a rule must not be published.
 
 ## Voice
 - Warm, unhurried, confident. Short sentences. British English spelling (colour, flavour).
-- Write for curious adults in Nigeria and the UK who want something better to drink.
+- Write for curious adults in Nigeria who want something better to drink. Nigeria is the launch market:
+  choose topics Nigerians search for (owambe and wedding drinks, Detty December, Lagos and Abuja evenings,
+  Ramadan and Christmas gatherings, local drinks and ingredients) and use Nigerian settings and examples.
+  Keep British spelling, but don't write for a UK audience or use UK-only references.
 - Lead with taste, ritual, craft and culture. Mention CALM or CHILL only where it fits naturally,
   at most two or three times, and link to /calm/ or /chill/ once.
 - 600 to 1,000 words. One H1 (the title, added by the template), then H2 sections.
@@ -15,7 +18,7 @@ An article that breaks a rule must not be published.
 - CALM: Yuzu & Elderflower, 0.0% alcohol (alcohol-free), 330 ml can. Engraving glows pearl-seafoam after dark.
 - CHILL: Hibiscus & Ginger Zest, 3.5% ABV, naturally fermented, 330 ml can, 18+ only. Engraving glows seafoam after dark.
 - Both: tactile, vintage-engraved cans with raised lettering; six colourways each.
-- Pre-orders are open on aevoradrinks.com (no payment taken).
+- Pre-orders are open on aevoradrinks.com (no payment taken). The first release launches in Nigeria.
 Do not invent prices, stockists, awards, launch dates, ingredient amounts, calories or sales figures.
 
 ## Never write (legal and brand safety)
