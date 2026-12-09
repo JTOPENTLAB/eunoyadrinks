@@ -34,12 +34,12 @@ export const PRODUCTS = {
     note: 'Zero alcohol · 330 ml cans',
     alcoholic: false,
     colourways: {
-      'vintage-ruby': { name: 'Ruby Red', swatch: '#8C0718', image: 'assets/img/cans-f/calm-vintage-ruby-day.webp' },
-      'rose-lilac': { name: 'Dusty Rose', swatch: '#C89EAF', image: 'assets/img/cans-f/calm-rose-lilac-day.webp' },
-      'porcelain-ivory': { name: 'Champagne Cream', swatch: '#F2ECE2', image: 'assets/img/cans-f/calm-porcelain-ivory-day.webp' },
-      'vintage-onyx': { name: 'Onyx Black', swatch: '#111112', image: 'assets/img/cans-f/calm-vintage-onyx-day.webp' },
-      'vintage-aubergine': { name: 'Burgundy Plum', swatch: '#3E123C', image: 'assets/img/cans-f/calm-vintage-aubergine-day.webp' },
-      'midnight-navy': { name: 'Midnight Navy', swatch: '#101D32', image: 'assets/img/cans-f/calm-midnight-navy-day.webp' },
+      'vintage-ruby': { name: 'Ruby Red', swatch: '#8C0718', image: 'assets/img/cans-g/calm-vintage-ruby-day.webp' },
+      'rose-lilac': { name: 'Dusty Rose', swatch: '#C89EAF', image: 'assets/img/cans-g/calm-rose-lilac-day.webp' },
+      'porcelain-ivory': { name: 'Champagne Cream', swatch: '#F2ECE2', image: 'assets/img/cans-g/calm-porcelain-ivory-day.webp' },
+      'vintage-onyx': { name: 'Onyx Black', swatch: '#111112', image: 'assets/img/cans-g/calm-vintage-onyx-day.webp' },
+      'vintage-aubergine': { name: 'Burgundy Plum', swatch: '#3E123C', image: 'assets/img/cans-g/calm-vintage-aubergine-day.webp' },
+      'midnight-navy': { name: 'Midnight Navy', swatch: '#101D32', image: 'assets/img/cans-g/calm-midnight-navy-day.webp' },
     },
     // price per pack, per currency
     prices: {
@@ -55,12 +55,12 @@ export const PRODUCTS = {
     note: '3.5% ALC/VOL · 330 ml cans',
     alcoholic: true,
     colourways: {
-      'champagne-peach': { name: 'Champagne Peach', swatch: '#E8C3A2', image: 'assets/img/cans-f/chill-champagne-peach-day.webp' },
-      'rose-lilac': { name: 'Rose Lilac', swatch: '#BC9DB5', image: 'assets/img/cans-f/chill-rose-lilac-day.webp' },
-      'raspberry-magenta': { name: 'Raspberry Magenta', swatch: '#941B4C', image: 'assets/img/cans-f/chill-raspberry-magenta-day.webp' },
-      'antique-silver': { name: 'Antique Silver', swatch: '#AAA79E', image: 'assets/img/cans-f/chill-antique-silver-day.webp' },
-      'midnight-navy': { name: 'Midnight Navy', swatch: '#10213B', image: 'assets/img/cans-f/chill-midnight-navy-day.webp' },
-      'onyx-black': { name: 'Onyx Black', swatch: '#151617', image: 'assets/img/cans-f/chill-onyx-black-day.webp' },
+      'champagne-peach': { name: 'Champagne Peach', swatch: '#E8C3A2', image: 'assets/img/cans-g/chill-champagne-peach-day.webp' },
+      'rose-lilac': { name: 'Rose Lilac', swatch: '#BC9DB5', image: 'assets/img/cans-g/chill-rose-lilac-day.webp' },
+      'raspberry-magenta': { name: 'Raspberry Magenta', swatch: '#941B4C', image: 'assets/img/cans-g/chill-raspberry-magenta-day.webp' },
+      'antique-silver': { name: 'Antique Silver', swatch: '#AAA79E', image: 'assets/img/cans-g/chill-antique-silver-day.webp' },
+      'midnight-navy': { name: 'Midnight Navy', swatch: '#10213B', image: 'assets/img/cans-g/chill-midnight-navy-day.webp' },
+      'onyx-black': { name: 'Onyx Black', swatch: '#151617', image: 'assets/img/cans-g/chill-onyx-black-day.webp' },
     },
     prices: {
       4: { NGN: null, GBP: null, USD: null },

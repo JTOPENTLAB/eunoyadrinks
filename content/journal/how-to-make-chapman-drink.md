@@ -3,7 +3,7 @@ title: How to Make Chapman Drink at Home (Nigerian Recipe)
 description: How to make Chapman drink at home: the Nigerian party classic with orange and lemon-lime soda, blackcurrant, citrus and cucumber, plus an alcohol-free twist.
 date: 2026-12-08
 keyword: how to make chapman drink
-image: /assets/img/cans-f/calm-vintage-ruby-day.webp
+image: /assets/img/cans-g/calm-vintage-ruby-day.webp
 ---
 Walk into any Nigerian restaurant, club or owambe and sooner or later someone will order a Chapman. Ruby-red, fizzy and crowded with fruit, it is the drink that tells you a celebration has started. The good news is that it is easy to make well. Here is **how to make Chapman drink** at home, from the classic recipe to an alcohol-free version the whole party can enjoy.
 
