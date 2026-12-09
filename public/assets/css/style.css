@@ -715,3 +715,31 @@ em { color: var(--rose-deep); }
 .sound { background: rgba(29, 15, 25, .7); }
 ::selection { background: var(--rose); color: #fff; }
 .hero em, .chill em, .quote em, .release em, .footer em, .product-card--dark em, .agegate em { color: var(--gold-light); }
+
+/* ---------- Rose gold: the main metallic accent ---------- */
+:root {
+  --gold: #b7766c;
+  --gold-light: #f2cfc2;
+  --gold-soft: rgba(206, 146, 132, .45);
+  --rose: #d39b8c;
+  --rose-deep: #a35d5f;
+  --champagne: linear-gradient(115deg, #a8655d 0%, #f6d5c8 28%, #c98b7c 48%, #fff0e8 62%, #a8655d 100%);
+}
+.eyebrow { color: #b06d64; }
+em { color: var(--rose-deep); }
+.hero .eyebrow, .chill .eyebrow, .release .eyebrow, .quote .eyebrow { color: var(--gold-light); }
+.hero__word .logo--hero { background-image: linear-gradient(100deg, #c08374 0%, #fff0e8 30%, #e2a998 50%, #fff6f1 62%, #c08374 100%); filter: drop-shadow(0 2px 18px rgba(246, 205, 190, .3)); }
+.hero { background:
+    radial-gradient(120% 60% at 50% 118%, rgba(246, 205, 190, .8) 0%, rgba(201, 125, 120, .5) 34%, transparent 68%),
+    radial-gradient(60% 45% at 82% 14%, rgba(200, 150, 190, .22) 0%, transparent 70%),
+    linear-gradient(180deg, #170f26 0%, #2d1a3c 32%, #5a3050 60%, #9a5a66 82%, #dba596 100%); }
+.btn--gold { color: #3a1a22; box-shadow: 0 12px 34px -16px rgba(150, 80, 70, .55), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.btn--ghost, .btn--outline { border-color: rgba(242, 207, 194, .65); color: #fdeee8; }
+.ribbon { color: #f8dcd2; border-color: rgba(211, 155, 140, .55); }
+.footer__word { color: rgba(211, 155, 140, .3); }
+.nav.is-scrolled { border-bottom-color: rgba(211, 155, 140, .3); }
+.product-card, .preorder__form, .jcard a { border-color: rgba(183, 118, 108, .35); }
+.manifesto, .craft { background-image: radial-gradient(60% 50% at 50% 0%, rgba(242, 207, 194, .35), transparent 70%), radial-gradient(40% 40% at 0% 100%, rgba(211, 155, 140, .16), transparent 70%); }
+.collection, .preorder { background-image: radial-gradient(70% 60% at 50% 0%, rgba(255, 255, 255, .75), transparent 60%), radial-gradient(50% 40% at 100% 100%, rgba(211, 155, 140, .22), transparent 70%); }
+.release { background: linear-gradient(160deg, #24131f 0%, #4a1430 50%, #9a5a66 100%); }
+::selection { background: #c98b7c; color: #fff; }
