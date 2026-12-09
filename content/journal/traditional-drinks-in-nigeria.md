@@ -3,7 +3,7 @@ title: Traditional Drinks in Nigeria: A Guide by Region
 description: A warm guide to traditional drinks in Nigeria, from zobo and kunun to fura da nono, palm wine and pito, with where they come from and how they are served.
 date: 2026-12-01
 keyword: traditional drinks in nigeria
-image: /assets/img/cans-f/chill-champagne-peach-day.webp
+image: /assets/img/cans-g/chill-champagne-peach-day.webp
 ---
 Ask Nigerians about the drinks they grew up with and the answers change from one region to the next. A jug of zobo at a Lagos party, a calabash of kunu on a hot afternoon in Kano, a cup of palm wine passed around at an Igbo wedding. **Traditional drinks in Nigeria** carry the country's history, crops and hospitality in every glass. Here is a gentle tour.
 

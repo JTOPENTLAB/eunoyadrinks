@@ -3,7 +3,7 @@ title: What Is Yuzu? The Citrus in Our Sparkling Drink
 description: Yuzu is a fragrant East Asian citrus loved by chefs and bartenders. Discover what it tastes like, how it is used, and why it leads our alcohol-free CALM.
 date: 2026-11-06
 keyword: sparkling yuzu drink
-image: /assets/img/cans-f/calm-vintage-ruby-day.webp
+image: /assets/img/cans-g/calm-vintage-ruby-day.webp
 ---
 If you have tasted yuzu once, you remember it. It smells like a cross between lemon, mandarin and grapefruit, with a floral lift no other citrus quite has. It is the first thing you taste in CALM, our **sparkling yuzu drink**, and it deserves an introduction.
 

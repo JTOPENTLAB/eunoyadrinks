@@ -351,7 +351,7 @@ body.is-loaded .hero .arch img { transform: scale(1); }
 
 /* ---------- Quote ---------- */
 .quote { position: relative; background: var(--onyx); min-height: 80vh; display: grid; place-items: center; overflow: hidden; text-align: center; color: var(--ivory); padding: 120px var(--gutter); }
-.quote__img { position: absolute; inset: -15% 0; background: radial-gradient(70% 70% at 50% 50%, rgba(18, 14, 15, .55), rgba(18, 14, 15, .92)), url("../img/cans-f/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
+.quote__img { position: absolute; inset: -15% 0; background: radial-gradient(70% 70% at 50% 50%, rgba(18, 14, 15, .55), rgba(18, 14, 15, .92)), url("../img/cans-g/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
 .quote blockquote { position: relative; margin: 0; max-width: 900px; }
 .quote p { font-size: clamp(40px, 6vw, 96px); line-height: 1.05; font-style: italic; margin: 0 0 30px; }
 .quote cite { font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-light); }
@@ -702,7 +702,7 @@ em { color: var(--rose-deep); }
 /* Evening sections: deep aubergine silk */
 .chill { background: #4a1430; background-image: radial-gradient(80% 60% at 50% 0%, #8b2c4c 0%, transparent 70%), repeating-linear-gradient(45deg, rgba(236, 211, 162, .04) 0 1px, transparent 1px 14px); }
 .quote { background: var(--onyx); }
-.quote__img { background: radial-gradient(70% 70% at 50% 50%, rgba(36, 19, 31, .45), rgba(36, 19, 31, .9)), url("../img/cans-f/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
+.quote__img { background: radial-gradient(70% 70% at 50% 50%, rgba(36, 19, 31, .45), rgba(36, 19, 31, .9)), url("../img/cans-g/calm-vintage-onyx-night.webp") center 82% / cover no-repeat; }
 .release { background: linear-gradient(160deg, #24131f 0%, #4a1430 55%, #7d3a4f 100%); }
 .release__lede { color: rgba(255, 248, 238, .86); }
 .footer { background: #1d0f19; color: rgba(251, 241, 223, .74); }
@@ -743,3 +743,11 @@ em { color: var(--rose-deep); }
 .collection, .preorder { background-image: radial-gradient(70% 60% at 50% 0%, rgba(255, 255, 255, .75), transparent 60%), radial-gradient(50% 40% at 100% 100%, rgba(211, 155, 140, .22), transparent 70%); }
 .release { background: linear-gradient(160deg, #24131f 0%, #4a1430 50%, #9a5a66 100%); }
 ::selection { background: #c98b7c; color: #fff; }
+
+/* ---------- Soft blush backgrounds ---------- */
+:root { --ivory: #fcf1ee; --paper: #f7e4df; --pearl: #fff6f3; }
+body, body.subpage { background: var(--ivory); }
+.manifesto, .craft { background-color: var(--pearl); }
+.collection, .preorder { background-color: var(--paper); }
+.calm__bg { background: linear-gradient(180deg, #fff4f1, #f6ddd6); }
+.jcard a { --surface: #fff7f4; }
