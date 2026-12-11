@@ -31,11 +31,14 @@ def interp(arr, idx):
     return arr[i0] * (1 - w1) + arr[i1] * w1
 
 def sing(notes, bpm, transpose=0, out=None):
-    """notes: list of (beat_onset, beats, midi) — one per syllable in SYL order."""
-    beat = 60 / bpm; total = int((max(o + l for o, l, m in notes) * beat + 1.0) * 1000 / FP)
+    """notes: list of (beat_onset, beats, midi) — one per syllable in SYL order —
+    or (syllable_index, beat_onset, beats, midi) to use any syllable, in any order, any number of times."""
+    notes = [n if len(n) == 4 else (i, *n) for i, n in enumerate(notes)]
+    beat = 60 / bpm; total = int((max(o + l for _, o, l, m in notes) * beat + 1.0) * 1000 / FP)
     F0 = np.zeros(total); SP = np.tile(sp[0] * 1e-6, (total, 1)); AP = np.ones((total, sp.shape[1]))
     prev = None
-    for (name, s0, s1), (on, ln, m) in zip(SYL, notes):
+    for si, on, ln, m in notes:
+        name, s0, s1 = SYL[si]
         a, b = fr(s0), fr(s1); v = np.where(f0[a:b] > 0)[0]
         if len(v) < 3: v = np.arange(int((b - a) * .3), int((b - a) * .8))
         va, vb = a + v[0], a + v[-1] + 1                       # vowel (voiced) frames
