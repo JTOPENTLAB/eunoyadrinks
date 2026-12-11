@@ -22,11 +22,14 @@
   // Two original Afro-soul songs, one per drink, rendered as seamless loops.
   // The page's own drink plays first; the tracks then alternate with a soft crossfade.
   const TRACKS = {
-    calm: { url: '/assets/audio/eunoya-feel-the-vibe-golden-hour-v3.mp3', seconds: 119.99998, title: 'Feel the Vibe (Golden Hour)' },
-    chill: { url: '/assets/audio/eunoya-feel-the-vibe-hibiscus-night-v3.mp3', seconds: 127.346939, title: 'Feel the Vibe (Hibiscus Night)' },
+    calm: { url: '/assets/audio/eunoya-feel-the-vibe-golden-hour-v4.mp3', seconds: 119.99998, title: 'Feel the Vibe (Golden Hour)' },
+    chill: { url: '/assets/audio/eunoya-feel-the-vibe-hibiscus-night-v4.mp3', seconds: 127.346939, title: 'Feel the Vibe (Hibiscus Night)' },
   };
   const ORDER = /\/chill(\/|$)/.test(location.pathname) ? ['chill', 'calm'] : ['calm', 'chill'];
   const XFADE = 4, PLAYS_EACH = 1;
+  // "Feel the vibe, not the buzz", spoken, before the music begins (once per visit to a page)
+  const TAG = { url: '/assets/audio/eunoya-slogan-v1.mp3', voice: 2.45 };
+  let tagged = false;
 
   let ctx = null, master = null, chimeBus = null, playing = false, started = false;
   let current = null, turn = 0, switchAt = 0, ticker = 0;
@@ -66,10 +69,10 @@
     return cache[key];
   }
 
-  function playTrack(key, fadeIn) {
+  function playTrack(key, fadeIn, delay = 0) {
     return load(key).then((t) => {
       if (!playing) return;
-      const src = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime + .05;
+      const src = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime + .05 + delay;
       src.buffer = t.audio; src.loop = true; src.loopStart = t.start; src.loopEnd = t.start + t.length;
       g.gain.setValueAtTime(fadeIn ? 0 : 1, now);
       if (fadeIn) g.gain.linearRampToValueAtTime(1, now + XFADE);
@@ -120,8 +123,18 @@
     const now = ctx.currentTime;
     master.gain.cancelScheduledValues(now);
     master.gain.setValueAtTime(master.gain.value, now);
-    master.gain.linearRampToValueAtTime(.85, now + 2.5);
-    if (!current) playTrack(ORDER[turn % ORDER.length], true).then(() => setUi(playing && ctx.state === 'running'));
+    const withTag = !current && !tagged; // the slogan should be heard at full level from its first word
+    master.gain.linearRampToValueAtTime(.85, now + (withTag ? .08 : 2.5));
+    if (withTag) {
+      tagged = true;
+      // Say the slogan first, then let the music come in as the voice finishes
+      const first = ORDER[turn % ORDER.length]; load(first).catch(() => {});
+      fetch(TAG.url).then((r) => r.arrayBuffer()).then(decode).then((buf) => {
+        if (!playing) return;
+        const src = ctx.createBufferSource(); src.buffer = buf; src.connect(master); src.start(ctx.currentTime + .05);
+        return playTrack(first, false, TAG.voice);
+      }).catch(() => playTrack(first, true)).then(() => setUi(playing && ctx.state === 'running'));
+    } else if (!current) playTrack(ORDER[turn % ORDER.length], true).then(() => setUi(playing && ctx.state === 'running'));
     clearInterval(ticker); ticker = setInterval(tick, 500);
   }
 
