@@ -1,6 +1,6 @@
 /* EUNÓYA — background music: "Welcome Home (Feel the Vibe)", an original Afrobeats x Amapiano welcome
-   song with the slogan "Feel the vibe, not the buzz" in the Eunóya team's own voice, as recorded
-   (no pitch tuning; tools/compose_welcome.py).
+   song with the slogan "Feel the vibe, not the buzz" in the Eunóya team's own voice, as recorded,
+   cleaned up for clarity (no pitch tuning; tools/clean_voice.py, tools/compose_welcome.py).
    Plays ONLY on the home page and the CALM (alcohol-free) page: alcohol advertising rules say a drink
    ad must not link the drink to social success or a good time, so the song is kept away from CHILL
    and from the other pages. Elsewhere there is no music, no slogan and no Sound button.
@@ -25,13 +25,13 @@
 
   // One song, rendered as a seamless loop. (ORDER can hold more songs; they would alternate with a crossfade.)
   const TRACKS = {
-    calm: { url: '/assets/audio/eunoya-welcome-calm-v7.mp3', seconds: 103.448254, title: 'Welcome Home (Feel the Vibe)' },
+    calm: { url: '/assets/audio/eunoya-welcome-calm-v8.mp3', seconds: 103.448254, title: 'Welcome Home (Feel the Vibe)' },
   };
   const ORDER = ['calm'];
   const XFADE = 4, PLAYS_EACH = 1;
   const MUSIC_LEVEL = .5; // songs about 6 dB below the spoken slogan
   // "Feel the vibe, not the buzz", spoken, before the music begins (once per visit to a page)
-  const TAG = { url: '/assets/audio/eunoya-slogan-v1.mp3', voice: 2.45 };
+  const TAG = { url: '/assets/audio/eunoya-slogan-v2.mp3', voice: 2.45 };
   let tagged = false;
 
   let ctx = null, master = null, chimeBus = null, playing = false, started = false;

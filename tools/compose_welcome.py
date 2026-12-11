@@ -176,7 +176,8 @@ else:
     MELO = [(0, 0, 1, K + 7), (1, 1, .5, K + 8), (2, 1.5, 2.5, K + 10), (3, 4, 1, K + 8), (4, 5, .5, K + 7), (5, 5.5, 2.5, K + 3)]
     CALL = [(0, 0, .5, K + 3), (1, .5, .5, K + 7), (2, 1, 2, K + 8)]
     RESP = [(3, 0, .5, K + 8), (4, .5, .5, K + 7), (5, 1, 2, K + 3)]
-SPOKEN = V.x[int(.42 * SR):int(2.64 * SR)].copy(); SPOKEN /= np.abs(SPOKEN).max() / .8
+import clean_voice  # the voice note, cleaned up for clarity (no pitch or timing changes)
+SPOKEN = clean_voice.clean(V.x[int(.42 * SR):int(2.64 * SR)].copy()); SPOKEN /= np.abs(SPOKEN).max() / .8
 SPOKEN[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))
 
 GUIDE_VERSE = [(0, .5, K + 4), (.5, .5, K + 4), (1, .5, K + 7), (1.5, 1, K + 7), (3, .5, K + 4), (3.5, .5, K + 2),
@@ -291,14 +292,14 @@ mix = {
     'pad': fxchain('pad', pb.Pedalboard([pb.Chorus(.3, .3, 8, .3, .5), pb.Reverb(.85, .6, .45, .7, 1.0)])),
     'choir': fxchain('choir', pb.Pedalboard([pb.HighpassFilter(200), pb.Reverb(.9, .5, .45, .6, 1.0)])),
     'fx': fxchain('fx', pb.Pedalboard([pb.Reverb(.8, .4, .3, .8, 1.0)])),
-    'lead': fxchain('lead', vox(.1, .45)),
+    'lead': fxchain('lead', pb.Pedalboard([pb.HighpassFilter(90), pb.Reverb(.22, .6, .1, .95, .8)])),  # already EQ'd and compressed; just a short, light room
     'harm': fxchain('harm', vox(.08, .6)),
     'adlib': fxchain('adlib', pb.Pedalboard([pb.HighpassFilter(150), pb.Delay(BEAT * .5, .4, .3), pb.Reverb(.8, .5, .35, .7, 1.0)])),
     'click': fxchain('click', pb.Pedalboard([])),
     'guide': fxchain('guide', pb.Pedalboard([pb.Reverb(.4, .5, .15, .9, .8)])),
 }
 GAIN = {'kick': 1.15, 'drums': .8, 'perc': .9, 'log': 1.45, 'keys': .95, 'riff': 1.25, 'pad': 1.0, 'choir': 1.1, 'fx': .9,
-        'lead': 9.6, 'harm': 4.4, 'adlib': 3.0, 'click': 1.0, 'guide': 1.6}
+        'lead': 3.0, 'harm': 4.4, 'adlib': 3.0, 'click': 1.0, 'guide': 1.6}
 VOICE = ('lead', 'harm', 'adlib')
 # sidechain pump: everything melodic breathes with the kick
 pump = np.ones(N + TAIL); kern_t = np.arange(int(BEAT * SR)) / SR; kern = .42 * np.exp(-kern_t / .085)
@@ -307,9 +308,10 @@ for tk in KICKS:
 pump = np.convolve(pump, np.ones(64) / 64, 'same')
 for k in ('log', 'keys', 'pad', 'choir', 'riff'): mix[k] = mix[k] * (pump if k != 'log' else .4 + .6 * pump)
 duck = np.ones(N + TAIL)
-for a, b in DUCK: duck[int(a * SR):int(b * SR)] = .8
+for a, b in DUCK: duck[int(a * SR):int(b * SR)] = .6   # beat about 4-5 dB down while the voice speaks
 ramp = int(.08 * SR); duck = np.convolve(duck, np.ones(ramp) / ramp, 'same')
-for k in ('keys', 'pad', 'riff', 'choir', 'perc'): mix[k] = mix[k] * duck
+for k in ('keys', 'pad', 'riff', 'choir', 'perc', 'drums', 'log'): mix[k] = mix[k] * duck
+mix['kick'] = mix['kick'] * (.35 + .65 * duck)
 band = sum(mix[k] * GAIN[k] for k in mix if k not in VOICE)
 # band filter automation (intro opening up, sweeps into drops, low-passed breakdown)
 pts = CUTOFF + [(DUR, 20000)]; blk = 512; sweep = np.zeros_like(band); zi = None
