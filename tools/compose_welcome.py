@@ -2,10 +2,10 @@
 Usage: python3 tools/compose_welcome.py out.wav calm|chill [guide]
 
 Four-on-the-floor kick, deep log drum pumping against it, shekere, congas and talking-drum calls,
-a marimba + brass hook riff, choir, snare-roll build-ups into drops, a breakdown and filter sweeps.
-The owner's own recording of "Feel the vibe, not the buzz" is re-sung (WORLD vocoder,
-tools/voice_to_song.py) as the sung hook with harmony and a clean call-and-response, plus the
-spoken slogan in the breakdown; used where it sounds natural, not chopped into every bar.
+a marimba + brass hook riff, snare-roll build-ups into drops, a breakdown and filter sweeps.
+The owner's own recording of "Feel the vibe, not the buzz" is used as it was
+recorded (no pitch tuning, no synthetic choir: those sounded robotic): the spoken slogan lands
+on each drop, in the breakdown and in the outro.
 With "guide", renders a sing-along guide (beat, click, guide melody) for recording lyric lines.
 Built as a seamless loop: the reverb tail of the last bar is wrapped onto the start."""
 import numpy as np, pedalboard as pb, sys, json, os
@@ -168,9 +168,6 @@ else:
     MELO = [(0, 0, 1, K + 7), (1, 1, .5, K + 8), (2, 1.5, 2.5, K + 10), (3, 4, 1, K + 8), (4, 5, .5, K + 7), (5, 5.5, 2.5, K + 3)]
     CALL = [(0, 0, .5, K + 3), (1, .5, .5, K + 7), (2, 1, 2, K + 8)]
     RESP = [(3, 0, .5, K + 8), (4, .5, .5, K + 7), (5, 1, 2, K + 3)]
-V_MELO = sung(MELO); V_MELO_H = sung([(s, o, l, third_below(m)) for s, o, l, m in MELO])
-V_CALL = sung(CALL); V_RESP = sung(RESP); V_RESP_H = sung([(s, o, l, third_below(m)) for s, o, l, m in RESP])
-V_VIBE = sung([(2, 0, 1.5, K + 7)])
 SPOKEN = V.x[int(.42 * SR):int(2.64 * SR)].copy(); SPOKEN /= np.abs(SPOKEN).max() / .8
 SPOKEN[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))
 
@@ -246,10 +243,7 @@ for bi, (sec, chord) in enumerate(bars):
     else:
         for m in voicing: add('keys', piano(m + 12, BAR * .9, .55), t0, -.15)
     add('pad', pad(voicing, BAR), t0, 0, 1.0 if sec in ('break', 'intro', 'build') else .55)
-    if drop or sec in ('break', 'outro'):
-        vw = 'ah' if sec != 'break' else 'oo'
-        for k, m in enumerate(voicing[1:]):
-            add('choir', choir_voice(m + 12, BAR * .95, vw, .8 if drop else 1.0), t0 + .02 * k, (-.6, 0, .6)[k], .8 if sec == 'drop2' else .6)
+    # (no synthetic choir: it sounded robotic)
     # ---- hook riff (marimba, + brass in drops)
     if drop or sec == 'intro' or (sec == 'outro' and i < 2) or (sec == 'verse' and i % 4 == 2):
         if i % 2 == 0:
@@ -265,25 +259,9 @@ for bi, (sec, chord) in enumerate(bars):
         if sec == 'verse' and i % 2 == 0:
             for o, l, m in GUIDE_VERSE: add('guide', synth_voice(m, l * BEAT * .95), t0 + o * BEAT, 0)
         continue
-    # ---- the voice: sung hook, call-and-response, spoken slogan in the break
-    if drop:
-        if i % 4 == 0:
-            add('lead', V_MELO, t0, 0, 1.0); add('harm', V_MELO_H, t0 + .012, -.35, .55)
-            if sec == 'drop2': add('harm', V_MELO_H, t0 + .02, .35, .35)
-            DUCK.append((t0, t0 + 2 * BAR))
-        if i % 4 == 2:
-            add('lead', V_CALL, t0, 0, 1.0); add('lead', V_RESP, t0 + 4 * BEAT, -.15, .9)
-            add('harm', V_RESP_H, t0 + 4 * BEAT + .012, .4, .6); DUCK.append((t0, t0 + 2 * BAR))
-    if sec == 'verse' and i == 4:
-        add('lead', V_MELO, t0, 0, .95); add('harm', V_MELO_H, t0 + .012, -.35, .45); DUCK.append((t0, t0 + 2 * BAR))
-    if sec == 'break' and i == 1:
-        add('lead', SPOKEN, t0, 0, .95); DUCK.append((t0, t0 + BAR + .3))
-    if sec == 'break' and i == 3:
-        add('lead', V_CALL, t0, 0, .9)
-    if sec == 'intro' and i == 3:
-        add('adlib', V_VIBE, t0 + 2 * BEAT, .3, .5)
-    if sec == 'outro' and i == 0:
-        add('lead', V_MELO, t0, 0, .85); add('harm', V_MELO_H, t0 + .012, -.35, .4)
+    # ---- the voice: the owner's own recording, natural and untreated (no pitch tuning; that sounded robotic)
+    if (drop and i == 0) or (sec == 'break' and i == 1) or (sec == 'outro' and i == 0):
+        add('lead', SPOKEN, t0 + (0 if drop else .5 * BEAT), 0, .95); DUCK.append((t0, t0 + BAR + .3))
     sys.stdout.write(f'\rbar {bi + 1}/{NB}'); sys.stdout.flush()
 print()
 
@@ -310,7 +288,7 @@ mix = {
     'guide': fxchain('guide', pb.Pedalboard([pb.Reverb(.4, .5, .15, .9, .8)])),
 }
 GAIN = {'kick': 1.15, 'drums': .8, 'perc': .9, 'log': 1.45, 'keys': .95, 'riff': 1.25, 'pad': 1.0, 'choir': 1.1, 'fx': .9,
-        'lead': 6.8, 'harm': 4.4, 'adlib': 3.0, 'click': 1.0, 'guide': 1.6}
+        'lead': 9.6, 'harm': 4.4, 'adlib': 3.0, 'click': 1.0, 'guide': 1.6}
 VOICE = ('lead', 'harm', 'adlib')
 # sidechain pump: everything melodic breathes with the kick
 pump = np.ones(N + TAIL); kern_t = np.arange(int(BEAT * SR)) / SR; kern = .42 * np.exp(-kern_t / .085)
