@@ -757,3 +757,5 @@ body, body.subpage { background: var(--ivory); }
 .wm--calm { aspect-ratio: 832 / 211; -webkit-mask: url(../img/calm-logotype.svg) center / contain no-repeat; mask: url(../img/calm-logotype.svg) center / contain no-repeat; }
 .wm--chill { aspect-ratio: 773 / 221; -webkit-mask: url(../img/chill-logotype.svg) center / contain no-repeat; mask: url(../img/chill-logotype.svg) center / contain no-repeat; }
 .display .wm { max-width: 100%; }
+/* "eunóya" set as on the cans: lowercase Playfair Display (flat-wrap master typeface) */
+.can-name { font-family: 'Playfair Display', 'Bodoni Moda', Didot, serif; font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; }
