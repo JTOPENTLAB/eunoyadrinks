@@ -23,7 +23,7 @@ for name, chords in SECTIONS:
     for c in chords: bars.append((name, c))
 NB = len(bars); DUR = NB * BAR; N = int(DUR * SR); TAIL = int(4 * SR)
 L = np.zeros(N + TAIL); R = np.zeros(N + TAIL)
-stems = {k: (np.zeros(N + TAIL), np.zeros(N + TAIL)) for k in ('drums', 'bass', 'keys', 'gtr', 'pad', 'vox', 'fx', 'lead')}
+stems = {k: (np.zeros(N + TAIL), np.zeros(N + TAIL)) for k in ('drums', 'bass', 'keys', 'gtr', 'pad', 'vox', 'fx', 'lead', 'leadc')}
 
 def swing(step):  # 16th swing
     return step * S16 + (0.055 * S16 * 4 * 0.25 if step % 2 else 0)
@@ -180,6 +180,7 @@ import wave as _w
 def _load(name):
     f = _w.open(f'/tmp/claude-0/s/770161082854/scratchpad/myvoice/{name}.wav')
     return np.frombuffer(f.readframes(f.getnframes()), '<i2').astype(np.float64) / 32768
+DUCK = []
 SPOKEN = _load('spoken'); SUNG = _load(f'sung_{THEME}'); HARM = _load(f'harm_{THEME}')
 
 # ---------------------------------------------------------------- render
@@ -231,8 +232,9 @@ for bi, (sec, chord) in enumerate(bars):
     if sec == 'intro' and in_sec == 2: add('lead', SUNG, t0, 0, .55); add('lead', HARM, t0 + .01, -.35, .25)
     if sec == 'outro' and in_sec == 0: add('lead', SUNG, t0, 0, .4); add('lead', HARM, t0 + .01, .35, .2)
     if sec in ('chorus', 'chorus3') and in_sec % 4 == 0:                   # chorus hook: the slogan, sung
-        add('lead', SUNG, t0, 0, 1.0); add('lead', SUNG, t0 + .018, .25, .35); add('lead', HARM, t0 + .009, -.4, .5)
-        if sec == 'chorus3': add('lead', HARM, t0 + .02, .45, .3)
+        add('leadc', SUNG, t0, 0, 1.0); add('leadc', SUNG, t0 + .018, .25, .35); add('leadc', HARM, t0 + .009, -.4, .5)
+        if sec == 'chorus3': add('leadc', HARM, t0 + .02, .45, .3)
+        DUCK.append((t0, t0 + 2 * BAR + .4))
     if sec in ('chorus', 'chorus3') and in_sec % 4 == 2:
         phrase = [HOOK_A, HOOK_B, HOOK_A, HOOK_C][(in_sec // 2) % 4]
         prev = None
@@ -274,9 +276,19 @@ mix = {
     'pad': fxchain('pad', pb.Pedalboard([pb.Chorus(.3, .3, 8, .3, .5), pb.Reverb(.85, .6, .45, .7, 1.0)])),
     'vox': fxchain('vox', pb.Pedalboard([pb.HighpassFilter(160), pb.Compressor(-20, 3, 5, 150), pb.Delay(BEAT * .5, .3, .15), pb.Reverb(.75, .5, .32, .8, .9)])),
     'lead': fxchain('lead', pb.Pedalboard([pb.HighpassFilter(75), pb.LowShelfFilter(200, -2), pb.PeakFilter(3000, 3, .8), pb.Compressor(-22, 3.5, 4, 120), pb.Delay(BEAT * .75, .22, .12), pb.Reverb(.6, .5, .22, .85, .9)])),
+    'leadc': fxchain('leadc', pb.Pedalboard([pb.HighpassFilter(75), pb.LowShelfFilter(200, -2), pb.PeakFilter(3000, 3.5, .8), pb.Compressor(-22, 3.5, 4, 120), pb.Delay(BEAT * .75, .2, .1), pb.Reverb(.6, .5, .2, .85, .9)])),
     'fx': fxchain('fx', pb.Pedalboard([pb.Reverb(.9, .4, .5, .6, 1.0)])),
 }
-GAIN = {'drums': .62, 'bass': 1.25, 'keys': .95, 'gtr': 2.6, 'pad': 1.3, 'vox': 1.4, 'fx': 1.1, 'lead': 3.2}
+GAIN = {'drums': .62, 'bass': 1.25, 'keys': .95, 'gtr': 2.6, 'pad': 1.3, 'vox': 1.4, 'fx': 1.1, 'lead': 3.2, 'leadc': 6.4}
+duck = np.ones(N + TAIL); ramp = int(.08 * SR)
+for a, b in DUCK:
+    i, j = int(a * SR), int(b * SR); duck[i:j] = np.minimum(duck[i:j], .71)
+duck = np.convolve(duck, np.ones(ramp) / ramp, 'same')
+for k in ('drums', 'keys', 'gtr', 'pad', 'vox', 'fx'): mix[k] = mix[k] * duck
+band = sum(mix[k] * GAIN[k] for k in mix if k not in ('lead', 'leadc'))
+for a, b in DUCK[:1]:
+    i, j = int(a * SR), int(b * SR)
+    print('chorus vocal vs band: %+.1f dB' % (20 * np.log10(np.sqrt(np.mean((mix['leadc'][:, i:j] * GAIN['leadc']) ** 2)) / np.sqrt(np.mean(band[:, i:j] ** 2)))))
 out = sum(mix[k] * GAIN[k] for k in mix)
 for k in mix: print(k, round(20 * np.log10(np.sqrt(np.mean((mix[k] * GAIN[k]) ** 2)) + 1e-9), 1), 'dB')
 # wrap the tail onto the start for a seamless loop

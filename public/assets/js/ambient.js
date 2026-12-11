@@ -22,8 +22,8 @@
   // Two original Afro-soul songs, one per drink, rendered as seamless loops.
   // The page's own drink plays first; the tracks then alternate with a soft crossfade.
   const TRACKS = {
-    calm: { url: '/assets/audio/eunoya-feel-the-vibe-golden-hour-v2.mp3', seconds: 119.99998, title: 'Feel the Vibe (Golden Hour)' },
-    chill: { url: '/assets/audio/eunoya-feel-the-vibe-hibiscus-night-v2.mp3', seconds: 127.346939, title: 'Feel the Vibe (Hibiscus Night)' },
+    calm: { url: '/assets/audio/eunoya-feel-the-vibe-golden-hour-v3.mp3', seconds: 119.99998, title: 'Feel the Vibe (Golden Hour)' },
+    chill: { url: '/assets/audio/eunoya-feel-the-vibe-hibiscus-night-v3.mp3', seconds: 127.346939, title: 'Feel the Vibe (Hibiscus Night)' },
   };
   const ORDER = /\/chill(\/|$)/.test(location.pathname) ? ['chill', 'calm'] : ['calm', 'chill'];
   const XFADE = 4, PLAYS_EACH = 1;
