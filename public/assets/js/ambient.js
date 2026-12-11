@@ -27,6 +27,7 @@
   };
   const ORDER = /\/chill(\/|$)/.test(location.pathname) ? ['chill', 'calm'] : ['calm', 'chill'];
   const XFADE = 4, PLAYS_EACH = 1;
+  const MUSIC_LEVEL = .7; // songs about 3 dB below the spoken slogan
   // "Feel the vibe, not the buzz", spoken, before the music begins (once per visit to a page)
   const TAG = { url: '/assets/audio/eunoya-slogan-v1.mp3', voice: 2.45 };
   let tagged = false;
@@ -74,8 +75,8 @@
       if (!playing) return;
       const src = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime + .05 + delay;
       src.buffer = t.audio; src.loop = true; src.loopStart = t.start; src.loopEnd = t.start + t.length;
-      g.gain.setValueAtTime(fadeIn ? 0 : 1, now);
-      if (fadeIn) g.gain.linearRampToValueAtTime(1, now + XFADE);
+      g.gain.setValueAtTime(fadeIn ? 0 : MUSIC_LEVEL, now);
+      if (fadeIn) g.gain.linearRampToValueAtTime(MUSIC_LEVEL, now + XFADE);
       src.connect(g).connect(master); src.start(now, t.start);
       if (current) {
         const old = current; old.gain.gain.cancelScheduledValues(now);
