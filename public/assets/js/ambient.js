@@ -1,6 +1,7 @@
-/* EUNÓYA — background music: two original Afro-soul songs, one for each drink
-   built on the slogan "Feel the vibe, not the buzz", sung in the Eunóya team's own voice:
-   "Feel the Vibe (Golden Hour)" for CALM and "Feel the Vibe (Hibiscus Night)" for CHILL.
+/* EUNÓYA — background music: two original Afrobeats x Amapiano welcome songs, one for each drink,
+   built on the slogan "Feel the vibe, not the buzz" in the Eunóya team's own voice (chants,
+   call-and-response and ad-libs; tools/compose_welcome.py): "Welcome Home" for CALM and
+   "Hibiscus Night" for CHILL.
    Starts on page open where the browser allows, otherwise on the first tap; the Sound button turns it off. */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -22,8 +23,8 @@
   // Two original Afro-soul songs, one per drink, rendered as seamless loops.
   // The page's own drink plays first; the tracks then alternate with a soft crossfade.
   const TRACKS = {
-    calm: { url: '/assets/audio/eunoya-feel-the-vibe-golden-hour-v4.mp3', seconds: 119.99998, title: 'Feel the Vibe (Golden Hour)' },
-    chill: { url: '/assets/audio/eunoya-feel-the-vibe-hibiscus-night-v4.mp3', seconds: 127.346939, title: 'Feel the Vibe (Hibiscus Night)' },
+    calm: { url: '/assets/audio/eunoya-welcome-calm-v5.mp3', seconds: 94.285714, title: 'Welcome Home (Feel the Vibe)' },
+    chill: { url: '/assets/audio/eunoya-welcome-chill-v5.mp3', seconds: 97.777778, title: 'Hibiscus Night (Feel the Vibe)' },
   };
   const ORDER = /\/chill(\/|$)/.test(location.pathname) ? ['chill', 'calm'] : ['calm', 'chill'];
   const XFADE = 4, PLAYS_EACH = 1;
