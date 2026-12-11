@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=67a56682">
+  <link rel="stylesheet" href="assets/css/style.css?v=e7da4e50">
 </head>
 <body class="is-loading">
 
@@ -51,9 +51,9 @@
   <div class="agegate" role="dialog" aria-modal="true" aria-labelledby="agegate-title" hidden>
     <div class="agegate__card">
       <svg class="ornament" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="eyebrow">Welcome to Eunóya</p>
+      <p class="eyebrow">Welcome to <span class="can-name">eunóya</span></p>
       <h2 id="agegate-title">Are you of legal drinking age<br>in your country?</h2>
-      <p class="agegate__note">CHILL contains alcohol (3.5% ALC/VOL). CALM is alcohol-free.</p>
+      <p class="agegate__note"><span class="nm"><span class="sr-only">CHILL</span><span class="wm wm--chill" aria-hidden="true"></span></span> contains alcohol (3.5% ALC/VOL). <span class="nm"><span class="sr-only">CALM</span><span class="wm wm--calm" aria-hidden="true"></span></span> is alcohol-free.</p>
       <div class="agegate__actions">
         <button class="btn btn--gold" data-age="yes">Yes, enter</button>
         <button class="btn btn--ghost" data-age="no">Not yet</button>
@@ -69,8 +69,8 @@
     <a href="#top" class="nav__brand" aria-label="Eunóya home"><span class="logo " aria-hidden="true"></span></a>
     <nav class="nav__links" aria-label="Primary">
       <a href="#collection">Collection</a>
-      <a href="#calm">CALM</a>
-      <a href="#chill">CHILL</a>
+      <a href="#calm"><span class="nm"><span class="sr-only">CALM</span><span class="wm wm--calm" aria-hidden="true"></span></span></a>
+      <a href="#chill"><span class="nm"><span class="sr-only">CHILL</span><span class="wm wm--chill" aria-hidden="true"></span></span></a>
       <a href="#preorder">Pre-order</a>
       <a href="/journal/">Journal</a>
       <a href="#craft">The Craft</a>
@@ -81,8 +81,8 @@
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <a href="#collection">Collection</a>
-    <a href="#calm">CALM</a>
-    <a href="#chill">CHILL</a>
+    <a href="#calm"><span class="nm"><span class="sr-only">CALM</span><span class="wm wm--calm" aria-hidden="true"></span></span></a>
+    <a href="#chill"><span class="nm"><span class="sr-only">CHILL</span><span class="wm wm--chill" aria-hidden="true"></span></span></a>
     <a href="#preorder">Pre-order</a>
     <a href="/journal/">Journal</a>
     <a href="#craft">The Craft</a>
@@ -133,8 +133,8 @@
     <!-- Manifesto -->
     <section class="manifesto" id="manifesto">
       <svg class="ornament reveal" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
-      <p class="manifesto__text reveal-words">Eunóya is made for the pause between moments. Botanicals are steeped slowly and poured into cans <em>engraved like heirlooms</em>, with raised lettering for your fingertips to read.</p>
-      <p class="signature reveal">— The House of Eunóya</p>
+      <p class="manifesto__text reveal-words"><span class="can-name">eunóya</span> is made for the pause between moments. Botanicals are steeped slowly and poured into cans <em>engraved like heirlooms</em>, with raised lettering for your fingertips to read.</p>
+      <p class="signature reveal">— The House of <span class="can-name">eunóya</span></p>
     </section>
 
     <!-- Collection -->
@@ -155,7 +155,7 @@
             <p class="product-card__flavour">Yuzu &amp; Elderflower</p>
             <p>An alcohol-free sparkling botanical drink: bright yuzu, honeyed elderflower, a cool mint finish. The can glows pearl-seafoam after dark.</p>
             <ul class="specs"><li>Zero alcohol</li><li>330 ml</li><li>Six colourways</li></ul>
-            <a href="/calm/" class="link-arrow">Explore CALM</a>
+            <a href="/calm/" class="link-arrow">Explore <span class="nm"><span class="sr-only">CALM</span><span class="wm wm--calm" aria-hidden="true"></span></span></a>
           </div>
         </article>
 
@@ -169,7 +169,7 @@
             <p class="product-card__flavour">Hibiscus &amp; Ginger Zest</p>
             <p>A craft botanical drink, naturally fermented. Hibiscus brings colour and ginger brings warmth.</p>
             <ul class="specs"><li>3.5% ALC/VOL</li><li>330 ml</li><li>Six colourways</li></ul>
-            <a href="/chill/" class="link-arrow">Explore CHILL</a>
+            <a href="/chill/" class="link-arrow">Explore <span class="nm"><span class="sr-only">CHILL</span><span class="wm wm--chill" aria-hidden="true"></span></span></a>
           </div>
         </article>
       </div>
@@ -277,7 +277,7 @@
         </div>
         <p class="form__note js-po-abroad" hidden>We're launching in Nigeria first. Outside Nigeria, this registers your interest: nothing is reserved yet, and we'll email you as soon as we can deliver to you.</p>
         <label class="field"><span>Notes (optional)</span><input name="notes"></label>
-        <label class="check js-po-age" hidden><input type="checkbox" name="age_confirmed" value="yes"> <span>I confirm I am of legal drinking age in my country (CHILL contains alcohol).</span></label>
+        <label class="check js-po-age" hidden><input type="checkbox" name="age_confirmed" value="yes"> <span>I confirm I am of legal drinking age in my country (<span class="nm"><span class="sr-only">CHILL</span><span class="wm wm--chill" aria-hidden="true"></span></span> contains alcohol).</span></label>
 
         <button type="submit" class="btn btn--gold btn--wide js-po-submit">Reserve my pre-order</button>
         <p class="form__status" role="status" aria-live="polite"></p>
@@ -310,7 +310,7 @@
         <li class="craft__item reveal">
           <span class="craft__num">IV</span>
           <h3>An afterglow for evening</h3>
-          <p>On CALM and CHILL, the engraving glows a soft pearl-seafoam once the lights go down. The lettering and red stamp never glow, so the name stays clear.</p>
+          <p>On <span class="nm"><span class="sr-only">CALM</span><span class="wm wm--calm" aria-hidden="true"></span></span> and <span class="nm"><span class="sr-only">CHILL</span><span class="wm wm--chill" aria-hidden="true"></span></span>, the engraving glows a soft pearl-seafoam once the lights go down. The lettering and red stamp never glow, so the name stays clear.</p>
         </li>
       </ol>
     </section>
@@ -320,7 +320,7 @@
       <div class="quote__img" data-parallax="0.12" aria-hidden="true"></div>
       <blockquote class="reveal">
         <p>&ldquo;Some things should be savoured slowly.&rdquo;</p>
-        <cite>The Eunóya philosophy</cite>
+        <cite>The <span class="can-name">eunóya</span> philosophy</cite>
       </blockquote>
     </section>
 
@@ -353,8 +353,8 @@
         <p class="eyebrow">Drinks</p>
         <a href="#preorder">Pre-order</a>
         <a href="/journal/">Journal</a>
-        <a href="/calm/">CALM &middot; Yuzu &amp; Elderflower</a>
-        <a href="/chill/">CHILL &middot; Hibiscus &amp; Ginger Zest</a>
+        <a href="/calm/"><span class="nm"><span class="sr-only">CALM</span><span class="wm wm--calm" aria-hidden="true"></span></span> &middot; Yuzu &amp; Elderflower</a>
+        <a href="/chill/"><span class="nm"><span class="sr-only">CHILL</span><span class="wm wm--chill" aria-hidden="true"></span></span> &middot; Hibiscus &amp; Ginger Zest</a>
       </div>
       <div>
         <p class="eyebrow">Visit</p>
@@ -362,8 +362,8 @@
       </div>
     </div>
     <div class="footer__base">
-      <p>&copy; <span class="js-year">2026</span> Eunóya Drinks Limited. All rights reserved.</p>
-      <p>Please enjoy CHILL responsibly. For adults of legal drinking age only.</p>
+      <p>&copy; <span class="js-year">2026</span> <span class="can-name">eunóya</span> Drinks Limited. All rights reserved.</p>
+      <p>Please enjoy <span class="nm"><span class="sr-only">CHILL</span><span class="wm wm--chill" aria-hidden="true"></span></span> responsibly. For adults of legal drinking age only.</p>
       <!-- legal-links --><!-- /legal-links -->
     </div>
   </footer>
@@ -381,6 +381,7 @@
 
   <script src="assets/js/main.js?v=07ea3132" defer></script>
   <script src="assets/js/sky.js?v=29140b65" defer></script>
+  <script src="assets/js/brand.js?v=ccbc57e8" defer></script>
   <script src="assets/js/ambient.js?v=acd465a8" defer></script>
   <script type="module" src="assets/js/preorder.js?v=4f95abeb"></script>
 </body>

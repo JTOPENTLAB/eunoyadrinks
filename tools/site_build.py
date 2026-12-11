@@ -18,7 +18,7 @@ CONTENT = ROOT / "content" / "journal"
 SITE = "https://aevoradrinks.com"
 BRAND = "Eunóya"
 OG_DEFAULT = "/assets/img/og-eunoya.jpg"
-FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600"
+FONTS = ("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600"
          "&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap")
 
 esc = lambda s: html.escape(str(s), quote=True)
@@ -171,6 +171,7 @@ FOOTER = """  <footer class="footer">
     </div>
   </footer>
   <script src="/assets/js/page.js" defer></script>
+  <script src="/assets/js/brand.js" defer></script>
   <script src="/assets/js/ambient.js" defer></script>
 </body>
 </html>
@@ -437,7 +438,65 @@ def main():
     xml.append("</urlset>")
     write(PUB / "sitemap.xml", "\n".join(xml) + "\n")
     print(f"Built 2 product pages, journal index, {len(articles)} articles, sitemap with {len(urls)} URLs")
+    print(f"Can lettering for Eunóya / CALM / CHILL in {brandify_pages()} HTML files")
     print(f"Versioned CSS/JS links in {stamp_assets()} HTML files")
+
+
+TOKEN = re.compile(r"(<!--.*?-->|<[^>]+>)", re.S)
+SKIP_TAGS = {"head", "script", "style", "title", "textarea", "option", "select", "svg", "noscript"}
+BRAND_SPAN = re.compile(r'<span\b[^>]*class="[^"]*\b(?:sr-only|can-name|nm|wm)\b')
+NAME_RE = re.compile(r"\bEun[oó]ya\b|\b(CALM|CHILL)\b")
+
+
+def brand_name(m):
+    if m.group(1):
+        w = m.group(1)
+        return f'<span class="nm"><span class="sr-only">{w}</span><span class="wm wm--{w.lower()}" aria-hidden="true"></span></span>'
+    return '<span class="can-name">eunóya</span>'
+
+
+def brandify(html):
+    """Set every visible Eunóya / CALM / CHILL in the lettering printed on the cans:
+    eunóya in lowercase Playfair Display, CALM and CHILL as the swash logotypes.
+    Leaves <head>, scripts, attributes, form controls and already-styled names alone,
+    so running it again changes nothing."""
+    out, skip, span_depth = [], [], 0
+    for part in TOKEN.split(html):
+        if not part:
+            continue
+        if part.startswith("<"):
+            if part.startswith("<!--"):
+                out.append(part); continue
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m:
+                closing, tag = m.group(1) == "/", m.group(2).lower()
+                if span_depth:
+                    if tag == "span":
+                        span_depth += -1 if closing else (0 if part.endswith("/>") else 1)
+                elif tag in SKIP_TAGS and not part.endswith("/>"):
+                    if closing:
+                        if skip and skip[-1] == tag:
+                            skip.pop()
+                    else:
+                        skip.append(tag)
+                elif not closing and tag == "span" and not skip and BRAND_SPAN.match(part):
+                    span_depth = 1
+            out.append(part)
+        else:
+            out.append(part if (skip or span_depth) else NAME_RE.sub(brand_name, part))
+    return "".join(out)
+
+
+def brandify_pages():
+    changed = 0
+    for page in PUB.rglob("*.html"):
+        if "admin" in page.parts:
+            continue
+        text = page.read_text(encoding="utf-8")
+        new = brandify(text)
+        if new != text:
+            page.write_text(new, encoding="utf-8"); changed += 1
+    return changed
 
 
 ASSET_REF = re.compile(r'((?:src|href)="/?assets/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')

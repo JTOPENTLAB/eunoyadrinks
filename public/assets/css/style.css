@@ -609,16 +609,16 @@ body.is-locked .sound { opacity: 0; pointer-events: none; }
 .welcome__quiet:hover, .welcome__quiet:focus-visible { color: var(--ivory); }
 
 
-/* ---------- EUNÓYA logotype (vector mask, takes the colour of its container) ---------- */
-.logo { display: inline-block; vertical-align: middle; aspect-ratio: 945 / 168; height: 1em; background: currentColor;
-  -webkit-mask: url(../img/eunoya-wordmark.svg) center / contain no-repeat; mask: url(../img/eunoya-wordmark.svg) center / contain no-repeat; }
+/* ---------- eunóya logotype, as on the cans (vector mask, takes the colour of its container) ---------- */
+.logo { display: inline-block; vertical-align: middle; aspect-ratio: 3259 / 1023; height: 1.7em; background: currentColor;
+  -webkit-mask: url(../img/eunoya-can-wordmark.svg) center / contain no-repeat; mask: url(../img/eunoya-can-wordmark.svg) center / contain no-repeat; }
 .nav__brand { display: inline-flex; align-items: center; font-size: 25px; line-height: 1; }
 .preloader__word { font-size: 46px; line-height: 1; }
 .welcome__word { font-size: clamp(40px, 8vw, 84px); }
 .footer__word { color: rgba(184, 146, 74, .22); -webkit-text-stroke: 0; font-size: clamp(34px, 12vw, 190px); }
 .footer__word .logo { display: block; margin: 0 auto; }
 .hero__word { line-height: 1; letter-spacing: 0; }
-.hero__word .logo--hero { height: .5em; display: block;
+.hero__word .logo--hero { height: .85em; display: block;
   background: linear-gradient(100deg, #9c7533 0%, #f3dca6 35%, #b8924a 55%, #9c7533 100%); background-size: 300% 100%;
   animation: goldflow 8s linear infinite; filter: drop-shadow(0 0 28px rgba(226, 198, 140, .18));
   clip-path: inset(0 100% 0 0); transition: clip-path 2s var(--ease-silk) .5s; }
@@ -757,5 +757,13 @@ body, body.subpage { background: var(--ivory); }
 .wm--calm { aspect-ratio: 832 / 211; -webkit-mask: url(../img/calm-logotype.svg) center / contain no-repeat; mask: url(../img/calm-logotype.svg) center / contain no-repeat; }
 .wm--chill { aspect-ratio: 773 / 221; -webkit-mask: url(../img/chill-logotype.svg) center / contain no-repeat; mask: url(../img/chill-logotype.svg) center / contain no-repeat; }
 .display .wm { max-width: 100%; }
-/* "eunóya" set as on the cans: lowercase Playfair Display (flat-wrap master typeface) */
+/* ---------- Brand names set as on the cans, everywhere they appear (tools/site_build.py brandify + assets/js/brand.js) ----------
+   eunóya: lowercase Playfair Display 600, the typeface of the flat-wrap master.
+   CALM / CHILL: the swash logotypes, sized to the cap height of the surrounding text. */
 .can-name { font-family: 'Playfair Display', 'Bodoni Moda', Didot, serif; font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.nm { display: inline-block; white-space: nowrap; line-height: 1; }
+.nm .wm { height: .78em; vertical-align: -.04em; }
+/* small letter-spaced capitals (menu, buttons, labels): the swash needs more height to stay legible */
+:is(.nav__links, .mobile-menu, .crumbs, .btn, .link-arrow, .eyebrow, .specs, cite) .nm .wm { height: 1.15em; vertical-align: -.2em; }
+/* buttons are flex boxes, which drop the space before the name */
+:is(.btn, .link-arrow) .nm { margin-left: .55em; }

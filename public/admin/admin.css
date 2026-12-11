@@ -156,5 +156,5 @@ details[open] summary::after { content: "Close"; }
   .top { gap: 10px; }
   .top__actions .btn { padding: 10px 12px; }
 }
-.brand .logo { display: inline-block; vertical-align: middle; aspect-ratio: 945 / 168; height: .8em; background: currentColor;
-  -webkit-mask: url(/assets/img/eunoya-wordmark.svg) center / contain no-repeat; mask: url(/assets/img/eunoya-wordmark.svg) center / contain no-repeat; }
+.brand .logo { display: inline-block; vertical-align: middle; aspect-ratio: 3259 / 1023; height: 1.35em; background: currentColor;
+  -webkit-mask: url(/assets/img/eunoya-can-wordmark.svg) center / contain no-repeat; mask: url(/assets/img/eunoya-can-wordmark.svg) center / contain no-repeat; }
