@@ -14,7 +14,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 import voice_to_song as V
 
 THEME = sys.argv[2] if len(sys.argv) > 2 else 'calm'
-GUIDE = len(sys.argv) > 3 and sys.argv[3] == 'guide'
+MODE = sys.argv[3] if len(sys.argv) > 3 else ''
+RECORD = MODE == 'record'          # full-length backing laid out for the lyric sheet, to sing over
+GUIDE = MODE == 'guide' or RECORD
 SR = 44100; BPM = 116 if THEME == 'calm' else 113
 BEAT = 60 / BPM; BAR = 4 * BEAT; S16 = BEAT / 4
 rng = np.random.default_rng(21)
@@ -36,6 +38,12 @@ CH = {'Gmaj7': (31, [54, 57, 59, 62]), 'F#m7': (30, [52, 54, 57, 61]), 'Em7': (2
       'Dmaj7': (38, [54, 57, 61, 62])}
 SECTIONS = [('intro', HOOKP), ('build', HOOKP[:2]), ('drop', HOOKP * 2), ('verse', VERSEP * 2), ('build', VERSEP[2:]),
             ('drop', HOOKP * 2), ('break', HOOKP), ('build', HOOKP[2:]), ('drop2', HOOKP * 2), ('outro', HOOKP)]
+if RECORD:  # Intro 4 | Verse 8 | Pre 4 | Chorus 10 | Verse 8 | Pre 4 | Chorus 10 | Instrumental 8 | Bridge 6 | Final chorus 10 | Outro 4
+    CHORUS = HOOKP * 2 + HOOKP[:2]
+    SECTIONS = [('intro', HOOKP), ('verse', VERSEP * 2), ('pre', VERSEP[:2]), ('build', VERSEP[2:]), ('drop', CHORUS),
+                ('verse', VERSEP * 2), ('pre', VERSEP[:2]), ('build', VERSEP[2:]), ('drop', CHORUS),
+                ('inst', HOOKP * 2), ('break', HOOKP), ('build', HOOKP[2:]), ('drop2', CHORUS), ('outro', HOOKP)]
+ALIAS = {'pre': 'verse', 'inst': 'drop'}
 bars = [(s, c) for s, cs in SECTIONS for c in cs]
 NB = len(bars); DUR = NB * BAR; N = int(DUR * SR); TAIL = int(4 * SR)
 STEMS = ('kick', 'drums', 'perc', 'log', 'keys', 'riff', 'pad', 'choir', 'fx', 'lead', 'harm', 'adlib', 'click', 'guide')
@@ -186,6 +194,7 @@ for bi, (sec, chord) in enumerate(bars):
     t0 = bi * BAR; root, voicing = CH[chord]
     i = 0
     while bi - i - 1 >= 0 and bars[bi - i - 1][0] == sec: i += 1
+    sec = ALIAS.get(sec, sec)
     nsec = sum(1 for b in bars if b[0] == sec and True)  # not used for timing
     last = bi + 1 == NB or bars[bi + 1][0] != sec
     drop = sec.startswith('drop')
@@ -252,6 +261,7 @@ for bi, (sec, chord) in enumerate(bars):
                 if drop: add('riff', brass(m - 12, l * BEAT * .9, .8), t0 + o * BEAT, -.2)
                 if sec == 'drop2': add('riff', marimba(m + 12, .35), t0 + o * BEAT + .01, -.45)
     # ---- guide render: click + guide melody, no voice
+    if RECORD: continue           # no click or guide melody: sing your own melody over the beat
     if GUIDE:
         for b in range(4): add('click', bp_noise(int(.03 * SR), 2500, 9000) * np.exp(-np.arange(int(.03 * SR)) / SR / .008) * (.6 if b == 0 else .35), t0 + b * BEAT, 0)
         if drop and i % 2 == 0:
@@ -318,7 +328,10 @@ if not GUIDE:
     idx = np.concatenate([np.arange(int(a * SR), int(b * SR)) for a, b in DUCK])
     print('voice vs band while singing: %+.1f dB' % (20 * np.log10(rms(voice[:, idx]) / rms(band[:, idx]))))
 out = band + (0 if GUIDE else voice)
-loop = out[:, :N].copy(); loop[:, :TAIL] += out[:, N:N + TAIL]
+if RECORD:  # a song with a start and an end: let the last reverb ring out, then a one-bar count-in in front
+    loop = out[:, :N + int(2 * SR)].copy()
+else:
+    loop = out[:, :N].copy(); loop[:, :TAIL] += out[:, N:N + TAIL]
 master = pb.Pedalboard([pb.HighpassFilter(28), pb.LowShelfFilter(100, 2), pb.PeakFilter(3500, -1, .8), pb.HighShelfFilter(10000, 1),
                         pb.Compressor(-14, 2.5, 8, 150), pb.Limiter(-1.0, 100)])
 loop *= 0.15 / rms(loop)
@@ -328,7 +341,14 @@ secs = []; t = 0
 for name, cs in SECTIONS:
     a, b = int(t * SR), int((t + len(cs) * BAR) * SR); secs.append(f"{name} {20 * np.log10(rms(loop[:, a:b])):.1f}"); t += len(cs) * BAR
 print('section dB:', ' | '.join(secs))
-print('duration %.2fs, peak %.2f' % (N / SR, np.abs(loop).max()))
+if RECORD:
+    cnt = np.zeros((2, int(BAR * SR)), np.float32); ck = bp_noise(int(.03 * SR), 2500, 9000) * np.exp(-np.arange(int(.03 * SR)) / SR / .008)
+    for b in range(4): j = int(b * BEAT * SR); cnt[:, j:j + len(ck)] += ck * (.5 if b == 0 else .3)
+    loop = np.concatenate([cnt, loop], 1)
+    t = BAR; marks = []
+    for name, cs in SECTIONS: marks.append(f"{name} {int(t // 60)}:{t % 60:04.1f}"); t += len(cs) * BAR
+    print('section starts:', ' | '.join(marks))
+print('duration %.2fs, peak %.2f' % (loop.shape[1] / SR, np.abs(loop).max()))
 import wave
 with wave.open(sys.argv[1] if len(sys.argv) > 1 else 'welcome.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(loop.T, -1, 1) * 32767).astype('<i2').tobytes())
