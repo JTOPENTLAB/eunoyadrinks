@@ -1,6 +1,6 @@
 /* EUNÓYA — background music: two original high-energy Afrobeats x Amapiano welcome songs, one for each drink,
-   built on the slogan "Feel the vibe, not the buzz" in the Eunóya team's own voice (chants,
-   call-and-response and ad-libs; tools/compose_welcome.py): "Welcome Home" for CALM and
+   with the slogan "Feel the vibe, not the buzz" in the Eunóya team's own voice, as recorded
+   (no pitch tuning; tools/compose_welcome.py): "Welcome Home" for CALM and
    "Hibiscus Night" for CHILL.
    Starts on page open where the browser allows, otherwise on the first tap; the Sound button turns it off. */
 (() => {
@@ -23,8 +23,8 @@
   // Two original Afro-soul songs, one per drink, rendered as seamless loops.
   // The page's own drink plays first; the tracks then alternate with a soft crossfade.
   const TRACKS = {
-    calm: { url: '/assets/audio/eunoya-welcome-calm-v6.mp3', seconds: 103.448254, title: 'Welcome Home (Feel the Vibe)' },
-    chill: { url: '/assets/audio/eunoya-welcome-chill-v6.mp3', seconds: 106.194671, title: 'Hibiscus Night (Feel the Vibe)' },
+    calm: { url: '/assets/audio/eunoya-welcome-calm-v7.mp3', seconds: 103.448254, title: 'Welcome Home (Feel the Vibe)' },
+    chill: { url: '/assets/audio/eunoya-welcome-chill-v7.mp3', seconds: 106.194671, title: 'Hibiscus Night (Feel the Vibe)' },
   };
   const ORDER = /\/chill(\/|$)/.test(location.pathname) ? ['chill', 'calm'] : ['calm', 'chill'];
   const XFADE = 4, PLAYS_EACH = 1;
