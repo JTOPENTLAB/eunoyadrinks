@@ -1,5 +1,6 @@
 /* EUNÓYA — background music: two original Afro-soul songs, one for each drink
-   ("Golden Hour" for CALM, "Hibiscus Night" for CHILL), composed and rendered for Eunóya.
+   built on the slogan "Feel the vibe, not the buzz", sung in the Eunóya team's own voice:
+   "Feel the Vibe (Golden Hour)" for CALM and "Feel the Vibe (Hibiscus Night)" for CHILL.
    Starts on page open where the browser allows, otherwise on the first tap; the Sound button turns it off. */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -21,8 +22,8 @@
   // Two original Afro-soul songs, one per drink, rendered as seamless loops.
   // The page's own drink plays first; the tracks then alternate with a soft crossfade.
   const TRACKS = {
-    calm: { url: '/assets/audio/eunoya-golden-hour-v1.mp3', seconds: 119.99998, title: 'Golden Hour' },
-    chill: { url: '/assets/audio/eunoya-hibiscus-night-v1.mp3', seconds: 127.346939, title: 'Hibiscus Night' },
+    calm: { url: '/assets/audio/eunoya-feel-the-vibe-golden-hour-v2.mp3', seconds: 119.99998, title: 'Feel the Vibe (Golden Hour)' },
+    chill: { url: '/assets/audio/eunoya-feel-the-vibe-hibiscus-night-v2.mp3', seconds: 127.346939, title: 'Feel the Vibe (Hibiscus Night)' },
   };
   const ORDER = /\/chill(\/|$)/.test(location.pathname) ? ['chill', 'calm'] : ['calm', 'chill'];
   const XFADE = 4, PLAYS_EACH = 1;

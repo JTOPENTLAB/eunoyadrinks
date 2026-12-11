@@ -23,7 +23,7 @@ for name, chords in SECTIONS:
     for c in chords: bars.append((name, c))
 NB = len(bars); DUR = NB * BAR; N = int(DUR * SR); TAIL = int(4 * SR)
 L = np.zeros(N + TAIL); R = np.zeros(N + TAIL)
-stems = {k: (np.zeros(N + TAIL), np.zeros(N + TAIL)) for k in ('drums', 'bass', 'keys', 'gtr', 'pad', 'vox', 'fx')}
+stems = {k: (np.zeros(N + TAIL), np.zeros(N + TAIL)) for k in ('drums', 'bass', 'keys', 'gtr', 'pad', 'vox', 'fx', 'lead')}
 
 def swing(step):  # 16th swing
     return step * S16 + (0.055 * S16 * 4 * 0.25 if step % 2 else 0)
@@ -175,6 +175,13 @@ if THEME == 'chill':  # "Hibiscus Night": B minor, deeper and warmer, more talki
     L = np.zeros(N + TAIL); R = np.zeros(N + TAIL)
     stems = {k: (np.zeros(N + TAIL), np.zeros(N + TAIL)) for k in stems}
 
+# ---------------------------------------------------------------- owner's voice: "Feel the vibe, not the buzz"
+import wave as _w
+def _load(name):
+    f = _w.open(f'/tmp/claude-0/s/770161082854/scratchpad/myvoice/{name}.wav')
+    return np.frombuffer(f.readframes(f.getnframes()), '<i2').astype(np.float64) / 32768
+SPOKEN = _load('spoken'); SUNG = _load(f'sung_{THEME}'); HARM = _load(f'harm_{THEME}')
+
 # ---------------------------------------------------------------- render
 def sec_level(sec):
     return {'intro': .0, 'verse': 1, 'chorus': 1, 'verse2': 1, 'bridge': .4, 'chorus3': 1, 'outro': .0}[sec]
@@ -220,12 +227,18 @@ for bi, (sec, chord) in enumerate(bars):
             m = gv[vi % len(gv)]
             add('gtr', pluck(m, S16 * 1.4, .55, .8 if s % 4 == 0 else .6), t0 + swing(s), .5)
     # vocals
-    if sec in ('chorus', 'chorus3') and in_sec % 2 == 0:
+    if bi == 0: add('lead', SPOKEN, BEAT * .5, 0, .9)                      # the slogan, spoken, opens the song
+    if sec == 'intro' and in_sec == 2: add('lead', SUNG, t0, 0, .55); add('lead', HARM, t0 + .01, -.35, .25)
+    if sec == 'outro' and in_sec == 0: add('lead', SUNG, t0, 0, .4); add('lead', HARM, t0 + .01, .35, .2)
+    if sec in ('chorus', 'chorus3') and in_sec % 4 == 0:                   # chorus hook: the slogan, sung
+        add('lead', SUNG, t0, 0, 1.0); add('lead', SUNG, t0 + .018, .25, .35); add('lead', HARM, t0 + .009, -.4, .5)
+        if sec == 'chorus3': add('lead', HARM, t0 + .02, .45, .3)
+    if sec in ('chorus', 'chorus3') and in_sec % 4 == 2:
         phrase = [HOOK_A, HOOK_B, HOOK_A, HOOK_C][(in_sec // 2) % 4]
         prev = None
         for b, ln, m in phrase:
             vw = ('ah' if ln >= 1 else 'oh') if THEME == 'calm' else ('oh' if ln >= 1 else 'oo')
-            add('vox', sing(m, ln * BEAT * .96, vw, 1.0, prev), t0 + b * BEAT, 0)
+            add('vox', sing(m, ln * BEAT * .96, vw, .7, prev), t0 + b * BEAT, 0)
             add('vox', sing(m, ln * BEAT * .96, vw, .45, prev), t0 + b * BEAT + .012, .15)  # double
             h = third_below(m); add('vox', sing(h, ln * BEAT * .96, vw, .42), t0 + b * BEAT + .008, -.4)
             if sec == 'chorus3': add('vox', sing(m - 12, ln * BEAT * .96, 'oh', .35), t0 + b * BEAT, .4)
@@ -260,9 +273,10 @@ mix = {
     'gtr': fxchain('gtr', pb.Pedalboard([pb.HighpassFilter(250), pb.Delay(BEAT * .75, .25, .18), pb.Reverb(.4, .5, .15, .9, .6)])),
     'pad': fxchain('pad', pb.Pedalboard([pb.Chorus(.3, .3, 8, .3, .5), pb.Reverb(.85, .6, .45, .7, 1.0)])),
     'vox': fxchain('vox', pb.Pedalboard([pb.HighpassFilter(160), pb.Compressor(-20, 3, 5, 150), pb.Delay(BEAT * .5, .3, .15), pb.Reverb(.75, .5, .32, .8, .9)])),
+    'lead': fxchain('lead', pb.Pedalboard([pb.HighpassFilter(75), pb.LowShelfFilter(200, -2), pb.PeakFilter(3000, 3, .8), pb.Compressor(-22, 3.5, 4, 120), pb.Delay(BEAT * .75, .22, .12), pb.Reverb(.6, .5, .22, .85, .9)])),
     'fx': fxchain('fx', pb.Pedalboard([pb.Reverb(.9, .4, .5, .6, 1.0)])),
 }
-GAIN = {'drums': .62, 'bass': 1.25, 'keys': .95, 'gtr': 2.6, 'pad': 1.3, 'vox': 1.6, 'fx': 1.1}
+GAIN = {'drums': .62, 'bass': 1.25, 'keys': .95, 'gtr': 2.6, 'pad': 1.3, 'vox': 1.4, 'fx': 1.1, 'lead': 3.2}
 out = sum(mix[k] * GAIN[k] for k in mix)
 for k in mix: print(k, round(20 * np.log10(np.sqrt(np.mean((mix[k] * GAIN[k]) ** 2)) + 1e-9), 1), 'dB')
 # wrap the tail onto the start for a seamless loop
