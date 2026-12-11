@@ -1,5 +1,5 @@
-/* EUNÓYA — ambient night music, generated live in the browser (original, no audio files).
-   Slow warm chords, a soft bass and sparse chime "stars", through a long reverb.
+/* EUNÓYA — background music: two original Afro-soul songs, one for each drink
+   ("Golden Hour" for CALM, "Hibiscus Night" for CHILL), composed and rendered for Eunóya.
    Starts on page open where the browser allows, otherwise on the first tap; the Sound button turns it off. */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -14,25 +14,24 @@
   btn.type = 'button';
   btn.className = 'sound';
   btn.setAttribute('aria-pressed', 'false');
-  btn.setAttribute('aria-label', 'Play ambient music');
+  btn.setAttribute('aria-label', 'Play music');
   btn.innerHTML = '<span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__label">Sound</span>';
   document.body.appendChild(btn);
 
-  let ctx = null, bus = null, master = null, playing = false, started = false, chordTimer = 0, sparkleTimer = 0, step = 0;
-  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  // D add9 · B minor add11 · G major 9 · A add9
-  const CHORDS = [[50, 57, 62, 64, 66, 69], [47, 54, 59, 62, 64, 66], [43, 50, 57, 59, 62, 66], [45, 52, 57, 59, 61, 64]];
-  const CHIMES = [74, 76, 78, 81, 83, 86, 88, 90]; // D major pentatonic, high
-  const CHORD_LEN = 9;
+  // Two original Afro-soul songs, one per drink, rendered as seamless loops.
+  // The page's own drink plays first; the tracks then alternate with a soft crossfade.
+  const TRACKS = {
+    calm: { url: '/assets/audio/eunoya-golden-hour-v1.mp3', seconds: 119.99998, title: 'Golden Hour' },
+    chill: { url: '/assets/audio/eunoya-hibiscus-night-v1.mp3', seconds: 127.346939, title: 'Hibiscus Night' },
+  };
+  const ORDER = /\/chill(\/|$)/.test(location.pathname) ? ['chill', 'calm'] : ['calm', 'chill'];
+  const XFADE = 4, PLAYS_EACH = 1;
 
-  function impulse(seconds, decay) {
-    const len = Math.round(ctx.sampleRate * seconds), buf = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const d = buf.getChannelData(ch);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
-    }
-    return buf;
-  }
+  let ctx = null, master = null, chimeBus = null, playing = false, started = false;
+  let current = null, turn = 0, switchAt = 0, ticker = 0;
+  const cache = {};
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const CHIMES = [74, 76, 78, 81, 83, 86, 88, 90];
 
   function init() {
     ctx = new AC();
@@ -43,62 +42,67 @@
       setUi(playing && ctx.state === 'running');
       if (ctx.state === 'running') disarm();
     };
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
-    const out = ctx.createGain(); out.gain.value = 2; // about twice as loud; the compressor keeps peaks smooth
-    master.connect(comp).connect(out).connect(ctx.destination);
-
-    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1900; tone.Q.value = .2;
-    const lfo = ctx.createOscillator(), lfoAmt = ctx.createGain();
-    lfo.frequency.value = .035; lfoAmt.gain.value = 650; lfo.connect(lfoAmt).connect(tone.frequency); lfo.start();
-
-    const verb = ctx.createConvolver(); verb.buffer = impulse(6, 2.8);
-    const dry = ctx.createGain(), wet = ctx.createGain(); dry.gain.value = .55; wet.gain.value = .75;
-    bus = ctx.createGain();
-    bus.connect(tone); tone.connect(dry).connect(master); tone.connect(verb).connect(wet).connect(master);
+    master.connect(ctx.destination);
+    chimeBus = ctx.createGain(); chimeBus.gain.value = .5; chimeBus.connect(master);
   }
 
-  function voice(freq, at, len, level, type = 'sine', detune = 0) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.value = freq; o.detune.value = detune;
-    g.gain.setValueAtTime(0, at);
-    g.gain.linearRampToValueAtTime(level, at + 3.5);
-    g.gain.setValueAtTime(level, at + len - 1);
-    g.gain.linearRampToValueAtTime(0, at + len + 4.5);
-    o.connect(g).connect(bus); o.start(at); o.stop(at + len + 5);
-  }
-
-  function playChord() {
-    chordTimer = setTimeout(playChord, (CHORD_LEN - .5) * 1000);
-    if (ctx.state !== 'running') return; // never pile up notes while the page is hidden
-    const at = ctx.currentTime + .05, notes = CHORDS[step % CHORDS.length];
-    notes.forEach((m, i) => {
-      const lvl = i === 0 ? .03 : .022;
-      voice(mtof(m), at, CHORD_LEN, lvl, 'sine', -4);
-      voice(mtof(m), at, CHORD_LEN, lvl * .55, 'triangle', 5);
+  function decode(buf) {
+    return new Promise((ok, fail) => {
+      const p = ctx.decodeAudioData(buf, ok, fail);
+      if (p && p.then) p.then(ok, fail);
     });
-    voice(mtof(notes[0] - 12), at, CHORD_LEN, .05, 'sine');
-    step++;
+  }
+  function load(key) {
+    if (!cache[key]) {
+      cache[key] = fetch(TRACKS[key].url).then((r) => r.arrayBuffer()).then(decode).then((audio) => {
+        // MP3 encoders add a few ms of silence at the start; skip it so the loop stays seamless
+        const d = audio.getChannelData(0); let i = 0;
+        while (i < 8000 && Math.abs(d[i]) < 1e-3) i++;
+        return { audio, start: i / audio.sampleRate, length: Math.min(TRACKS[key].seconds, audio.duration - i / audio.sampleRate) };
+      });
+      cache[key].catch(() => { delete cache[key]; });
+    }
+    return cache[key];
+  }
+
+  function playTrack(key, fadeIn) {
+    return load(key).then((t) => {
+      if (!playing) return;
+      const src = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime + .05;
+      src.buffer = t.audio; src.loop = true; src.loopStart = t.start; src.loopEnd = t.start + t.length;
+      g.gain.setValueAtTime(fadeIn ? 0 : 1, now);
+      if (fadeIn) g.gain.linearRampToValueAtTime(1, now + XFADE);
+      src.connect(g).connect(master); src.start(now, t.start);
+      if (current) {
+        const old = current; old.gain.gain.cancelScheduledValues(now);
+        old.gain.gain.setValueAtTime(old.gain.gain.value, now);
+        old.gain.gain.linearRampToValueAtTime(0, now + XFADE);
+        old.src.stop(now + XFADE + .1);
+      }
+      current = { src, gain: g, key };
+      switchAt = now + t.length * PLAYS_EACH - XFADE;
+      load(ORDER[(turn + 1) % ORDER.length]); // fetch the next song in the background
+    });
+  }
+
+  function tick() {
+    if (!playing || !current || ctx.state !== 'running') return;
+    if (ctx.currentTime >= switchAt) { turn++; switchAt = Infinity; playTrack(ORDER[turn % ORDER.length], true); }
   }
 
   function chime(m, at, level = .028) {
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
     o.type = 'sine'; o.frequency.value = mtof(m);
-    o2.type = 'sine'; o2.frequency.value = mtof(m) * 3.01;
-    const g2 = ctx.createGain(); g2.gain.value = .18;
+    o2.type = 'sine'; o2.frequency.value = mtof(m) * 3.01; g2.gain.value = .18;
     g.gain.setValueAtTime(0, at);
     g.gain.linearRampToValueAtTime(level, at + .015);
-    g.gain.exponentialRampToValueAtTime(.0001, at + 3.2);
-    o.connect(g); o2.connect(g2).connect(g); g.connect(bus);
-    o.start(at); o2.start(at); o.stop(at + 3.3); o2.stop(at + 3.3);
-  }
-
-  function sparkle() {
-    if (ctx.state === 'running') chime(CHIMES[Math.floor(Math.random() * CHIMES.length)], ctx.currentTime + .02, .018 + Math.random() * .016);
-    sparkleTimer = setTimeout(sparkle, 1400 + Math.random() * 3200);
+    g.gain.exponentialRampToValueAtTime(.0001, at + 2.4);
+    o.connect(g); o2.connect(g2).connect(g); g.connect(chimeBus);
+    o.start(at); o2.start(at); o.stop(at + 2.5); o2.stop(at + 2.5);
   }
 
   function shootingStar() {
-    if (!playing) return;
+    if (!playing || !ctx || ctx.state !== 'running') return;
     const at = ctx.currentTime + .02, base = Math.floor(Math.random() * 3);
     [0, 1, 2].forEach((k) => chime(CHIMES[base + k + 2], at + k * .11, .02));
   }
@@ -106,7 +110,8 @@
   function setUi(on) {
     btn.classList.toggle('is-on', on);
     btn.setAttribute('aria-pressed', String(on));
-    btn.setAttribute('aria-label', on ? 'Pause ambient music' : 'Play ambient music');
+    btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+    btn.title = on && current ? 'Now playing: ' + TRACKS[current.key].title : '';
   }
 
   function startMusic() {
@@ -114,9 +119,9 @@
     const now = ctx.currentTime;
     master.gain.cancelScheduledValues(now);
     master.gain.setValueAtTime(master.gain.value, now);
-    master.gain.linearRampToValueAtTime(.9, now + 3);
-    clearTimeout(chordTimer); clearTimeout(sparkleTimer);
-    playChord(); sparkleTimer = setTimeout(sparkle, 2500);
+    master.gain.linearRampToValueAtTime(.85, now + 2.5);
+    if (!current) playTrack(ORDER[turn % ORDER.length], true).then(() => setUi(playing && ctx.state === 'running'));
+    clearInterval(ticker); ticker = setInterval(tick, 500);
   }
 
   function play() {
@@ -131,12 +136,12 @@
   function pause() {
     if (!playing) return;
     playing = false; started = false; setUi(false);
-    clearTimeout(chordTimer); clearTimeout(sparkleTimer);
+    clearInterval(ticker);
     const now = ctx.currentTime;
     master.gain.cancelScheduledValues(now);
     master.gain.setValueAtTime(master.gain.value, now);
     master.gain.linearRampToValueAtTime(0, now + 1.2);
-    setTimeout(() => { if (!playing) ctx.suspend(); }, 1400);
+    setTimeout(() => { if (!playing) ctx.suspend(); }, 1400); // the song resumes where it stopped
   }
 
   btn.addEventListener('click', () => {
