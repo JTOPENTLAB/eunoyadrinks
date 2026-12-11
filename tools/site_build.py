@@ -256,7 +256,7 @@ def product_page(key, articles):
       <div class="page-hero__copy">
         {crumb_html}
         <p class="eyebrow">{esc(p['eyebrow'])}</p>
-        <h1><span class="display">{p['name']}</span> <em>{esc(p['flavour'])}</em></h1>
+        <h1><span class="display"><span class="sr-only">{p['name']}</span><span class="wm wm--{p['name'].lower()}" aria-hidden="true"></span></span> <em>{esc(p['flavour'])}</em></h1>
         <p class="page-lede">{esc(p['lede'])}</p>
         <div class="page-actions"><a href="/#preorder" class="btn btn--gold">Reserve {p['name']}</a><a href="#colourways" class="btn btn--ghost">See the six colourways</a></div>
         {note}
