@@ -751,3 +751,9 @@ body, body.subpage { background: var(--ivory); }
 .collection, .preorder { background-color: var(--paper); }
 .calm__bg { background: linear-gradient(180deg, #fff4f1, #f6ddd6); }
 .jcard a { --surface: #fff7f4; }
+
+/* ---------- CALM / CHILL logotypes (the swash capitals on the cans; vector mask, takes the text colour) ---------- */
+.wm { display: inline-block; vertical-align: baseline; height: .8em; background: currentColor; }
+.wm--calm { aspect-ratio: 832 / 211; -webkit-mask: url(../img/calm-logotype.svg) center / contain no-repeat; mask: url(../img/calm-logotype.svg) center / contain no-repeat; }
+.wm--chill { aspect-ratio: 773 / 221; -webkit-mask: url(../img/chill-logotype.svg) center / contain no-repeat; mask: url(../img/chill-logotype.svg) center / contain no-repeat; }
+.display .wm { max-width: 100%; }
