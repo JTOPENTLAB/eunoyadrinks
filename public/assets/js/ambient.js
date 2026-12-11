@@ -1,11 +1,14 @@
-/* EUNÓYA — background music: two original high-energy Afrobeats x Amapiano welcome songs, one for each drink,
-   with the slogan "Feel the vibe, not the buzz" in the Eunóya team's own voice, as recorded
-   (no pitch tuning; tools/compose_welcome.py): "Welcome Home" for CALM and
-   "Hibiscus Night" for CHILL.
+/* EUNÓYA — background music: "Welcome Home (Feel the Vibe)", an original Afrobeats x Amapiano welcome
+   song with the slogan "Feel the vibe, not the buzz" in the Eunóya team's own voice, as recorded
+   (no pitch tuning; tools/compose_welcome.py).
+   Plays ONLY on the home page and the CALM (alcohol-free) page: alcohol advertising rules say a drink
+   ad must not link the drink to social success or a good time, so the song is kept away from CHILL
+   and from the other pages. Elsewhere there is no music, no slogan and no Sound button.
    Starts on page open where the browser allows, otherwise on the first tap; the Sound button turns it off. */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
+  if (!/^\/(index\.html)?$|^\/calm(\/|$)/.test(location.pathname)) return;
   const KEY = 'aevora-sound';
   const store = {
     get() { try { return localStorage.getItem(KEY); } catch { return null; } },
@@ -20,13 +23,11 @@
   btn.innerHTML = '<span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound__label">Sound</span>';
   document.body.appendChild(btn);
 
-  // Two original Afro-soul songs, one per drink, rendered as seamless loops.
-  // The page's own drink plays first; the tracks then alternate with a soft crossfade.
+  // One song, rendered as a seamless loop. (ORDER can hold more songs; they would alternate with a crossfade.)
   const TRACKS = {
     calm: { url: '/assets/audio/eunoya-welcome-calm-v7.mp3', seconds: 103.448254, title: 'Welcome Home (Feel the Vibe)' },
-    chill: { url: '/assets/audio/eunoya-welcome-chill-v7.mp3', seconds: 106.194671, title: 'Hibiscus Night (Feel the Vibe)' },
   };
-  const ORDER = /\/chill(\/|$)/.test(location.pathname) ? ['chill', 'calm'] : ['calm', 'chill'];
+  const ORDER = ['calm'];
   const XFADE = 4, PLAYS_EACH = 1;
   const MUSIC_LEVEL = .7; // songs about 3 dB below the spoken slogan
   // "Feel the vibe, not the buzz", spoken, before the music begins (once per visit to a page)
@@ -86,8 +87,8 @@
         old.src.stop(now + XFADE + .1);
       }
       current = { src, gain: g, key };
-      switchAt = now + t.length * PLAYS_EACH - XFADE;
-      load(ORDER[(turn + 1) % ORDER.length]); // fetch the next song in the background
+      switchAt = ORDER.length > 1 ? now + t.length * PLAYS_EACH - XFADE : Infinity; // a single song just loops
+      if (ORDER.length > 1) load(ORDER[(turn + 1) % ORDER.length]); // fetch the next song in the background
     });
   }
 
