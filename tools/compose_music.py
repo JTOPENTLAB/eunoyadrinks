@@ -228,7 +228,7 @@ for bi, (sec, chord) in enumerate(bars):
             m = gv[vi % len(gv)]
             add('gtr', pluck(m, S16 * 1.4, .55, .8 if s % 4 == 0 else .6), t0 + swing(s), .5)
     # vocals
-    if bi == 0: add('lead', SPOKEN, BEAT * .5, 0, .9)                      # the slogan, spoken, opens the song
+    # (the spoken slogan is played by the site as a separate intro clip, before the music)
     if sec == 'intro' and in_sec == 2: add('lead', SUNG, t0, 0, .55); add('lead', HARM, t0 + .01, -.35, .25)
     if sec == 'outro' and in_sec == 0: add('lead', SUNG, t0, 0, .4); add('lead', HARM, t0 + .01, .35, .2)
     if sec in ('chorus', 'chorus3') and in_sec % 4 == 0:                   # chorus hook: the slogan, sung
