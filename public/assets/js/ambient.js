@@ -29,7 +29,7 @@
   };
   const ORDER = ['calm'];
   const XFADE = 4, PLAYS_EACH = 1;
-  const MUSIC_LEVEL = .7; // songs about 3 dB below the spoken slogan
+  const MUSIC_LEVEL = .5; // songs about 6 dB below the spoken slogan
   // "Feel the vibe, not the buzz", spoken, before the music begins (once per visit to a page)
   const TAG = { url: '/assets/audio/eunoya-slogan-v1.mp3', voice: 2.45 };
   let tagged = false;
