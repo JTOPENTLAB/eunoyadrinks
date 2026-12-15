@@ -38,7 +38,7 @@ const verify = (await import(`${R}/netlify/functions/verify-order.mts`)).default
 const webhook = (await import(`${R}/netlify/functions/flutterwave-webhook.mts`)).default;
 
 const customer = { name: 'Ada Test', email: 'ada@example.com', phone: '+2348012345678', address: '1 Marina', city: 'Lagos', region: 'Lagos', postcode: '', country: 'Nigeria' };
-const post = (body) => checkout(new Request('https://aevoradrinks.com/api/checkout', { method: 'POST', body: JSON.stringify(body) }), {});
+const post = (body) => checkout(new Request('https://eunoyadrinks.com/api/checkout', { method: 'POST', body: JSON.stringify(body) }), {});
 
 test('prices server-side and ignores client prices', async () => {
   const res = await post({ currency: 'GBP', items: [{ product: 'calm', colourway: 'rose-lilac', pack: 12, qty: 2, price: 1 }], customer });
@@ -47,7 +47,7 @@ test('prices server-side and ignores client prices', async () => {
   assert.equal(j.link, 'https://checkout.flutterwave.com/pay/abc');
   const sent = JSON.parse(calls.at(-1).init.body);
   assert.equal(sent.amount, 64.99); assert.equal(sent.currency, 'GBP');
-  assert.equal(sent.redirect_url, 'https://aevoradrinks.com/order/');
+  assert.equal(sent.redirect_url, 'https://eunoyadrinks.com/order/');
   assert.equal(calls.at(-1).init.headers.Authorization, 'Bearer FLWSECK_TEST-x');
 });
 
@@ -75,7 +75,7 @@ test('validates customer', async () => {
 test('verify marks paid only when Flutterwave confirms matching amount', async () => {
   const res = await post({ currency: 'NGN', items: [{ product: 'calm', colourway: 'vintage-onyx', pack: 12, qty: 1 }], customer });
   const { reference } = await res.json();
-  const v = (id) => verify(new Request(`https://aevoradrinks.com/api/verify-order?tx_ref=${reference}&transaction_id=${id}`), {});
+  const v = (id) => verify(new Request(`https://eunoyadrinks.com/api/verify-order?tx_ref=${reference}&transaction_id=${id}`), {});
   verifyReply = { status: 'success', data: { id: 77, status: 'successful', tx_ref: reference, currency: 'NGN', amount: 100 } };
   let j = await (await v(77)).json();
   assert.equal(j.order.status, 'pending', 'underpaid must not be paid');
@@ -87,7 +87,7 @@ test('verify marks paid only when Flutterwave confirms matching amount', async (
   assert.equal(j.order.status, 'paid'); assert.equal(j.order.total, 35000);
   // second verify + webhook must not record the order twice
   await v(77);
-  const wh = await webhook(new Request('https://aevoradrinks.com/api/flutterwave-webhook', { method: 'POST', headers: { 'verif-hash': 'hash123' }, body: JSON.stringify({ data: { id: 77, tx_ref: reference } }) }), {});
+  const wh = await webhook(new Request('https://eunoyadrinks.com/api/flutterwave-webhook', { method: 'POST', headers: { 'verif-hash': 'hash123' }, body: JSON.stringify({ data: { id: 77, tx_ref: reference } }) }), {});
   assert.equal(wh.status, 200);
   const after = calls.filter(c => c.url.endsWith('order-record.html'));
   assert.equal(after.length - before, 1, 'order recorded exactly once');
@@ -98,7 +98,7 @@ test('verify marks paid only when Flutterwave confirms matching amount', async (
 test('webhook rejects bad hash and marks paid when verified', async () => {
   const res = await post({ currency: 'USD', items: [{ product: 'calm', colourway: 'vintage-onyx', pack: 12, qty: 1 }], customer });
   const { reference } = await res.json();
-  const call = (hash) => webhook(new Request('https://aevoradrinks.com/api/flutterwave-webhook', { method: 'POST', headers: hash ? { 'verif-hash': hash } : {}, body: JSON.stringify({ data: { id: 88, tx_ref: reference } }) }), {});
+  const call = (hash) => webhook(new Request('https://eunoyadrinks.com/api/flutterwave-webhook', { method: 'POST', headers: hash ? { 'verif-hash': hash } : {}, body: JSON.stringify({ data: { id: 88, tx_ref: reference } }) }), {});
   assert.equal((await call('wrong')).status, 401);
   assert.equal((await call()).status, 401);
   verifyReply = { status: 'success', data: { id: 88, status: 'successful', tx_ref: reference, currency: 'USD', amount: 36 } };

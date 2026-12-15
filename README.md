@@ -1,4 +1,4 @@
-# Aevora — aevoradrinks.com
+# Eunóya — eunoyadrinks.com
 
 The marketing website for Aevora botanical drinks: **CALM** (Yuzu & Elderflower, zero alcohol) and **CHILL** (Hibiscus & Ginger Zest, 3.5% ALC/VOL).
 
@@ -14,7 +14,7 @@ Then open http://localhost:8080.
 
 ## Deploy
 
-The site is set up for Netlify (`netlify.toml` publishes only the `public/` folder, so `brand-docs/` is never put online). The *First Release* sign-up form uses Netlify Forms, so submissions appear under **Forms** in the Netlify dashboard once the site is deployed there. Point the `aevoradrinks.com` domain at the Netlify site under **Domain management**.
+The site is set up for Netlify (`netlify.toml` publishes only the `public/` folder, so `brand-docs/` is never put online). The *First Release* sign-up form uses Netlify Forms, so submissions appear under **Forms** in the Netlify dashboard once the site is deployed there. The site's domain is `eunoyadrinks.com` (primary, under **Domain management**). The old `eunoyadrinks.com` stays attached only so it can redirect, page for page, to the new domain (see `netlify.toml`).
 
 ## Brand documents
 
@@ -40,7 +40,7 @@ Set these under Project configuration → Environment variables, with the **Func
 | `FLW_SECRET_KEY` | Your Flutterwave secret key (Settings → API Keys) |
 | `FLW_WEBHOOK_HASH` | Any long random phrase; enter the same phrase in Flutterwave → Settings → Webhooks |
 
-In Flutterwave → Settings → Webhooks, set the URL to `https://aevoradrinks.com/api/flutterwave-webhook`.
+In Flutterwave → Settings → Webhooks, set the URL to `https://eunoyadrinks.com/api/flutterwave-webhook`.
 
 ### Tests
 
