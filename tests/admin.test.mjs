@@ -21,7 +21,7 @@ function memStore(name) {
     async delete(k) { data.delete(k); },
   };
 }
-globalThis.__aevoraStore = memStore;
+globalThis.__eunoyaStore = memStore;
 const env = { ADMIN_PASSWORD: 'correct horse battery' };
 globalThis.Netlify = { env: { get: (k) => env[k] } };
 const forwarded = [];

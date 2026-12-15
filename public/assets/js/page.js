@@ -9,13 +9,13 @@
 
   // Age notice (shared with the home page)
   const gate = $('.agegate');
-  if (gate && store.get('aevora-age') !== 'yes') {
+  if (gate && store.get('eunoya-age') !== 'yes') {
     gate.hidden = false;
     document.body.classList.add('is-locked');
     gate.addEventListener('click', (e) => {
       const b = e.target.closest('[data-age]');
       if (!b) return;
-      if (b.dataset.age === 'yes') { store.set('aevora-age', 'yes'); gate.hidden = true; document.body.classList.remove('is-locked'); }
+      if (b.dataset.age === 'yes') { store.set('eunoya-age', 'yes'); gate.hidden = true; document.body.classList.remove('is-locked'); }
       else { $('.agegate__under', gate).hidden = false; $('.agegate__actions', gate).hidden = true; }
     });
   }

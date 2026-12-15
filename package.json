@@ -1,8 +1,8 @@
 {
-  "name": "aevoradrinks",
+  "name": "eunoyadrinks",
   "private": true,
   "type": "module",
-  "description": "Aevoradrinks.com: static site in public/, checkout functions in netlify/functions/",
+  "description": "eunoyadrinks.com: static site in public/, checkout functions in netlify/functions/",
   "dependencies": {
     "@netlify/blobs": "^10.0.0"
   },

@@ -1,8 +1,8 @@
 import { getStore } from "@netlify/blobs"
 
-/** Open a site-wide Blobs store. Tests can inject an in-memory store via globalThis.__aevoraStore. */
+/** Open a site-wide Blobs store. Tests can inject an in-memory store via globalThis.__eunoyaStore. */
 export function store(name: string) {
-  const inject = (globalThis as any).__aevoraStore
+  const inject = (globalThis as any).__eunoyaStore
   return inject ? inject(name) : getStore({ name, consistency: "strong" })
 }
 
