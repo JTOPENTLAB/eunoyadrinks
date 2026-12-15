@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
 CONTENT = ROOT / "content" / "journal"
-SITE = "https://aevoradrinks.com"
+SITE = "https://eunoyadrinks.com"
 BRAND = "Eunóya"
 OG_DEFAULT = "/assets/img/og-eunoya.jpg"
 FONTS = ("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600"
@@ -162,7 +162,7 @@ FOOTER = """  <footer class="footer">
     <div class="footer__cols">
       <div><p class="eyebrow">Drinks</p><a href="/calm/">CALM &middot; Yuzu &amp; Elderflower</a><a href="/chill/">CHILL &middot; Hibiscus &amp; Ginger Zest</a><a href="/#preorder">Pre-order</a></div>
       <div><p class="eyebrow">Journal</p>{journal_links}</div>
-      <div><p class="eyebrow">House</p><a href="/">Home</a><a href="/journal/">All articles</a><a href="https://aevoradrinks.com">aevoradrinks.com</a></div>
+      <div><p class="eyebrow">House</p><a href="/">Home</a><a href="/journal/">All articles</a><a href="https://eunoyadrinks.com">eunoyadrinks.com</a></div>
     </div>
     <div class="footer__base">
       <p>&copy; <span class="js-year">2026</span> Eunóya Drinks Limited. All rights reserved.</p>

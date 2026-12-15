@@ -18,7 +18,7 @@ An article that breaks a rule must not be published.
 - CALM: Yuzu & Elderflower, 0.0% alcohol (alcohol-free), 330 ml can. Engraving glows pearl-seafoam after dark.
 - CHILL: Hibiscus & Ginger Zest, 3.5% ABV, naturally fermented, 330 ml can, 18+ only. Engraving glows seafoam after dark.
 - Both: tactile, vintage-engraved cans with raised lettering; six colourways each.
-- Pre-orders are open on aevoradrinks.com (no payment taken). The first release launches in Nigeria.
+- Pre-orders are open on eunoyadrinks.com (no payment taken). The first release launches in Nigeria.
 Do not invent prices, stockists, awards, launch dates, ingredient amounts, calories or sales figures.
 
 ## Never write (legal and brand safety)

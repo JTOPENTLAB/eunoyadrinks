@@ -1,9 +1,9 @@
 ---
 title: Terms of Use and Pre-order Terms
-description: The terms for using aevoradrinks.com and reserving Eunóya CALM and CHILL, including age rules for CHILL and how pre-orders work before payment.
+description: The terms for using eunoyadrinks.com and reserving Eunóya CALM and CHILL, including age rules for CHILL and how pre-orders work before payment.
 updated: 2026-11-13
 ---
-These terms apply when you use aevoradrinks.com and when you reserve Eunóya drinks. Please read them before you reserve. If you do not agree with them, please do not use the site.
+These terms apply when you use eunoyadrinks.com and when you reserve Eunóya drinks. Please read them before you reserve. If you do not agree with them, please do not use the site.
 
 ## About us
 The website is run by **[[BUSINESS NAME]]** ("Eunóya", "we", "us"), of **[[POSTAL ADDRESS]]**. You can contact us at **[[CONTACT EMAIL]]**.

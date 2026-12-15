@@ -32,7 +32,7 @@ const api = (await import(`${R}/netlify/functions/admin-api.mts`)).default;
 const preorder = (await import(`${R}/netlify/functions/preorder.mts`)).default;
 const signup = (await import(`${R}/netlify/functions/signup.mts`)).default;
 
-const ORIGIN = 'https://aevoradrinks.com';
+const ORIGIN = 'https://eunoyadrinks.com';
 const post = (fn, path, body) => fn(new Request(ORIGIN + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }), {});
 const call = (method, path, params, { cookie, body } = {}) => api(new Request(ORIGIN + path, {
   method, headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, body: body ? JSON.stringify(body) : undefined,
