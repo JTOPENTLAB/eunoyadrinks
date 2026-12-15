@@ -18,3 +18,23 @@
     X-Robots-Tag = "noindex, nofollow"
     X-Frame-Options = "DENY"
     Cache-Control = "no-cache"
+
+# The brand domain is eunoyadrinks.com. The old aevoradrinks.com (and its www) redirects to the same
+# page on the new domain with a permanent 301, so old links and Google rankings carry over.
+[[redirects]]
+  from = "https://aevoradrinks.com/*"
+  to = "https://eunoyadrinks.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.aevoradrinks.com/*"
+  to = "https://eunoyadrinks.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.eunoyadrinks.com/*"
+  to = "https://eunoyadrinks.com/:splat"
+  status = 301
+  force = true

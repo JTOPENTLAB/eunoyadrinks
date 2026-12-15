@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://aevoradrinks.com/sitemap.xml
+Sitemap: https://eunoyadrinks.com/sitemap.xml

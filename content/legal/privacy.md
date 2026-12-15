@@ -1,9 +1,9 @@
 ---
 title: Privacy Policy
-description: How Eunóya collects, uses and protects your personal information when you visit aevoradrinks.com, reserve CALM or CHILL, or join the first release.
+description: How Eunóya collects, uses and protects your personal information when you visit eunoyadrinks.com, reserve CALM or CHILL, or join the first release.
 updated: 2026-11-13
 ---
-This policy explains what personal information we collect when you use aevoradrinks.com, why we collect it, who we share it with and the choices you have. We have written it to be read, not skimmed past.
+This policy explains what personal information we collect when you use eunoyadrinks.com, why we collect it, who we share it with and the choices you have. We have written it to be read, not skimmed past.
 
 ## Who we are
 Eunóya makes botanical drinks: CALM, which is alcohol-free, and CHILL, a 3.5% ABV fermented drink. The website is run by **[[BUSINESS NAME]]** ("Eunóya", "we", "us"), of **[[POSTAL ADDRESS]]**.

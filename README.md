@@ -1,4 +1,4 @@
-# Aevora — aevoradrinks.com
+# Eunóya — eunoyadrinks.com
 
 The marketing website for Aevora botanical drinks: **CALM** (Yuzu & Elderflower, zero alcohol) and **CHILL** (Hibiscus & Ginger Zest, 3.5% ALC/VOL).
 
@@ -14,7 +14,7 @@ Then open http://localhost:8080.
 
 ## Deploy
 
-The site is set up for Netlify (`netlify.toml` publishes only the `public/` folder, so `brand-docs/` is never put online). The *First Release* sign-up form uses Netlify Forms, so submissions appear under **Forms** in the Netlify dashboard once the site is deployed there. Point the `aevoradrinks.com` domain at the Netlify site under **Domain management**.
+The site is set up for Netlify (`netlify.toml` publishes only the `public/` folder, so `brand-docs/` is never put online). The *First Release* sign-up form uses Netlify Forms, so submissions appear under **Forms** in the Netlify dashboard once the site is deployed there. The site's domain is `eunoyadrinks.com` (primary, under **Domain management**). The old `aevoradrinks.com` stays attached only so it can redirect, page for page, to the new domain (see `netlify.toml`).
 
 ## Brand documents
 
