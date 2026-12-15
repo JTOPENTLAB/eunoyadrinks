@@ -9,7 +9,7 @@
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   if (!/^\/(index\.html)?$|^\/calm(\/|$)/.test(location.pathname)) return;
-  const KEY = 'aevora-sound';
+  const KEY = 'eunoya-sound';
   const store = {
     get() { try { return localStorage.getItem(KEY); } catch { return null; } },
     set(v) { try { localStorage.setItem(KEY, v); } catch { /* ignore */ } },
@@ -185,7 +185,7 @@
 
   // Home page welcome: when the browser is holding sound back, invite one tap to enter.
   // First-time visitors tap the age check instead, so they never see this.
-  function adultConfirmed() { try { return localStorage.getItem('aevora-age') === 'yes'; } catch { return false; } }
+  function adultConfirmed() { try { return localStorage.getItem('eunoya-age') === 'yes'; } catch { return false; } }
   function welcome() {
     if (!document.querySelector('.hero__sky') || store.get() === 'off' || !adultConfirmed()) return;
     if (ctx && ctx.state === 'running') return;
@@ -219,7 +219,7 @@
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
-  window.addEventListener('aevora:shootingstar', shootingStar);
+  window.addEventListener('eunoya:shootingstar', shootingStar);
   document.addEventListener('visibilitychange', () => {
     if (!ctx || !playing) return;
     if (document.hidden) ctx.suspend(); else ctx.resume();

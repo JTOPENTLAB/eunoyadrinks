@@ -11,11 +11,11 @@ const store = {
 };
 
 /* ---------- state ---------- */
-let currency = CURRENCIES[store.get('aevora-currency')] ? store.get('aevora-currency') : DEFAULT_CURRENCY;
-let bag = Array.isArray(store.get('aevora-bag')) ? store.get('aevora-bag') : [];
+let currency = CURRENCIES[store.get('eunoya-currency')] ? store.get('eunoya-currency') : DEFAULT_CURRENCY;
+let bag = Array.isArray(store.get('eunoya-bag')) ? store.get('eunoya-bag') : [];
 bag = bag.filter((l) => PRODUCTS[l.product] && PRODUCTS[l.product].colourways[l.colourway] && PACKS[l.pack]);
 
-const save = () => { store.set('aevora-bag', bag); store.set('aevora-currency', currency); };
+const save = () => { store.set('eunoya-bag', bag); store.set('eunoya-currency', currency); };
 const lineKey = (l) => `${l.product}|${l.colourway}|${l.pack}`;
 const bagCount = () => bag.reduce((n, l) => n + l.qty, 0);
 const hasAlcohol = () => bag.some((l) => PRODUCTS[l.product].alcoholic);
@@ -231,7 +231,7 @@ $('.js-to-bag').addEventListener('click', () => showView('bag'));
 
 /* ---------- checkout ---------- */
 const form = $('.js-view-checkout');
-const savedCustomer = store.get('aevora-customer');
+const savedCustomer = store.get('eunoya-customer');
 if (savedCustomer) Object.entries(savedCustomer).forEach(([k, v]) => { if (form.elements[k] && k !== 'age') form.elements[k].value = v; });
 
 form.addEventListener('submit', async (e) => {
@@ -244,7 +244,7 @@ form.addEventListener('submit', async (e) => {
 
   const customer = {};
   ['name', 'email', 'phone', 'address', 'city', 'region', 'postcode', 'country', 'notes'].forEach((k) => { customer[k] = form.elements[k].value.trim(); });
-  store.set('aevora-customer', customer);
+  store.set('eunoya-customer', customer);
 
   btn.disabled = true;
   status.textContent = 'Taking you to secure payment…';

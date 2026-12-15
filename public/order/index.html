@@ -74,7 +74,7 @@
         if (!res.ok || !data.order) throw new Error(data.error || 'Unknown order');
         const o = data.order;
         if (o.status === 'paid') {
-          try { localStorage.removeItem('aevora-bag'); } catch {}
+          try { localStorage.removeItem('eunoya-bag'); } catch {}
           show('paid', 'Thank you', `Thank you${o.name ? ', ' + o.name : ''}.`, `Your payment is confirmed. A receipt has been sent to ${o.email}, and we will be in touch about delivery.`);
           renderSummary(o);
         } else {

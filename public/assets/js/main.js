@@ -49,7 +49,7 @@
   const finishLoading = () => {
     body.classList.add('is-loaded');
     body.classList.remove('is-loading');
-    if (store.get('aevora-age') !== 'yes') {
+    if (store.get('eunoya-age') !== 'yes') {
       setTimeout(() => {
         gate.hidden = false;
         body.classList.add('is-locked');
@@ -67,7 +67,7 @@
     const b = e.target.closest('[data-age]');
     if (!b) return;
     if (b.dataset.age === 'yes') {
-      store.set('aevora-age', 'yes');
+      store.set('eunoya-age', 'yes');
       gate.hidden = true;
       body.classList.remove('is-locked');
     } else {

@@ -91,7 +91,7 @@
     const speed = .55 + Math.random() * .5; // px per ms
     shooters.push({ x: fromLeft ? Math.random() * w * .55 : w * .45 + Math.random() * w * .55, y: Math.random() * h * .45,
       vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, life: 0, max: 900 + Math.random() * 700, len: 110 + Math.random() * 170 });
-    window.dispatchEvent(new CustomEvent('aevora:shootingstar'));
+    window.dispatchEvent(new CustomEvent('eunoya:shootingstar'));
     nextShot = now + 3800 + Math.random() * 6500;
   }
 

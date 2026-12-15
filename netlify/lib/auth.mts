@@ -11,7 +11,7 @@ function password(): string | null {
 export const adminConfigured = () => password() !== null
 
 async function hmacKey(pw: string) {
-  const raw = await crypto.subtle.digest("SHA-256", enc.encode(`aevora-admin-session:${pw}`))
+  const raw = await crypto.subtle.digest("SHA-256", enc.encode(`eunoya-admin-session:${pw}`))
   return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
 }
 
