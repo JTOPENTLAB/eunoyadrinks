@@ -15,6 +15,8 @@ EMAIL_IMG = IMG / "email"
 PERSON = {"name": "John Taiwo Ojoko", "title": "Founder / CEO"}
 EMAIL = "info@eunoyadrinks.com"
 SITE = "eunoyadrinks.com"
+PHONES = [("NG", "+234 707 080 0555"), ("UK", "+44 7522 215899")]
+tel = lambda n: "tel:" + n.replace(" ", "")
 TAGLINE = "Botanical drinks · Slowly made"
 
 # Brand colours (public/assets/css/style.css); PRINT_GOLD is a little deeper so fine type holds up on paper.
@@ -61,7 +63,7 @@ body{{width:210mm;height:297mm;position:relative;background:#fff;color:{INK}}}
 .rule.r1{{top:42mm}} .rule.r2{{top:42.9mm;border-top-width:.1mm}}
 .foot{{position:absolute;left:25mm;right:25mm;bottom:12mm;text-align:center}}
 .foot .rule{{position:static;margin-bottom:4mm}}
-.foot .lines{{font-size:6.4pt;color:{MUTED};letter-spacing:.28em}}
+.foot .lines{{font-size:6.4pt;color:{MUTED};letter-spacing:.28em}} .foot .lines+.lines{{margin-top:1.6mm}}
 .foot .lines b{{color:{PRINT_GOLD};font-weight:400;margin:0 2.2mm}}
 .foot .brands{{margin-top:3mm;display:flex;justify-content:center;align-items:center;gap:4mm}}
 .foot .brands svg{{height:3.2mm;width:auto}}
@@ -71,6 +73,7 @@ body{{width:210mm;height:297mm;position:relative;background:#fff;color:{INK}}}
 <div class="rule r1"></div><div class="rule r2"></div>
 <div class="foot"><div class="rule"></div>
 <p class="caps lines">{SITE}<b>·</b>{EMAIL}</p>
+<p class="caps lines">{"<b>·</b>".join(f"{c} {n}" for c, n in PHONES)}</p>
 <div class="brands">{svg('calm-logotype.svg','b',MUTED)}<i></i>{svg('chill-logotype.svg','b',MUTED)}</div></div>
 </body></html>"""
 
@@ -85,11 +88,12 @@ def card():
 .front .wm{{position:absolute;left:50%;top:44%;width:44mm;height:auto;transform:translate(-50%,-50%)}}
 .front .tag{{position:absolute;left:0;right:0;top:40mm;text-align:center;font-size:4.6pt;color:{GOLD_LIGHT};letter-spacing:.36em}}
 .back{{background:{IVORY};color:{INK}}}
-.back .in{{position:absolute;left:11mm;top:11.5mm;right:11mm;bottom:10mm}}
+.back .in{{position:absolute;left:11mm;top:10mm;right:11mm;bottom:10mm}}
 .back .name{{font-size:13.5pt;font-weight:500;line-height:1}}
 .back .title{{font-size:5.4pt;color:{PRINT_GOLD};margin-top:2.2mm}}
-.back .rule{{width:14mm;border-top:.2mm solid {GOLD};margin:4.2mm 0 3.8mm}}
-.back .c{{font-family:Jost,Arial,sans-serif;font-size:6.6pt;letter-spacing:.06em;line-height:1.75;color:{INK}}}
+.back .rule{{width:14mm;border-top:.2mm solid {GOLD};margin:3.2mm 0 3mm}}
+.back .c{{font-family:Jost,Arial,sans-serif;font-size:6.4pt;letter-spacing:.06em;line-height:1.65;color:{INK}}}
+.back .cc{{display:inline-block;width:4.6mm;font-size:4.6pt;letter-spacing:.2em;color:{PRINT_GOLD}}}
 .back .mark{{position:absolute;left:0;bottom:0;width:19mm;height:auto}}
 .back .qr{{position:absolute;right:0;bottom:0;width:15mm;height:15mm}}
 .back .qrl{{position:absolute;right:0;bottom:16.6mm;width:15mm;text-align:center;font-size:3.6pt;letter-spacing:.3em;color:{MUTED}}}
@@ -98,7 +102,7 @@ def card():
 <section class="page back"><div class="in">
 <p class="serif name">{PERSON['name']}</p><p class="caps title">{PERSON['title']}</p>
 <div class="rule"></div>
-<p class="c">{EMAIL}<br>{SITE}</p>
+<p class="c">{"<br>".join(f'<span class="cc">{c}</span>{n}' for c, n in PHONES)}<br>{EMAIL}<br>{SITE}</p>
 {svg('eunoya-can-wordmark.svg','mark',WINE)}
 <p class="caps qrl">Visit</p>{qr_svg('https://' + SITE + '/', INK)}
 </div></section>
@@ -124,6 +128,7 @@ def signature_html(img_url):
       <div style="font-size:17px;line-height:22px;color:{INK};">{p['name']}</div>
       <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:16px;letter-spacing:2.5px;text-transform:uppercase;color:{PRINT_GOLD};">{p['title']}</div>
       <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;padding-top:6px;">
+        {"".join(f'<span style="color:{PRINT_GOLD};font-size:10px;letter-spacing:1.5px;">{c}</span>&nbsp;<a href="{tel(n)}" style="color:{INK};text-decoration:none;">{n}</a><br>' for c, n in PHONES)}
         <a href="mailto:{EMAIL}" style="color:{INK};text-decoration:none;">{EMAIL}</a><br>
         <a href="https://{SITE}/" style="color:{WINE};text-decoration:none;">{SITE}</a>
       </div>
@@ -336,7 +341,7 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
     <table>
       <tr><td>Email</td><td>{EMAIL}</td></tr>
       <tr><td>Website</td><td>{SITE}</td></tr>
-      <tr><td>Telephone</td><td class="blank">[ add phone number ]</td></tr>
+      <tr><td>Telephone</td><td>{"<br>".join(f"{n} ({c})" for c, n in PHONES)}</td></tr>
       <tr><td>Address</td><td class="blank">[ add business address ]</td></tr>
       <tr><td>Company registration</td><td class="blank">[ add registration number ]</td></tr>
       <tr><td>NAFDAC registration</td><td class="blank">[ add when issued ]</td></tr>
@@ -348,7 +353,7 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
 <section class="pg dark back"><div class="c">
   {svg('eunoya-can-wordmark.svg','wm',GOLD_LIGHT)}<p class="caps tag">{TAGLINE}</p>
   <div class="lt2">{svg('calm-logotype.svg','x',IVORY)}<i></i>{svg('chill-logotype.svg','x',IVORY)}</div>
-  <p class="caps site">{SITE}<b>·</b>{EMAIL}</p>
+  <p class="caps site">{SITE}<b>·</b>{EMAIL}</p><p class="caps site" style="margin-top:4mm">{"<b>·</b>".join(n for c, n in PHONES)}</p>
 </div><p class="legal">{RESPONSIBLY.replace('CHILL', chill('rgba(244,236,221,.55)'))} © 2026 Eunóya Drinks Limited.</p></section>
 </body></html>"""
 
@@ -362,7 +367,7 @@ def build_docx():
     s = d.sections[0]
     s.page_width, s.page_height = Mm(210), Mm(297)
     s.left_margin = s.right_margin = Mm(25)
-    s.top_margin, s.bottom_margin = Mm(52), Mm(32)
+    s.top_margin, s.bottom_margin = Mm(52), Mm(36)
     s.header_distance, s.footer_distance = Mm(0), Mm(0)
     for part, img, top in ((s.header, "letterhead-header.png", True), (s.footer, "letterhead-footer.png", False)):
         para = part.paragraphs[0]
