@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eunóya email signature</title><style>
+body{margin:0;padding:40px 20px;background:#f3efe8;font-family:Arial,Helvetica,sans-serif;color:#241a1c}
+main{max-width:640px;margin:0 auto} h1{font:500 20px Georgia,serif;margin:0 0 6px} p{font-size:14px;line-height:1.55;color:#6d5f5a}
+.box{background:#fff;border:1px solid #e4dccd;border-radius:10px;padding:28px 24px;margin:20px 0}
+button{font:500 14px Arial,sans-serif;background:#241a1c;color:#fff;border:0;border-radius:6px;padding:11px 18px;cursor:pointer}
+#ok{margin-left:10px;color:#2f7a4b;font-size:14px} ol{font-size:14px;line-height:1.7;padding-left:20px}
+</style></head><body><main>
+<h1>Eunóya email signature</h1><p>Click <b>Copy signature</b>, then paste it into your email signature settings.</p>
+<div class="box" id="sig"><!-- Eunóya email signature: John Taiwo Ojoko -->
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Georgia,'Times New Roman',serif;color:#241a1c;">
+  <tr>
+    <td style="padding:0 18px 0 0;vertical-align:middle;">
+      <a href="https://eunoyadrinks.com/" style="text-decoration:none;"><img src="https://eunoyadrinks.com/assets/img/email/eunoya-signature-wordmark-v1.png" width="150" height="47" alt="eunóya" style="display:block;border:0;width:150px;height:47px;"></a>
+    </td>
+    <td style="padding:2px 0 2px 18px;border-left:1px solid #b8924a;vertical-align:middle;">
+      <div style="font-size:17px;line-height:22px;color:#241a1c;">John Taiwo Ojoko</div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:16px;letter-spacing:2.5px;text-transform:uppercase;color:#9a7a3c;">Founder / CEO</div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;padding-top:6px;">
+        <a href="mailto:info@eunoyadrinks.com" style="color:#241a1c;text-decoration:none;">info@eunoyadrinks.com</a><br>
+        <a href="https://eunoyadrinks.com/" style="color:#6b0f1a;text-decoration:none;">eunoyadrinks.com</a>
+      </div>
+    </td>
+  </tr>
+</table>
+</div>
+<button id="copy" type="button">Copy signature</button><span id="ok" hidden>Copied</span>
+<h1 style="margin-top:32px">IONOS Webmail</h1>
+<ol><li>Open Webmail and sign in as info@eunoyadrinks.com.</li><li>Click the gear icon (Settings), then <b>Email</b>, then <b>Signature</b>.</li>
+<li>Click into the signature box and paste (Ctrl+V, or Cmd+V on a Mac). Save.</li></ol>
+<p>In Apple Mail, Outlook or Gmail, paste it into the signature box in the same way.</p>
+</main><script>
+document.getElementById('copy').onclick=async()=>{const el=document.getElementById('sig');
+try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);}
+catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+document.getElementById('ok').hidden=false;};
+</script></body></html>

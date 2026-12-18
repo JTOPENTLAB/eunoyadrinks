@@ -2,3 +2,6 @@
 node_modules
 __pycache__/
 *.pyc
+# rendered page previews and local-only preview page (regenerate with tools/stationery_render.cjs)
+brand-docs/stationery/src/profile-p*.png
+brand-docs/stationery/src/signature-preview.html
