@@ -27,7 +27,7 @@ async function open(browser, file, w, h, scale = 1) {
     await p.pdf({ path: path.join(OUT, 'Eunoya_Letterhead_A4.pdf'), width: '210mm', height: '297mm', printBackground: true, preferCSSPageSize: true });
     await p.screenshot({ path: path.join(OUT, 'preview-letterhead.png') });
     await p.screenshot({ path: path.join(SRC, 'letterhead-header.png'), clip: { x: mm(25), y: mm(12), width: mm(160), height: mm(33) } });
-    await p.screenshot({ path: path.join(SRC, 'letterhead-footer.png'), clip: { x: mm(25), y: mm(297 - 26), width: mm(160), height: mm(15) } });
+    await p.screenshot({ path: path.join(SRC, 'letterhead-footer.png'), clip: { x: mm(25), y: mm(297 - 30), width: mm(160), height: mm(19) } });
     await p.close();
 
     // Business card: 2-page print PDF with bleed, previews cropped to the trim
