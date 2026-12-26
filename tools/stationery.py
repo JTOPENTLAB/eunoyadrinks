@@ -3,7 +3,7 @@
 Writes print-ready HTML into brand-docs/stationery/src/, which tools/stationery_render.cjs turns into
 PDFs and PNG previews with Chromium. The Word letterhead and the email-signature images are made
 from those renders. Run:  python3 tools/stationery.py && node tools/stationery_render.cjs && python3 tools/stationery.py --docx
-(--docx also writes the crop-marked print PDF of the company profile.)
+(--docx also writes the crop-marked printer's PDFs of the company profile and business card.)
 """
 import pathlib, re, sys, io
 
@@ -450,15 +450,14 @@ def with_bleed(html):
     return html.replace("</head>", BLEED_CSS, 1)
 
 
-def crop_marks():
-    # Printer's file: the 3 mm bleed pages placed on a sheet with 10 mm of white around the trim,
-    # crop marks at each corner (starting 3 mm outside the trim, 5 mm long) and a page label in the slug.
-    import fitz
-    src = OUT / "Eunoya_Company_Profile_A4_3mm_bleed.pdf"
+def crop_marks(src, dst, tw, th, label, names=None):
+    # Printer's file: each 3 mm bleed page placed on a sheet with 10 mm of white around the trim,
+    # crop marks at each corner (starting 3 mm outside the trim, 5 mm long) and a label in the slug.
+    import pymupdf as fitz
     if not src.exists():
         return
     mm = 72 / 25.4
-    TW, TH, BL, M = 210 * mm, 297 * mm, 3 * mm, 10 * mm
+    TW, TH, BL, M = tw * mm, th * mm, 3 * mm, 10 * mm
     W, H = TW + 2 * M, TH + 2 * M
     doc, out = fitz.open(src), fitz.open()
     for i in range(len(doc)):
@@ -471,9 +470,17 @@ def crop_marks():
         for y in (y0, y1):
             for x, d in ((x0, -1), (x1, 1)):
                 pg.draw_line((x + d * BL, y), (x + d * (BL + 5 * mm), y), color=(0, 0, 0), width=0.25)
-        pg.insert_text((M + 12 * mm, H - 3.2 * mm), f"Eunoya Company Profile  |  page {i + 1} of {len(doc)}  |  A4 210 x 297 mm  |  3 mm bleed",
-                       fontsize=5.5, fontname="helv", color=(0.35, 0.35, 0.35))
-    out.save(OUT / "Eunoya_Company_Profile_A4_print_crop_marks.pdf", garbage=3, deflate=True)
+        part = names[i] if names else f"page {i + 1} of {len(doc)}"
+        pg.insert_text((M + 3 * mm, H - 3.2 * mm), f"{label}  |  {part}  |  {tw} x {th} mm  |  3 mm bleed",
+                       fontsize=5, fontname="helv", color=(0.35, 0.35, 0.35))
+    out.save(dst, garbage=3, deflate=True)
+
+
+def all_crop_marks():
+    crop_marks(OUT / "Eunoya_Company_Profile_A4_3mm_bleed.pdf", OUT / "Eunoya_Company_Profile_A4_print_crop_marks.pdf",
+               210, 297, "Eunoya Company Profile")
+    crop_marks(OUT / "Eunoya_Business_Card_85x55_3mm_bleed.pdf", OUT / "Eunoya_Business_Card_85x55_print_crop_marks.pdf",
+               85, 55, "Eunoya business card", ["front", "back"])
 
 
 def build_docx():
@@ -509,7 +516,7 @@ if __name__ == "__main__":
     EMAIL_IMG.mkdir(parents=True, exist_ok=True)
     if "--docx" in sys.argv:
         build_docx()
-        crop_marks()
+        all_crop_marks()
         sys.exit()
     img_url = f"https://{SITE}/assets/img/email/eunoya-signature-wordmark-v1.png"
     sig = signature_html(img_url)
