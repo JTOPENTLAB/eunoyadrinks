@@ -780,3 +780,5 @@ body, body.subpage { background: var(--ivory); }
 .page[data-mode="night"] .page-intro, .page[data-mode="night"] .page-small { color: rgba(244, 236, 221, .7); }
 @media (max-width: 900px) { .ingredients { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .ingredients { grid-template-columns: 1fr; } }
+.ingredient .ingredient__brings { margin-top: 10px; }
+.ingredient .ingredient__label { display: block; font-weight: 400; font-family: var(--sans); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }

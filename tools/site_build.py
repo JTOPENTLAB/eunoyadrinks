@@ -208,12 +208,12 @@ PRODUCTS = {
         "img": lambda k, m: f"/assets/img/cans-g/calm-{k}-{m}.webp", "h": 1153, "hero": "midnight-navy",
         "note": "",
         "ingredients": [
-            ("Yuzu", "8%", "A fragrant citrus from East Asia, somewhere between lemon, mandarin and grapefruit.", "Bright, floral citrus"),
-            ("Elderflower", "1%", "The creamy blossom of the elder tree, picked in early summer.", "Honeyed and softly floral"),
-            ("Rose petal", "50 mg", "Petals cherished in Persian, Turkish and Indian kitchens, from rosewater to sherbet.", "A soft floral base"),
-            ("Damiana leaf", "150 mg", "The leaf of a small shrub native to Mexico and Central America, long brewed there as a tea.", "Herbal and gently earthy"),
-            ("Ashwagandha root", "200 mg", "A root that grows across India, the Middle East and parts of Africa.", "Earthy, with a light bitterness"),
-            ("Mint", "", "Fresh mint leaves for the finish.", "A cool, clean lift"),
+            ("Yuzu", "8%", "A fragrant citrus from East Asia, somewhere between lemon, mandarin and grapefruit.", "Bright, floral citrus", "Gives CALM its bright, fragrant opening and fresh citrus aroma."),
+            ("Elderflower", "1%", "The creamy blossom of the elder tree, picked in early summer.", "Honeyed and softly floral", "Adds a honeyed, floral middle that softens the citrus."),
+            ("Rose petal", "50 mg", "Petals cherished in Persian, Turkish and Indian kitchens, from rosewater to sherbet.", "A soft floral base", "Rounds off the citrus with a soft floral base and a delicate scent."),
+            ("Damiana leaf", "150 mg", "The leaf of a small shrub native to Mexico and Central America, long brewed there as a tea.", "Herbal and gently earthy", "Adds a gentle herbal, earthy edge to the finish."),
+            ("Ashwagandha root", "200 mg", "A root that grows across India, the Middle East and parts of Africa.", "Earthy, with a light bitterness", "Brings an earthy depth that balances the sweetness."),
+            ("Mint", "", "Fresh mint leaves for the finish.", "A cool, clean lift", "Gives the finish its cool, clean lift."),
         ],
         "related": "what-is-yuzu-sparkling-yuzu-drink",
     },
@@ -231,12 +231,12 @@ PRODUCTS = {
         "img": lambda k, m: f"/assets/img/cans-g/chill-{k}-{m}.webp", "h": 1127, "hero": "raspberry-magenta",
         "note": "Please enjoy CHILL responsibly. For adults of legal drinking age only. Not suitable during pregnancy or before driving.",
         "ingredients": [
-            ("Hibiscus", "12%", "The deep red calyces of the roselle plant, the heart of Nigerian zobo.", "Tart, ruby and juicy"),
-            ("Ginger zest", "3%", "Fresh ginger, grown and loved across Nigeria.", "Warming and peppery"),
-            ("Maca root", "300 mg", "A root grown high in the Andes of Peru.", "Nutty, malty, a hint of caramel"),
-            ("Damiana leaf", "150 mg", "The leaf of a small shrub native to Mexico and Central America, long brewed there as a tea.", "Herbal and gently earthy"),
-            ("Siberian ginseng", "100 mg", "The root of Eleutherococcus, a shrub from north-east Asia.", "Woody and earthy"),
-            ("Saffron", "5 mg", "Threads from the crocus flower, picked by hand: the world's most precious spice.", "Honeyed, golden, faintly floral"),
+            ("Hibiscus", "12%", "The deep red calyces of the roselle plant, the heart of Nigerian zobo.", "Tart, ruby and juicy", "Gives CHILL its ruby colour and tart first sip."),
+            ("Ginger zest", "3%", "Fresh ginger, grown and loved across Nigeria.", "Warming and peppery", "Brings warmth and a peppery kick to the middle."),
+            ("Maca root", "300 mg", "A root grown high in the Andes of Peru.", "Nutty, malty, a hint of caramel", "Adds a nutty, malty depth to the base."),
+            ("Damiana leaf", "150 mg", "The leaf of a small shrub native to Mexico and Central America, long brewed there as a tea.", "Herbal and gently earthy", "Adds a herbal, earthy edge beneath the fruit."),
+            ("Siberian ginseng", "100 mg", "The root of Eleutherococcus, a shrub from north-east Asia.", "Woody and earthy", "Brings a woody note that deepens the base."),
+            ("Saffron", "5 mg", "Threads from the crocus flower, picked by hand: the world's most precious spice.", "Honeyed, golden, faintly floral", "Adds a golden, honeyed aroma and a touch of luxury."),
         ],
         "related": "hibiscus-in-chill",
     },
@@ -270,8 +270,9 @@ def product_page(key, articles):
     ingredients = ""
     if p.get("ingredients"):
         cards = "".join(
-            f'<li class="ingredient"><h3>{esc(n)}{f" <span>{esc(q)}</span>" if q else ""}</h3><p>{esc(o)}</p><p class="ingredient__taste">{esc(t)}</p></li>'
-            for n, q, o, t in p["ingredients"])
+            f'<li class="ingredient"><h3>{esc(n)}{f" <span>{esc(q)}</span>" if q else ""}</h3><p>{esc(o)}</p>'
+            f'<p class="ingredient__brings"><b class="ingredient__label">What it brings</b>{esc(b)}</p><p class="ingredient__taste">{esc(t)}</p></li>'
+            for n, q, o, t, b in p["ingredients"])
         ingredients = f"""<section class="page-section" id="ingredients">
       <h2>What&rsquo;s in the can</h2>
       <p class="page-intro">Every {p['name']} starts with sparkling water and a little sugar. These are the botanicals that give it its character. Amounts are per 330 ml can.</p>
