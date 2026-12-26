@@ -25,6 +25,36 @@
   to = "/journal/"
   status = 301
 
+[[redirects]]
+  from = "/journal/how-to-make-zobo-drink/*"
+  to = "/journal/how-to-serve-chill/"
+  status = 301
+
+[[redirects]]
+  from = "/journal/how-to-make-chapman-drink/*"
+  to = "/journal/how-to-serve-calm/"
+  status = 301
+
+[[redirects]]
+  from = "/journal/traditional-drinks-in-nigeria/*"
+  to = "/journal/calm-and-chill-food-pairings/"
+  status = 301
+
+[[redirects]]
+  from = "/journal/non-alcoholic-drinks-for-party/*"
+  to = "/journal/alcohol-free-drink-for-weddings/"
+  status = 301
+
+[[redirects]]
+  from = "/journal/detty-december-drinks/*"
+  to = "/journal/detty-december-calm-and-chill/"
+  status = 301
+
+[[redirects]]
+  from = "/journal/nigerian-hibiscus-drink-zobo/*"
+  to = "/journal/hibiscus-in-chill/"
+  status = 301
+
 # The site lives at eunoyadrinks.com; www redirects to it.
 [[redirects]]
   from = "https://www.eunoyadrinks.com/*"

@@ -238,7 +238,7 @@ PRODUCTS = {
             ("Siberian ginseng", "100 mg", "The root of Eleutherococcus, a shrub from north-east Asia.", "Woody and earthy"),
             ("Saffron", "5 mg", "Threads from the crocus flower, picked by hand: the world's most precious spice.", "Honeyed, golden, faintly floral"),
         ],
-        "related": "nigerian-hibiscus-drink-zobo",
+        "related": "hibiscus-in-chill",
     },
 }
 

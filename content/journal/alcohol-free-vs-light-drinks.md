@@ -37,4 +37,4 @@ Many people keep both in the fridge and decide on the night.
 Both drinks are best properly cold. Pour into a chilled glass with plenty of ice, add a twist of citrus peel to CALM or a thin slice of ginger to CHILL, and give the can a turn in your hand first: the engraving and raised lettering are made to be felt. After dark, the engraving on both cans glows a soft seafoam.
 
 ## Try them first
-Pre-orders are open, and no payment is taken until your order is ready to ship. [Reserve CALM or CHILL](/#preorder), or read the story of [zobo, Nigeria's hibiscus drink](/journal/nigerian-hibiscus-drink-zobo/).
+Pre-orders are open, and no payment is taken until your order is ready to ship. [Reserve CALM or CHILL](/#preorder), or read the story of [hibiscus in CHILL](/journal/hibiscus-in-chill/).
