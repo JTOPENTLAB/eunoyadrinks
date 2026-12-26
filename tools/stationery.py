@@ -15,6 +15,7 @@ EMAIL_IMG = IMG / "email"
 PERSON = {"name": "John Taiwo Ojoko", "title": "Founder / CEO"}
 EMAIL = "info@eunoyadrinks.com"
 SITE = "eunoyadrinks.com"
+ADDRESS = "17 Callender Road, Erith, DA8 3DD, United Kingdom"
 PHONES = [("NG", "+234 707 080 0555"), ("UK", "+44 7522 215899")]
 tel = lambda n: "tel:" + n.replace(" ", "")
 TAGLINE = "Botanical drinks · Slowly made"
@@ -74,6 +75,7 @@ body{{width:210mm;height:297mm;position:relative;background:#fff;color:{INK}}}
 <div class="foot"><div class="rule"></div>
 <p class="caps lines">{SITE}<b>·</b>{EMAIL}</p>
 <p class="caps lines">{"<b>·</b>".join(f"{c} {n}" for c, n in PHONES)}</p>
+<p class="caps lines">{ADDRESS}</p>
 <div class="brands">{svg('calm-logotype.svg','b',MUTED)}<i></i>{svg('chill-logotype.svg','b',MUTED)}</div></div>
 </body></html>"""
 
@@ -342,7 +344,7 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
       <tr><td>Email</td><td>{EMAIL}</td></tr>
       <tr><td>Website</td><td>{SITE}</td></tr>
       <tr><td>Telephone</td><td>{"<br>".join(f"{n} ({c})" for c, n in PHONES)}</td></tr>
-      <tr><td>Address</td><td class="blank">[ add business address ]</td></tr>
+      <tr><td>Address</td><td>{ADDRESS}</td></tr>
       <tr><td>Company registration</td><td class="blank">[ add registration number ]</td></tr>
       <tr><td>NAFDAC registration</td><td class="blank">[ add when issued ]</td></tr>
     </table>
@@ -367,7 +369,7 @@ def build_docx():
     s = d.sections[0]
     s.page_width, s.page_height = Mm(210), Mm(297)
     s.left_margin = s.right_margin = Mm(25)
-    s.top_margin, s.bottom_margin = Mm(52), Mm(36)
+    s.top_margin, s.bottom_margin = Mm(52), Mm(42)
     s.header_distance, s.footer_distance = Mm(0), Mm(0)
     for part, img, top in ((s.header, "letterhead-header.png", True), (s.footer, "letterhead-footer.png", False)):
         para = part.paragraphs[0]
