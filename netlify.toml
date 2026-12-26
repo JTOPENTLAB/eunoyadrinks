@@ -19,6 +19,12 @@
     X-Frame-Options = "DENY"
     Cache-Control = "no-cache"
 
+# Journal articles retired when the Journal narrowed to CALM and CHILL only.
+[[redirects]]
+  from = "/journal/how-to-make-tiger-nut-drink/*"
+  to = "/journal/"
+  status = 301
+
 # The site lives at eunoyadrinks.com; www redirects to it.
 [[redirects]]
   from = "https://www.eunoyadrinks.com/*"
