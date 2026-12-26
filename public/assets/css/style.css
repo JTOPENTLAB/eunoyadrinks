@@ -916,3 +916,16 @@ body, body.subpage { background: var(--ivory); }
 :is(.nav__links, .mobile-menu, .crumbs, .btn, .link-arrow, .eyebrow, .specs, cite) .nm .wm { height: 1.15em; vertical-align: -.2em; }
 /* buttons are flex boxes, which drop the space before the name */
 :is(.btn, .link-arrow) .nm { margin-left: .55em; }
+
+/* Product pages: ingredients */
+.page-intro { color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+.ingredients { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.ingredient { border: 1px solid rgba(184, 146, 74, .3); padding: 22px 22px 20px; }
+.ingredient h3 { font-size: 24px; font-weight: 500; margin: 0 0 8px; }
+.ingredient h3 span { font-family: var(--sans); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-left: 6px; vertical-align: 3px; }
+.ingredient p { margin: 0; font-size: 16px; }
+.ingredient .ingredient__taste { margin-top: 10px; font-style: italic; color: var(--gold); }
+.page-small { font-size: 14px; color: var(--muted); max-width: 80ch; margin-top: 26px; }
+.page[data-mode="night"] .page-intro, .page[data-mode="night"] .page-small { color: rgba(244, 236, 221, .7); }
+@media (max-width: 900px) { .ingredients { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .ingredients { grid-template-columns: 1fr; } }

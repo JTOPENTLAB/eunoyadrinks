@@ -17,6 +17,8 @@ An article that breaks a rule must not be published.
 ## Facts you may use about the drinks
 - CALM: Yuzu & Elderflower, 0.0% alcohol (alcohol-free), 330 ml can. Engraving glows pearl-seafoam after dark.
 - CHILL: Hibiscus & Ginger Zest, 3.5% ABV, naturally fermented, 330 ml can, 18+ only. Engraving glows seafoam after dark.
+- CALM ingredients: yuzu (8%), elderflower (1%), rose petal, damiana leaf, ashwagandha root, mint. 5.5 g sugar per can. Vegan, no caffeine.
+- CHILL ingredients: hibiscus (12%), ginger zest (3%), maca root, damiana leaf, Siberian ginseng, saffron. 6.5 g sugar per can. Vegan. About 1.2 UK units per can.
 - Both: tactile, vintage-engraved cans with raised lettering; six colourways each.
 - Pre-orders are open on eunoyadrinks.com (no payment taken). The first release launches in Nigeria.
 Do not invent prices, stockists, awards, launch dates, ingredient amounts, calories or sales figures.
@@ -26,8 +28,10 @@ Do not invent prices, stockists, awards, launch dates, ingredient amounts, calor
   stress, sleep, anxiety, hormones, fertility, immunity, weight loss, detox, energy, mood or "benefits".
   If a topic is about benefits, write about taste, history and culture instead and say plainly that
   Eunóya makes no health claims.
-- Do not name or describe the functional botanicals (damiana, ashwagandha, maca, ginseng, saffron)
-  until the brand confirms approved wording.
+- The botanicals (CALM: rose petal, damiana leaf, ashwagandha root; CHILL: maca root, damiana leaf,
+  Siberian ginseng, saffron) may be named only as ingredients, described by taste, aroma and origin,
+  as on the /calm/ and /chill/ pages. Never say or imply what they do to the body or mind
+  (relaxing, calming, uplifting, energising, mood, stress, hormones, desire, stamina, confidence).
 - No sexual, romantic-performance, aphrodisiac or "confidence" claims, especially for CHILL.
 - CHILL is alcoholic: never suggest it for under-18s, pregnancy, driving, sport or work; never link it
   to social success, sexual success or "no hangover". Include "Please enjoy CHILL responsibly. 18+ only."
