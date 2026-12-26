@@ -3,7 +3,7 @@
 Writes print-ready HTML into brand-docs/stationery/src/, which tools/stationery_render.cjs turns into
 PDFs and PNG previews with Chromium. The Word letterhead and the email-signature images are made
 from those renders. Run:  python3 tools/stationery.py && node tools/stationery_render.cjs && python3 tools/stationery.py --docx
-(--docx also writes the crop-marked printer's PDFs of the company profile and business card.)
+(--docx also writes the crop-marked printer's PDFs of the company profile, business card and letterhead.)
 """
 import pathlib, re, sys, io
 
@@ -450,7 +450,7 @@ def with_bleed(html):
     return html.replace("</head>", BLEED_CSS, 1)
 
 
-def crop_marks(src, dst, tw, th, label, names=None):
+def crop_marks(src, dst, tw, th, label, names=None, bleed=True):
     # Printer's file: each 3 mm bleed page placed on a sheet with 10 mm of white around the trim,
     # crop marks at each corner (starting 3 mm outside the trim, 5 mm long) and a label in the slug.
     import pymupdf as fitz
@@ -462,7 +462,8 @@ def crop_marks(src, dst, tw, th, label, names=None):
     doc, out = fitz.open(src), fitz.open()
     for i in range(len(doc)):
         pg = out.new_page(width=W, height=H)
-        pg.show_pdf_page(fitz.Rect(M - BL, M - BL, M + TW + BL, M + TH + BL), doc, i)
+        b = BL if bleed else 0  # a trim-size source (no bleed) sits exactly on the trim
+        pg.show_pdf_page(fitz.Rect(M - b, M - b, M + TW + b, M + TH + b), doc, i)
         x0, y0, x1, y1 = M, M, M + TW, M + TH
         for x in (x0, x1):
             for y, d in ((y0, -1), (y1, 1)):
@@ -471,7 +472,7 @@ def crop_marks(src, dst, tw, th, label, names=None):
             for x, d in ((x0, -1), (x1, 1)):
                 pg.draw_line((x + d * BL, y), (x + d * (BL + 5 * mm), y), color=(0, 0, 0), width=0.25)
         part = names[i] if names else f"page {i + 1} of {len(doc)}"
-        pg.insert_text((M + 3 * mm, H - 3.2 * mm), f"{label}  |  {part}  |  {tw} x {th} mm  |  3 mm bleed",
+        pg.insert_text((M + 3 * mm, H - 3.2 * mm), f"{label}  |  {part}  |  {tw} x {th} mm  |  {'3 mm bleed' if bleed else 'no bleed: nothing prints to the edge'}",
                        fontsize=5, fontname="helv", color=(0.35, 0.35, 0.35))
     out.save(dst, garbage=3, deflate=True)
 
@@ -481,6 +482,8 @@ def all_crop_marks():
                210, 297, "Eunoya Company Profile")
     crop_marks(OUT / "Eunoya_Business_Card_85x55_3mm_bleed.pdf", OUT / "Eunoya_Business_Card_85x55_print_crop_marks.pdf",
                85, 55, "Eunoya business card", ["front", "back"])
+    crop_marks(OUT / "Eunoya_Letterhead_A4.pdf", OUT / "Eunoya_Letterhead_A4_print_crop_marks.pdf",
+               210, 297, "Eunoya letterhead", ["page 1 of 1"], bleed=False)
 
 
 def build_docx():
