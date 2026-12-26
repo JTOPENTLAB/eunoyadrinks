@@ -6,11 +6,16 @@ An article that breaks a rule must not be published.
 ## Voice
 - Warm, unhurried, confident. Short sentences. British English spelling (colour, flavour).
 - Write for curious adults in Nigeria who want something better to drink. Nigeria is the launch market:
-  choose topics Nigerians search for (owambe and wedding drinks, Detty December, Lagos and Abuja evenings,
-  Ramadan and Christmas gatherings, local drinks and ingredients) and use Nigerian settings and examples.
-  Keep British spelling, but don't write for a UK audience or use UK-only references.
-- Lead with taste, ritual, craft and culture. Mention CALM or CHILL only where it fits naturally,
-  at most two or three times, and link to /calm/ or /chill/ once.
+  use Nigerian settings and examples (Lagos and Abuja evenings, owambe, weddings, Christmas, Detty December,
+  Ramadan iftar for CALM only). Keep British spelling, but don't write for a UK audience.
+- Every article is about CALM or CHILL (or both) and nothing else. Good subjects: one drink's flavour and
+  how to serve it; one of their ingredients (yuzu, elderflower, rose, mint, hibiscus, ginger, maca, saffron,
+  damiana, Siberian ginseng, ashwagandha) by taste, aroma, origin and history; when and how to pour CALM or
+  CHILL at an occasion; food pairings; the engraved, glowing cans and the craft behind them; CALM vs CHILL.
+- Do not write about other drinks or brands: no recipes or guides for zobo, chapman, kunu, palm wine,
+  cocktails, mocktails or other people's products. A passing mention of where a flavour comes from
+  (e.g. CHILL is inspired by zobo) is fine; an article about that other drink is not.
+- Mention CALM or CHILL by name throughout, and link to /calm/ or /chill/ at least once.
 - 600 to 1,000 words. One H1 (the title, added by the template), then H2 sections.
 - End with a short closing paragraph, not a hard sell.
 
