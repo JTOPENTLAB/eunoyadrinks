@@ -430,6 +430,25 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
 </body></html>"""
 
 
+BLEED_CSS = """<style>
+@page{size:216mm 303mm;margin:0}
+.pg{width:216mm;height:303mm}
+.trim{position:absolute;left:3mm;top:3mm;width:210mm;height:297mm}
+.cover .photo,.cover .shade,.strip{left:-3mm;right:-3mm}
+.feat figure{top:-3mm;bottom:-3mm;width:95mm}
+.feat--left figure{left:-3mm} .feat--right figure{right:-3mm}
+</style></head>"""
+
+
+def with_bleed(html):
+    # Print version: every page grows 3 mm on each side. Page backgrounds fill the bleed; artwork that
+    # touches a trimmed edge (cover photos, can strips, feature photos) is pushed 3 mm past it.
+    # All other content keeps its exact A4 position inside .trim.
+    html = re.sub(r'(<section class="pg[^"]*">)', r'\1<div class="trim">', html)
+    html = html.replace("</section>", "</div></section>")
+    return html.replace("</head>", BLEED_CSS, 1)
+
+
 def build_docx():
     # Word template: the rendered header and footer art in the page header/footer, Georgia body text.
     from docx import Document
@@ -466,7 +485,7 @@ if __name__ == "__main__":
         sys.exit()
     img_url = f"https://{SITE}/assets/img/email/eunoya-signature-wordmark-v1.png"
     sig = signature_html(img_url)
-    files = {"letterhead.html": letterhead(), "card.html": card(), "signature-mark.html": signature_mark(), "profile.html": profile()}
+    files = {"letterhead.html": letterhead(), "card.html": card(), "signature-mark.html": signature_mark(), "profile.html": profile(), "profile-bleed.html": with_bleed(profile())}
     for n, t in files.items():
         (SRC / n).write_text(t)
     (OUT / "Eunoya_Email_Signature.html").write_text(signature_page(sig))
