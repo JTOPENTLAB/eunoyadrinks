@@ -3,6 +3,7 @@
 Writes print-ready HTML into brand-docs/stationery/src/, which tools/stationery_render.cjs turns into
 PDFs and PNG previews with Chromium. The Word letterhead and the email-signature images are made
 from those renders. Run:  python3 tools/stationery.py && node tools/stationery_render.cjs && python3 tools/stationery.py --docx
+(--docx also writes the crop-marked print PDF of the company profile.)
 """
 import pathlib, re, sys, io
 
@@ -449,6 +450,32 @@ def with_bleed(html):
     return html.replace("</head>", BLEED_CSS, 1)
 
 
+def crop_marks():
+    # Printer's file: the 3 mm bleed pages placed on a sheet with 10 mm of white around the trim,
+    # crop marks at each corner (starting 3 mm outside the trim, 5 mm long) and a page label in the slug.
+    import fitz
+    src = OUT / "Eunoya_Company_Profile_A4_3mm_bleed.pdf"
+    if not src.exists():
+        return
+    mm = 72 / 25.4
+    TW, TH, BL, M = 210 * mm, 297 * mm, 3 * mm, 10 * mm
+    W, H = TW + 2 * M, TH + 2 * M
+    doc, out = fitz.open(src), fitz.open()
+    for i in range(len(doc)):
+        pg = out.new_page(width=W, height=H)
+        pg.show_pdf_page(fitz.Rect(M - BL, M - BL, M + TW + BL, M + TH + BL), doc, i)
+        x0, y0, x1, y1 = M, M, M + TW, M + TH
+        for x in (x0, x1):
+            for y, d in ((y0, -1), (y1, 1)):
+                pg.draw_line((x, y + d * BL), (x, y + d * (BL + 5 * mm)), color=(0, 0, 0), width=0.25)
+        for y in (y0, y1):
+            for x, d in ((x0, -1), (x1, 1)):
+                pg.draw_line((x + d * BL, y), (x + d * (BL + 5 * mm), y), color=(0, 0, 0), width=0.25)
+        pg.insert_text((M + 12 * mm, H - 3.2 * mm), f"Eunoya Company Profile  |  page {i + 1} of {len(doc)}  |  A4 210 x 297 mm  |  3 mm bleed",
+                       fontsize=5.5, fontname="helv", color=(0.35, 0.35, 0.35))
+    out.save(OUT / "Eunoya_Company_Profile_A4_print_crop_marks.pdf", garbage=3, deflate=True)
+
+
 def build_docx():
     # Word template: the rendered header and footer art in the page header/footer, Georgia body text.
     from docx import Document
@@ -482,6 +509,7 @@ if __name__ == "__main__":
     EMAIL_IMG.mkdir(parents=True, exist_ok=True)
     if "--docx" in sys.argv:
         build_docx()
+        crop_marks()
         sys.exit()
     img_url = f"https://{SITE}/assets/img/email/eunoya-signature-wordmark-v1.png"
     sig = signature_html(img_url)
