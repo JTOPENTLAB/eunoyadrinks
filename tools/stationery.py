@@ -20,6 +20,7 @@ ADDRESS = "17 Callender Road, Erith, DA8 3DD, United Kingdom"
 # Registered office in Nigeria, split in two for the letterhead footer.
 REG_ADDRESS = ("Plot 1185, Cadastral Zone B06 N, Park Way, Mabushi District,",
                "Along Federal Ministry of Works, Mabushi, Abuja, F.C.T., Nigeria")
+RC_NUMBER = "RC 10068412"  # Corporate Affairs Commission, Nigeria
 PHONES = [("NG", "+234 707 080 0555"), ("UK", "+44 7522 215899")]
 tel = lambda n: "tel:" + n.replace(" ", "")
 TAGLINE = "Botanical drinks · Slowly made"
@@ -80,7 +81,7 @@ body{{width:210mm;height:297mm;position:relative;background:#fff;color:{INK}}}
 <p class="caps lines">{SITE}<b>·</b>{EMAIL}</p>
 <p class="caps lines">{"<b>·</b>".join(f"{c} {n}" for c, n in PHONES)}</p>
 <p class="caps lines addr">Registered office<b>·</b>{REG_ADDRESS[0]}</p>
-<p class="caps lines addr tight">{REG_ADDRESS[1]}</p>
+<p class="caps lines addr tight">{REG_ADDRESS[1]}<b>·</b>{RC_NUMBER}</p>
 <p class="caps lines addr">UK office<b>·</b>{ADDRESS}</p>
 <div class="brands">{svg('calm-logotype.svg','b',MUTED)}<i></i>{svg('chill-logotype.svg','b',MUTED)}</div></div>
 </body></html>"""
@@ -426,7 +427,7 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
       <tr><td>Telephone</td><td>{"<br>".join(f"{n} ({c})" for c, n in PHONES)}</td></tr>
       <tr><td>Registered office</td><td>{' '.join(REG_ADDRESS)}</td></tr>
       <tr><td>UK office</td><td>{ADDRESS}</td></tr>
-      <tr><td>Company registration</td><td class="blank">[ add registration number ]</td></tr>
+      <tr><td>Company registration</td><td>{RC_NUMBER} (Corporate Affairs Commission, Nigeria)</td></tr>
       <tr><td>NAFDAC registration</td><td class="blank">[ add when issued ]</td></tr>
     </table>
   </div>
