@@ -96,13 +96,15 @@ def card():
 .front .wm{{position:absolute;left:50%;top:44%;width:44mm;height:auto;transform:translate(-50%,-50%)}}
 .front .tag{{position:absolute;left:0;right:0;top:40mm;text-align:center;font-size:4.6pt;color:{GOLD_LIGHT};letter-spacing:.36em}}
 .back{{background:{IVORY};color:{INK}}}
-.back .in{{position:absolute;left:11mm;top:10mm;right:11mm;bottom:10mm}}
+.back .in{{position:absolute;left:10mm;top:9mm;right:10mm;bottom:9mm}}
 .back .name{{font-size:13.5pt;font-weight:500;line-height:1}}
 .back .title{{font-size:5.4pt;color:{PRINT_GOLD};margin-top:2.2mm}}
-.back .rule{{width:14mm;border-top:.2mm solid {GOLD};margin:3.2mm 0 3mm}}
-.back .c{{font-family:Jost,Arial,sans-serif;font-size:6.4pt;letter-spacing:.06em;line-height:1.65;color:{INK}}}
+.back .rule{{width:14mm;border-top:.2mm solid {GOLD};margin:2.6mm 0 2.4mm}}
+.back .c{{font-family:Jost,Arial,sans-serif;font-size:6.2pt;letter-spacing:.06em;line-height:1.6;color:{INK}}}
 .back .cc{{display:inline-block;width:4.6mm;font-size:4.6pt;letter-spacing:.2em;color:{PRINT_GOLD}}}
-.back .mark{{position:absolute;left:0;bottom:0;width:19mm;height:auto}}
+.back .mark{{position:absolute;right:0;top:.6mm;width:16mm;height:auto}}
+.back .ad{{position:absolute;left:0;bottom:0;right:19mm;font-family:Jost,Arial,sans-serif;font-size:5pt;line-height:1.45;letter-spacing:.02em;color:{MUTED}}}
+.back .ad span{{display:block;font-size:3.8pt;letter-spacing:.28em;text-transform:uppercase;color:{PRINT_GOLD};margin-bottom:.5mm}}
 .back .qr{{position:absolute;right:0;bottom:0;width:15mm;height:15mm}}
 .back .qrl{{position:absolute;right:0;bottom:16.6mm;width:15mm;text-align:center;font-size:3.6pt;letter-spacing:.3em;color:{MUTED}}}
 </style></head><body>
@@ -112,6 +114,7 @@ def card():
 <div class="rule"></div>
 <p class="c">{"<br>".join(f'<span class="cc">{c}</span>{n}' for c, n in PHONES)}<br>{EMAIL}<br>{SITE}</p>
 {svg('eunoya-can-wordmark.svg','mark',WINE)}
+<p class="ad"><span>Registered office</span>{' '.join(REG_ADDRESS)}</p>
 <p class="caps qrl">Visit</p>{qr_svg('https://' + SITE + '/', INK)}
 </div></section>
 </body></html>"""
