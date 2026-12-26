@@ -184,7 +184,8 @@ def profile():
     resp = RESPONSIBLY.replace("CHILL", chill(MUTED))
     sys.path.insert(0, str(ROOT / "tools")); import site_build
     ingr_list = lambda k: "".join(
-        f'<li><b>{n}</b>{f"<span>{q}</span>" if q else ""}<p>{o}</p><i>{t}</i></li>' for n, q, o, t in site_build.PRODUCTS[k]["ingredients"])
+        f'<li><div class="hd"><b>{n}</b>{f"<span>{q}</span>" if q else ""}<i>{t}</i></div><p>{o}</p><p class="br"><em>What it brings</em>{br}</p></li>'
+        for n, q, o, t, br in site_build.PRODUCTS[k]["ingredients"])
     def feature(k, n, photo, dark):
         P = site_build.PRODUCTS[k]
         name = calm(IVORY if dark else INK) if k == "calm" else chill(IVORY if dark else INK)
@@ -248,12 +249,12 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
 .prod.d dt{{color:{GOLD_LIGHT}}}
 .resp{{font-family:Jost,Arial;font-size:7pt;letter-spacing:.06em;color:{MUTED};margin-top:6mm;text-align:center}}
 /* ingredients */
-.ingr{{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:8mm}}
+.ingr{{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:5mm}}
 .ingr h3{{font-weight:400;font-size:20pt}} .ingr .meta span{{white-space:nowrap}} .ingr .meta{{font-size:5.8pt;color:{PRINT_GOLD};margin:2mm 0 4mm;line-height:1.6}}
-.ingr ul{{list-style:none}} .ingr li{{border-top:.2mm solid rgba(184,146,74,.45);padding:2.8mm 0 3mm}}
+.ingr ul{{list-style:none}} .ingr li{{border-top:.2mm solid rgba(184,146,74,.45);padding:2.2mm 0 2.4mm}}
 .ingr li b{{font-weight:500;font-size:12.5pt}} .ingr li span{{font-family:Jost,Arial;font-size:6pt;letter-spacing:.2em;color:{PRINT_GOLD};margin-left:2.5mm;text-transform:uppercase}}
-.ingr li p{{font-size:9.8pt;line-height:1.45;color:#3a2e2f;margin-top:1mm}} .ingr li i{{display:block;font-size:10pt;color:{WINE};margin-top:1mm}}
-p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};margin-top:7mm}}
+.ingr li p{{font-size:9.2pt;line-height:1.4;color:#3a2e2f;margin-top:.8mm}} .ingr li p.br em{{font-style:normal;font-family:Jost,Arial;font-size:5.6pt;letter-spacing:.18em;text-transform:uppercase;color:{PRINT_GOLD};margin-right:2mm}} .ingr li .hd{{display:flex;align-items:baseline;flex-wrap:wrap}} .ingr li i{{margin-left:auto;padding-left:3mm;font-size:9.4pt;color:{WINE}}}
+p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};margin-top:4mm}}
 /* product features */
 .feat figure{{position:absolute;top:0;bottom:0;width:92mm}} .feat--left figure{{left:0}} .feat--right figure{{right:0}}
 .feat figure img{{width:100%;height:100%;object-fit:cover}}
