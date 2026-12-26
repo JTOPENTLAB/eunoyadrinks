@@ -181,6 +181,9 @@ def profile():
     calm, chill = (lambda f=INK: nm("CALM", f)), (lambda f=INK: nm("CHILL", f))
     swatches = lambda cs: "".join(f'<li><i style="background:{c}"></i>{n}</li>' for n, c in cs)
     resp = RESPONSIBLY.replace("CHILL", chill(MUTED))
+    sys.path.insert(0, str(ROOT / "tools")); import site_build
+    ingr_list = lambda k: "".join(
+        f'<li><b>{n}</b>{f"<span>{q}</span>" if q else ""}<p>{o}</p><i>{t}</i></li>' for n, q, o, t in site_build.PRODUCTS[k]["ingredients"])
     folio = lambda n, title: f'<footer class="fo"><span class="caps">{title}</span><span class="caps">eunóya · {n:02d}</span></footer>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><title>Eunóya company profile</title>{FONTS}<style>{BASE_CSS}
 @page{{size:210mm 297mm;margin:0}}
@@ -223,6 +226,13 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
 .prod dl{{display:grid;grid-template-columns:24mm 1fr;gap:1.4mm 3mm;margin-top:4mm;font-size:9.4pt}} .prod dt{{font-family:Jost,Arial;font-size:6pt;letter-spacing:.24em;text-transform:uppercase;color:{PRINT_GOLD};padding-top:.8mm}}
 .prod.d dt{{color:{GOLD_LIGHT}}}
 .resp{{font-family:Jost,Arial;font-size:7pt;letter-spacing:.06em;color:{MUTED};margin-top:6mm;text-align:center}}
+/* ingredients */
+.ingr{{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:8mm}}
+.ingr h3{{font-weight:400;font-size:20pt}} .ingr .meta span{{white-space:nowrap}} .ingr .meta{{font-size:5.8pt;color:{PRINT_GOLD};margin:2mm 0 4mm;line-height:1.6}}
+.ingr ul{{list-style:none}} .ingr li{{border-top:.2mm solid rgba(184,146,74,.45);padding:2.8mm 0 3mm}}
+.ingr li b{{font-weight:500;font-size:12.5pt}} .ingr li span{{font-family:Jost,Arial;font-size:6pt;letter-spacing:.2em;color:{PRINT_GOLD};margin-left:2.5mm;text-transform:uppercase}}
+.ingr li p{{font-size:9.8pt;line-height:1.45;color:#3a2e2f;margin-top:1mm}} .ingr li i{{display:block;font-size:10pt;color:{WINE};margin-top:1mm}}
+p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};margin-top:7mm}}
 /* craft */
 .pillars{{display:grid;grid-template-columns:1fr 1fr;gap:9mm 12mm;margin-top:6mm}}
 .pillars div{{border-top:.2mm solid rgba(226,198,140,.5);padding-top:4mm}} .pillars b{{font-family:'Cormorant Garamond';font-weight:400;font-size:24pt;color:{GOLD_LIGHT};display:block}}
@@ -290,6 +300,17 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
   <p class="resp">{resp} Not suitable during pregnancy or before driving.</p>
 </div>{folio(3,'The collection')}</section>
 
+<section class="pg"><div class="in">
+  <p class="caps eyebrow">Inside the can</p>
+  <h2>What goes <em>into</em> each can</h2>
+  <p class="body">Each drink starts with sparkling water and a little sugar. These are the botanicals that give it its character. Amounts are per 330 ml can.</p>
+  <div class="ingr">
+    <div><h3>{calm()}</h3><p class="caps meta"><span>0.0% alcohol</span> · <span>5.5 g sugar</span> · <span>Vegan</span> · <span>No caffeine</span></p><ul>{ingr_list('calm')}</ul></div>
+    <div><h3>{chill()}</h3><p class="caps meta"><span>3.5% ABV</span> · <span>About 1.2 UK units</span> · <span>6.5 g sugar</span> · <span>Vegan</span> · <span>18+</span></p><ul>{ingr_list('chill')}</ul></div>
+  </div>
+  <p class="small">We describe our ingredients by taste and origin only, and make no health claims. Botanicals are not right for everyone: if you are pregnant, breastfeeding, taking medication or have a medical condition, check the label and speak to your doctor first. The full ingredient list, nutrition information and allergy advice are printed on every can. {resp}</p>
+</div>{folio(4,'Inside the can')}</section>
+
 <section class="pg dark"><div class="in">
   <p class="caps eyebrow">The craft</p>
   <h2>Made to be <em>held</em>,<br>not just seen</h2>
@@ -301,7 +322,7 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
   </div>
 </div>
 <div class="strip"><img src="{img('calm-midnight-navy-night.webp')}"><img src="{img('chill-champagne-peach-night.webp')}"><img src="{img('calm-vintage-onyx-night.webp')}"><img src="{img('chill-midnight-navy-night.webp')}"></div>
-{folio(4,'The craft')}</section>
+{folio(5,'The craft')}</section>
 
 <section class="pg"><div class="in">
   <p class="caps eyebrow">Colourways</p>
@@ -315,7 +336,7 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
     <figure><img src="{img('calm-vintage-ruby-day.webp')}" ><figcaption class="caps">Daylight · Ruby Red</figcaption></figure>
     <figure><img src="{img('calm-vintage-ruby-night.webp')}" ><figcaption class="caps">Afterglow · Ruby Red</figcaption></figure>
   </div>
-</div>{folio(5,'Colourways')}</section>
+</div>{folio(6,'Colourways')}</section>
 
 <section class="pg"><div class="in">
   <p class="caps eyebrow">The first release</p>
@@ -333,7 +354,7 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
   </div>
 </div>
 <div class="strip"><img src="{img('chill-champagne-peach-day.webp')}"><img src="{img('calm-midnight-navy-day.webp')}"><img src="{img('chill-antique-silver-day.webp')}"><img src="{img('calm-rose-lilac-day.webp')}"></div>
-{folio(6,'The first release')}</section>
+{folio(7,'The first release')}</section>
 
 <section class="pg"><div class="in">
   <p class="caps eyebrow">Contact</p>
@@ -350,7 +371,7 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
     </table>
   </div>
   <p class="resp" style="text-align:left;margin-top:10mm">{resp}</p>
-</div>{folio(7,'Contact')}</section>
+</div>{folio(8,'Contact')}</section>
 
 <section class="pg dark back"><div class="c">
   {svg('eunoya-can-wordmark.svg','wm',GOLD_LIGHT)}<p class="caps tag">{TAGLINE}</p>
