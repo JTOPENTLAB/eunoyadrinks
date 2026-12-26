@@ -200,13 +200,21 @@ PRODUCTS = {
         "desc": "CALM is an alcohol-free sparkling botanical drink: bright yuzu, honeyed elderflower and a cool mint finish, in an engraved 330 ml can that glows after dark.",
         "eyebrow": "No. 01 · Alcohol-free · 330 ml",
         "lede": "An alcohol-free sparkling botanical drink for the slow end of the day. Bright yuzu first, honeyed elderflower in the middle, and a cool mint finish.",
-        "taste": [("Top", "Bright, fragrant yuzu citrus"), ("Middle", "Soft, honeyed elderflower"), ("Finish", "A cool lift of mint")],
-        "moments": ["The 7pm wind-down", "After-work reset", "Dinners when you are driving", "Gatherings without alcohol"],
-        "facts": [("Alcohol", "0.0% (alcohol-free)"), ("Can", "330 ml sleek aluminium"), ("Finish", "Tactile engraving, raised lettering"), ("After dark", "Botanicals glow pearl-seafoam"), ("Colourways", "Six")],
+        "taste": [("Top", "Bright, fragrant yuzu citrus"), ("Middle", "Soft, honeyed elderflower"), ("Base", "Gentle rose florals"), ("Finish", "A cool lift of mint, with an earthy damiana edge")],
+        "moments": ["The 7pm wind-down", "After-work reset", "A quiet moment of meditation", "Dinners when you are driving", "Gatherings without alcohol"],
+        "facts": [("Alcohol", "0.0% (alcohol-free)"), ("Sugar", "5.5 g per can"), ("Diet", "Vegan · no caffeine"), ("Can", "330 ml sleek aluminium"), ("Finish", "Tactile engraving, raised lettering"), ("After dark", "Botanicals glow pearl-seafoam"), ("Colourways", "Six")],
         "colours": [("vintage-ruby", "Ruby Red"), ("rose-lilac", "Dusty Rose"), ("porcelain-ivory", "Champagne Cream"),
                     ("vintage-onyx", "Onyx Black"), ("vintage-aubergine", "Burgundy Plum"), ("midnight-navy", "Midnight Navy")],
         "img": lambda k, m: f"/assets/img/cans-g/calm-{k}-{m}.webp", "h": 1153, "hero": "midnight-navy",
         "note": "",
+        "ingredients": [
+            ("Yuzu", "8%", "A fragrant citrus from East Asia, somewhere between lemon, mandarin and grapefruit.", "Bright, floral citrus"),
+            ("Elderflower", "1%", "The creamy blossom of the elder tree, picked in early summer.", "Honeyed and softly floral"),
+            ("Rose petal", "50 mg", "Petals cherished in Persian, Turkish and Indian kitchens, from rosewater to sherbet.", "A soft floral base"),
+            ("Damiana leaf", "150 mg", "The leaf of a small shrub native to Mexico and Central America, long brewed there as a tea.", "Herbal and gently earthy"),
+            ("Ashwagandha root", "200 mg", "A root that grows across India, the Middle East and parts of Africa.", "Earthy, with a light bitterness"),
+            ("Mint", "", "Fresh mint leaves for the finish.", "A cool, clean lift"),
+        ],
         "related": "what-is-yuzu-sparkling-yuzu-drink",
     },
     "chill": {
@@ -215,13 +223,21 @@ PRODUCTS = {
         "desc": "CHILL is a naturally fermented hibiscus and ginger drink at a light 3.5% ABV, inspired by zobo, in an engraved 330 ml can that glows seafoam after dark. 18+.",
         "eyebrow": "No. 02 · 3.5% ABV · 330 ml · 18+",
         "lede": "A naturally fermented celebration drink inspired by zobo. Tart hibiscus, warming ginger zest and a gentle sparkle, at a light 3.5% ABV.",
-        "taste": [("Top", "Tart, ruby hibiscus"), ("Middle", "Warming ginger zest"), ("Finish", "Gentle sparkle and a soft, earthy depth")],
+        "taste": [("Top", "Tart, ruby hibiscus"), ("Middle", "Warming ginger heat"), ("Base", "Dark molasses, nutty maca, honeyed saffron and earthy damiana"), ("Finish", "A gentle sparkle")],
         "moments": ["Pre-party, 6pm", "Weekend gatherings", "Barbecues and long lunches", "Celebrations with friends (18+)"],
-        "facts": [("Alcohol", "3.5% ABV, naturally fermented"), ("Can", "330 ml sleek aluminium"), ("Finish", "Raised type and engraved artwork"), ("After dark", "Engraving and top band glow seafoam"), ("Colourways", "Six")],
+        "facts": [("Alcohol", "3.5% ABV, naturally fermented"), ("Units", "About 1.2 UK alcohol units per can"), ("Sugar", "6.5 g per can"), ("Diet", "Vegan"), ("Can", "330 ml sleek aluminium"), ("Finish", "Raised type and engraved artwork"), ("After dark", "Engraving and top band glow seafoam"), ("Colourways", "Six")],
         "colours": [("champagne-peach", "Champagne Peach"), ("rose-lilac", "Rose Lilac"), ("raspberry-magenta", "Raspberry Magenta"),
                     ("antique-silver", "Antique Silver"), ("midnight-navy", "Midnight Navy"), ("onyx-black", "Onyx Black")],
         "img": lambda k, m: f"/assets/img/cans-g/chill-{k}-{m}.webp", "h": 1127, "hero": "raspberry-magenta",
         "note": "Please enjoy CHILL responsibly. For adults of legal drinking age only. Not suitable during pregnancy or before driving.",
+        "ingredients": [
+            ("Hibiscus", "12%", "The deep red calyces of the roselle plant, the heart of Nigerian zobo.", "Tart, ruby and juicy"),
+            ("Ginger zest", "3%", "Fresh ginger, grown and loved across Nigeria.", "Warming and peppery"),
+            ("Maca root", "300 mg", "A root grown high in the Andes of Peru.", "Nutty, malty, a hint of caramel"),
+            ("Damiana leaf", "150 mg", "The leaf of a small shrub native to Mexico and Central America, long brewed there as a tea.", "Herbal and gently earthy"),
+            ("Siberian ginseng", "100 mg", "The root of Eleutherococcus, a shrub from north-east Asia.", "Woody and earthy"),
+            ("Saffron", "5 mg", "Threads from the crocus flower, picked by hand: the world's most precious spice.", "Honeyed, golden, faintly floral"),
+        ],
         "related": "nigerian-hibiscus-drink-zobo",
     },
 }
@@ -251,6 +267,17 @@ def product_page(key, articles):
     rel = next((a for a in articles if a["slug"] == p["related"]), None)
     related = (f'<p class="page-related">From the Journal: <a href="/journal/{rel["slug"]}/">{esc(rel["title"])}</a></p>' if rel else "")
     note = f'<p class="page-note">{esc(p["note"])}</p>' if p["note"] else ""
+    ingredients = ""
+    if p.get("ingredients"):
+        cards = "".join(
+            f'<li class="ingredient"><h3>{esc(n)}{f" <span>{esc(q)}</span>" if q else ""}</h3><p>{esc(o)}</p><p class="ingredient__taste">{esc(t)}</p></li>'
+            for n, q, o, t in p["ingredients"])
+        ingredients = f"""<section class="page-section" id="ingredients">
+      <h2>What&rsquo;s in the can</h2>
+      <p class="page-intro">Every {p['name']} starts with sparkling water and a little sugar. These are the botanicals that give it its character. Amounts are per 330 ml can.</p>
+      <ul class="ingredients">{cards}</ul>
+      <p class="page-small">We describe our ingredients by taste and origin only, and make no health claims. Botanicals are not right for everyone: if you are pregnant, breastfeeding, taking medication or have a medical condition, check the label and speak to your doctor first. The full ingredient list, nutrition information and allergy advice are printed on every can.</p>
+    </section>"""
     body = f"""{nav(p['path'])}{AGEGATE}
   <main class="page" data-mode="day">
     <section class="page-hero">
@@ -273,6 +300,7 @@ def product_page(key, articles):
       <div><h2>The details</h2><dl class="page-dl">{facts}</dl></div>
     </section>
 
+    {ingredients}
     <section class="page-section" id="colourways">
       <div class="page-section__head">
         <h2>Six colourways</h2>
