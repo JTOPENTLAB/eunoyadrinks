@@ -69,6 +69,11 @@ async function open(browser, file, w, h, scale = 1) {
       }
       await p.close();
     }
+    if (fs.existsSync(path.join(SRC, 'profile-bleed.html'))) {
+      const b = await open(browser, 'profile-bleed.html', mm(216), mm(303), 1);
+      await b.pdf({ path: path.join(OUT, 'Eunoya_Company_Profile_A4_3mm_bleed.pdf'), width: '216mm', height: '303mm', printBackground: true, preferCSSPageSize: true });
+      await b.close();
+    }
   }
   await browser.close();
   console.log('rendered');
