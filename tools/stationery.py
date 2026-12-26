@@ -17,6 +17,9 @@ PERSON = {"name": "John Taiwo Ojoko", "title": "Founder / CEO"}
 EMAIL = "info@eunoyadrinks.com"
 SITE = "eunoyadrinks.com"
 ADDRESS = "17 Callender Road, Erith, DA8 3DD, United Kingdom"
+# Registered office in Nigeria, split in two for the letterhead footer.
+REG_ADDRESS = ("Plot 1185, Cadastral Zone B06 N, Park Way, Mabushi District,",
+               "Along Federal Ministry of Works, Mabushi, Abuja, F.C.T., Nigeria")
 PHONES = [("NG", "+234 707 080 0555"), ("UK", "+44 7522 215899")]
 tel = lambda n: "tel:" + n.replace(" ", "")
 TAGLINE = "Botanical drinks · Slowly made"
@@ -66,7 +69,7 @@ body{{width:210mm;height:297mm;position:relative;background:#fff;color:{INK}}}
 .foot{{position:absolute;left:25mm;right:25mm;bottom:12mm;text-align:center}}
 .foot .rule{{position:static;margin-bottom:4mm}}
 .foot .lines{{font-size:6.4pt;color:{MUTED};letter-spacing:.28em}} .foot .lines+.lines{{margin-top:1.6mm}}
-.foot .lines b{{color:{PRINT_GOLD};font-weight:400;margin:0 2.2mm}}
+.foot .lines b{{color:{PRINT_GOLD};font-weight:400;margin:0 2.2mm}} .foot .lines.addr{{letter-spacing:.16em;font-size:6pt}} .foot .lines.tight{{margin-top:.8mm}}
 .foot .brands{{margin-top:3mm;display:flex;justify-content:center;align-items:center;gap:4mm}}
 .foot .brands svg{{height:3.2mm;width:auto}}
 .foot .brands i{{width:1mm;height:1mm;border-radius:50%;background:{GOLD};display:block}}
@@ -76,7 +79,9 @@ body{{width:210mm;height:297mm;position:relative;background:#fff;color:{INK}}}
 <div class="foot"><div class="rule"></div>
 <p class="caps lines">{SITE}<b>·</b>{EMAIL}</p>
 <p class="caps lines">{"<b>·</b>".join(f"{c} {n}" for c, n in PHONES)}</p>
-<p class="caps lines">{ADDRESS}</p>
+<p class="caps lines addr">Registered office<b>·</b>{REG_ADDRESS[0]}</p>
+<p class="caps lines addr tight">{REG_ADDRESS[1]}</p>
+<p class="caps lines addr">UK office<b>·</b>{ADDRESS}</p>
 <div class="brands">{svg('calm-logotype.svg','b',MUTED)}<i></i>{svg('chill-logotype.svg','b',MUTED)}</div></div>
 </body></html>"""
 
@@ -402,7 +407,7 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
 <section class="pg"><div class="in">
   <p class="caps eyebrow">The Journal</p>
   <h2>Stories from <em>the table</em></h2>
-  <p class="body">Our Journal covers Nigerian drinks, botanicals and hosting, with new articles every week at {SITE}/journal.</p>
+  <p class="body">Our Journal is all about CALM and CHILL: how to serve them, food pairings, the ingredients and the occasions they suit, with new articles every week at {SITE}/journal.</p>
   <ul class="jlist">{journal}</ul>
   <p class="small">{resp}</p>
 </div>{folio(10,'The Journal')}</section>
@@ -416,7 +421,8 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
       <tr><td>Email</td><td>{EMAIL}</td></tr>
       <tr><td>Website</td><td>{SITE}</td></tr>
       <tr><td>Telephone</td><td>{"<br>".join(f"{n} ({c})" for c, n in PHONES)}</td></tr>
-      <tr><td>Address</td><td>{ADDRESS}</td></tr>
+      <tr><td>Registered office</td><td>{' '.join(REG_ADDRESS)}</td></tr>
+      <tr><td>UK office</td><td>{ADDRESS}</td></tr>
       <tr><td>Company registration</td><td class="blank">[ add registration number ]</td></tr>
       <tr><td>NAFDAC registration</td><td class="blank">[ add when issued ]</td></tr>
     </table>
@@ -496,7 +502,7 @@ def build_docx():
     s = d.sections[0]
     s.page_width, s.page_height = Mm(210), Mm(297)
     s.left_margin = s.right_margin = Mm(25)
-    s.top_margin, s.bottom_margin = Mm(52), Mm(42)
+    s.top_margin, s.bottom_margin = Mm(52), Mm(48)
     s.header_distance, s.footer_distance = Mm(0), Mm(0)
     for part, img, top in ((s.header, "letterhead-header.png", True), (s.footer, "letterhead-footer.png", False)):
         para = part.paragraphs[0]
