@@ -115,7 +115,7 @@ def card():
 <div class="rule"></div>
 <p class="c">{"<br>".join(f'<span class="cc">{c}</span>{n}' for c, n in PHONES)}<br>{EMAIL}<br>{SITE}</p>
 {svg('eunoya-can-wordmark.svg','mark',WINE)}
-<p class="ad"><span>Registered office</span>{' '.join(REG_ADDRESS)}</p>
+<p class="ad"><span>Registered office &nbsp;·&nbsp; {RC_NUMBER}</span>{' '.join(REG_ADDRESS)}</p>
 <p class="caps qrl">Visit</p>{qr_svg('https://' + SITE + '/', INK)}
 </div></section>
 </body></html>"""
