@@ -184,6 +184,26 @@ def profile():
     sys.path.insert(0, str(ROOT / "tools")); import site_build
     ingr_list = lambda k: "".join(
         f'<li><b>{n}</b>{f"<span>{q}</span>" if q else ""}<p>{o}</p><i>{t}</i></li>' for n, q, o, t in site_build.PRODUCTS[k]["ingredients"])
+    def feature(k, n, photo, dark):
+        P = site_build.PRODUCTS[k]
+        name = calm(IVORY if dark else INK) if k == "calm" else chill(IVORY if dark else INK)
+        taste = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in P["taste"])
+        moments = "".join(f"<li>{m}</li>" for m in P["moments"])
+        note = f'<p class="fnote">{resp} Not suitable during pregnancy or before driving.</p>' if k == "chill" else ""
+        side = "right" if n % 2 else "left"
+        return f'''<section class="pg feat feat--{side}{' dark' if dark else ''}">
+  <figure><img src="{img(photo)}"></figure>
+  <div class="ftext">
+    <p class="caps eyebrow">{P['eyebrow']}</p>
+    <h2 class="fname">{name}</h2><p class="fflav">{P['flavour']}</p>
+    <p class="body">{P['lede']}</p>
+    <h4 class="caps">How it tastes</h4><dl>{taste}</dl>
+    <h4 class="caps">When to pour it</h4><ul>{moments}</ul>
+    {note}
+  </div>{folio(n, P['name'])}</section>'''
+    arts = sorted((site_build.read_article(f) for f in (ROOT / "content" / "journal").glob("*.md") if f.name != "STYLE.md"),
+                  key=lambda a: a["date"], reverse=True)[:10]  # ten most recent fit one page
+    journal = "".join(f'<li><b>{a["title"]}</b><p>{a["description"]}</p><span class="caps">{SITE}/journal/{a["slug"]}/</span></li>' for a in arts)
     folio = lambda n, title: f'<footer class="fo"><span class="caps">{title}</span><span class="caps">eunóya · {n:02d}</span></footer>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><title>Eunóya company profile</title>{FONTS}<style>{BASE_CSS}
 @page{{size:210mm 297mm;margin:0}}
@@ -233,6 +253,23 @@ blockquote cite{{display:block;font-style:normal;font-size:7pt;color:{MUTED};mar
 .ingr li b{{font-weight:500;font-size:12.5pt}} .ingr li span{{font-family:Jost,Arial;font-size:6pt;letter-spacing:.2em;color:{PRINT_GOLD};margin-left:2.5mm;text-transform:uppercase}}
 .ingr li p{{font-size:9.8pt;line-height:1.45;color:#3a2e2f;margin-top:1mm}} .ingr li i{{display:block;font-size:10pt;color:{WINE};margin-top:1mm}}
 p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};margin-top:7mm}}
+/* product features */
+.feat figure{{position:absolute;top:0;bottom:0;width:92mm}} .feat--left figure{{left:0}} .feat--right figure{{right:0}}
+.feat figure img{{width:100%;height:100%;object-fit:cover}}
+.feat .ftext{{position:absolute;top:22mm;bottom:26mm;width:88mm;display:flex;flex-direction:column;justify-content:center}} .feat--left .ftext{{right:16mm}} .feat--right .ftext{{left:18mm}}
+.fname{{font-size:40pt;margin:5mm 0 0}} .fflav{{font-style:italic;font-size:17pt;color:{WINE};margin:1mm 0 6mm}} .dark .fflav{{color:{GOLD_LIGHT}}}
+.dark p.body{{color:rgba(244,236,221,.85)}}
+.feat h4{{font-weight:400;font-size:6.6pt;color:{PRINT_GOLD};margin:8mm 0 2mm}} .dark.feat h4{{color:{GOLD_LIGHT}}}
+.feat dl div{{display:grid;grid-template-columns:18mm 1fr;gap:3mm;padding:2.2mm 0;border-top:.2mm solid rgba(184,146,74,.4);font-size:10.5pt}}
+.feat dt{{font-family:Jost,Arial;font-size:6pt;letter-spacing:.22em;text-transform:uppercase;color:{PRINT_GOLD};padding-top:1mm}} .dark.feat dt{{color:{GOLD_LIGHT}}}
+.feat ul{{list-style:none;font-size:10.5pt}} .feat li{{padding:1.6mm 0;border-top:.2mm solid rgba(184,146,74,.4)}}
+.fnote{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};margin-top:7mm}}
+.feat .fo{{left:auto;right:auto;width:88mm}} .feat--left .fo{{right:16mm}} .feat--right .fo{{left:18mm}}
+/* journal */
+.jlist{{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin-top:6mm}}
+.jlist li{{border-top:.2mm solid rgba(184,146,74,.45);padding:3mm 0 3.4mm}}
+.jlist b{{font-weight:500;font-size:12pt;line-height:1.25;display:block}} .jlist p{{font-size:9.4pt;line-height:1.45;color:#3a2e2f;margin-top:1.2mm}}
+.jlist span{{display:block;font-size:5.4pt;color:{PRINT_GOLD};margin-top:1.6mm;letter-spacing:.12em}}
 /* craft */
 .pillars{{display:grid;grid-template-columns:1fr 1fr;gap:9mm 12mm;margin-top:6mm}}
 .pillars div{{border-top:.2mm solid rgba(226,198,140,.5);padding-top:4mm}} .pillars b{{font-family:'Cormorant Garamond';font-weight:400;font-size:24pt;color:{GOLD_LIGHT};display:block}}
@@ -300,6 +337,10 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
   <p class="resp">{resp} Not suitable during pregnancy or before driving.</p>
 </div>{folio(3,'The collection')}</section>
 
+{feature('calm', 4, 'calm-midnight-navy-night.webp', True)}
+
+{feature('chill', 5, 'chill-raspberry-magenta-day.webp', False)}
+
 <section class="pg"><div class="in">
   <p class="caps eyebrow">Inside the can</p>
   <h2>What goes <em>into</em> each can</h2>
@@ -309,7 +350,7 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
     <div><h3>{chill()}</h3><p class="caps meta"><span>3.5% ABV</span> · <span>About 1.2 UK units</span> · <span>6.5 g sugar</span> · <span>Vegan</span> · <span>18+</span></p><ul>{ingr_list('chill')}</ul></div>
   </div>
   <p class="small">We describe our ingredients by taste and origin only, and make no health claims. Botanicals are not right for everyone: if you are pregnant, breastfeeding, taking medication or have a medical condition, check the label and speak to your doctor first. The full ingredient list, nutrition information and allergy advice are printed on every can. {resp}</p>
-</div>{folio(4,'Inside the can')}</section>
+</div>{folio(6,'Inside the can')}</section>
 
 <section class="pg dark"><div class="in">
   <p class="caps eyebrow">The craft</p>
@@ -322,7 +363,7 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
   </div>
 </div>
 <div class="strip"><img src="{img('calm-midnight-navy-night.webp')}"><img src="{img('chill-champagne-peach-night.webp')}"><img src="{img('calm-vintage-onyx-night.webp')}"><img src="{img('chill-midnight-navy-night.webp')}"></div>
-{folio(5,'The craft')}</section>
+{folio(7,'The craft')}</section>
 
 <section class="pg"><div class="in">
   <p class="caps eyebrow">Colourways</p>
@@ -336,7 +377,7 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
     <figure><img src="{img('calm-vintage-ruby-day.webp')}" ><figcaption class="caps">Daylight · Ruby Red</figcaption></figure>
     <figure><img src="{img('calm-vintage-ruby-night.webp')}" ><figcaption class="caps">Afterglow · Ruby Red</figcaption></figure>
   </div>
-</div>{folio(6,'Colourways')}</section>
+</div>{folio(8,'Colourways')}</section>
 
 <section class="pg"><div class="in">
   <p class="caps eyebrow">The first release</p>
@@ -354,7 +395,15 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
   </div>
 </div>
 <div class="strip"><img src="{img('chill-champagne-peach-day.webp')}"><img src="{img('calm-midnight-navy-day.webp')}"><img src="{img('chill-antique-silver-day.webp')}"><img src="{img('calm-rose-lilac-day.webp')}"></div>
-{folio(7,'The first release')}</section>
+{folio(9,'The first release')}</section>
+
+<section class="pg"><div class="in">
+  <p class="caps eyebrow">The Journal</p>
+  <h2>Stories from <em>the table</em></h2>
+  <p class="body">Our Journal covers Nigerian drinks, botanicals and hosting, with new articles every week at {SITE}/journal.</p>
+  <ul class="jlist">{journal}</ul>
+  <p class="small">{resp}</p>
+</div>{folio(10,'The Journal')}</section>
 
 <section class="pg"><div class="in">
   <p class="caps eyebrow">Contact</p>
@@ -371,7 +420,7 @@ p.small{{font-family:Jost,Arial;font-size:7pt;line-height:1.6;color:{MUTED};marg
     </table>
   </div>
   <p class="resp" style="text-align:left;margin-top:10mm">{resp}</p>
-</div>{folio(8,'Contact')}</section>
+</div>{folio(11,'Contact')}</section>
 
 <section class="pg dark back"><div class="c">
   {svg('eunoya-can-wordmark.svg','wm',GOLD_LIGHT)}<p class="caps tag">{TAGLINE}</p>
